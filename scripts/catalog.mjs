@@ -89,7 +89,7 @@ if (!missing.length) {
       book.edition +
       '。以下链接指向该版扫描本，图版的下一页是原文说明。',
     '',
-    declaration + '三维装配、运动演示、中文说明和预览图均由本项目制作。',
+    declaration,
     '',
     '原书 507 个图号合并为 ' +
       n +

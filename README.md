@@ -8,7 +8,7 @@ Explore working mechanisms in 3D. Rotate a model, step through its motion one de
 
 The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four additional examples bring the total to **334 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
-Mechanism Atlas is an **independent, unofficial educational project**. The operators of 507movements.com have no affiliation or partnership with this project and have neither authorized nor endorsed it. [Sources and project statement](https://xinde.github.io/motion-atlas/?open=sources)
+Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
 [![Slider-crank with adjustable crank radius and connecting rod length](media/overview-en.png)](https://xinde.github.io/motion-atlas/#b92)
 
@@ -93,10 +93,14 @@ The thumbnail, screenshot, and browser test scripts default to `http://127.0.0.1
 
 GitHub Pages publishes `docs/` on the `main` branch. After editing a model, regenerate its thumbnail and catalog, rebuild, and commit the source and updated release together.
 
-## Sources and limitations
+## Sources
 
 The primary reference for figure numbers and mechanical principles is Brown’s 20th edition, published by Brown & Seward in New York in 1903. See the [title page of the scan](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=7). Each figure’s PDF link points to its plate, with the English explanation starting on the next page. Internet Archive digitized the book. Wikimedia Commons hosts the scan, which is excluded from the site and offline downloads.
 
-The project also consulted public material on 507movements.com. The 3D models, motion demonstrations, and bilingual explanations were developed independently for this atlas. The thumbnails are rendered from its models. The project does not redistribute that website’s animations, code, or scanned illustrations. Where the book omits dimensions or constraints, the models use stated teaching assumptions, such as the midpoint guides in figure 125 and the short-link pivot in figure 341. The site includes the [Three.js license](public/three-LICENSE.txt).
+We also consulted public material on 507movements.com early in development. The two projects are independent.
+
+## Modeling assumptions and limitations
+
+We render the thumbnails from the 3D models. Where the book omits dimensions or constraints, we make assumptions for demonstration, such as the midpoint guides in figure 125 and the short-link pivot in figure 341. The site includes the [Three.js license](public/three-LICENSE.txt).
 
 These models illustrate motion. They simplify some fasteners, stops, supports, flexible elements, and fluid behavior. Animating a historical proposal does not establish that it could sustain itself. Sampled geometry checks cannot rule out interference at every position or replace engineering analysis of tolerances, loads, fatigue, or safety.

@@ -152,9 +152,18 @@ async function dialogs(page) {
     await page.click('#' + id)
     assert.equal(await page.locator('#dialog-title').textContent(), heading)
     await englishOnly(page)
-    if (id === 'sources')
-      assert.match(await page.locator('.source-info').textContent(), /independent, unofficial/)
+    const checkSources = async () => {
+      const body = await page.locator('body').innerText()
+      assert.equal(body.split('507movements.com').length - 1, id === 'sources' ? 1 : 0, id)
+      if (id === 'sources') {
+        const credits = await page.locator('.source-info').textContent()
+        assert.match(credits, /Henry T\. Brown[\s\S]*1903[\s\S]*507movements\.com/)
+        assert.match(credits, /independently|独立制作/)
+      }
+    }
+    await checkSources()
     await system(page, 'zh-TW')
+    await checkSources()
     assert.match(await page.locator('#dialog-title').textContent(), /\p{Script=Han}/u)
     await system(page, 'en-GB')
     assert.equal(await page.locator('#dialog-title').textContent(), heading)

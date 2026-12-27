@@ -3,7 +3,7 @@
 
 主要参考文献为 Henry T. Brown 的 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)，1903 年第 20 版，纽约，Brown & Seward。以下链接指向该版扫描本，图版的下一页是原文说明。
 
-机械图鉴是独立制作的非官方教学项目，与 507movements.com 及其运营者无隶属或合作关系，未获其官方授权或背书。三维装配、运动演示、中文说明和预览图均由本项目制作。
+本项目独立制作了三维模型、运动演示和中英文说明。缩略图由模型渲染生成。
 
 原书 507 个图号合并为 330 项机构，另有 4 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
 

@@ -252,7 +252,7 @@ async function checkPartial() {
   await reloadOffline('#b507')
   await ready(507)
   await click('#sources')
-  assert((await text('.source-info')).includes('非官方'))
+  assert((await text('.source-info')).includes('独立制作'))
   await click('#close')
   assert.equal(await page.locator('#save').getAttribute('aria-pressed'), 'true')
   await page.selectOption('#knobs select', '1')

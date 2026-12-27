@@ -60,7 +60,7 @@ index.html + main.js
 
 ## 原著与图版定位
 
-主参考版本为 Henry T. Brown 的 *Five Hundred and Seven Mechanical Movements*（1903 年第 20 版）。[出处与声明](https://xinde.github.io/motion-atlas/?open=sources)列出书目信息与项目的独立制作、非官方关联说明。
+主参考版本为 Henry T. Brown 的 *Five Hundred and Seven Mechanical Movements*（1903 年第 20 版）。[资料来源](https://xinde.github.io/motion-atlas/?open=sources)列出原著书目信息、扫描本链接、其他参考资料和模型制作说明。
 
 `lib/book.js` 记录扫描本中 57 个图版的起始图号。第一幅图版在 PDF 第 14 页，后续图版与英文说明交替排列。按图号查找对应图版时使用分段表，多幅图会共用一个 PDF 页码。工作原理、变体列表和 `CATALOG.md` 共用该映射。PDF 是外部链接，不随应用启动或离线下载。
 
