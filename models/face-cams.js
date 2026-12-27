@@ -81,7 +81,7 @@ const scrollFeed=model([94,99],'凸轮','平面螺旋进给','螺旋导向 → �
     post(g,0,0,h,-.907,.938)
     const disk=group(g)
     ring(disk,orange,0,0,-.257,R+.298,bore,.247)
-    scroll(disk,brass,-.15,r,r+p*(n+1.047),p,.267,.047)
+    scroll(disk,brass,-.15,r,r+p*(n+1.047),p,.267,.034)
     const guide=group(g)
     const rails=k?1:6
     for(let i=0;i<rails;i++){
@@ -90,7 +90,7 @@ const scrollFeed=model([94,99],'凸轮','平面螺旋进给','螺旋导向 → �
     }
     const peg=group(g)
     pin(peg,0,0,-.093,.517,.077)
-    ring(peg,steel,0,0,.025,p*.5-.062,.081,.181,.005)
+    ring(peg,steel,0,0,.025,p*.5-.045,.081,.181,.005)
     if(k)box(peg,steel,1.096,0,.679,2.358,.206,.149)
     if(k)disc(peg,dark,0,0,.59,.096,.191)
     return {move(t){

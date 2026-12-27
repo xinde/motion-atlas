@@ -12,6 +12,7 @@ export function put(g,o,x=0,y=0,z=0){
 }
 export const group=(g,...xyz)=>put(g,new T.Group(),...xyz)
 function mesh(g,geometry,m,...xyz){
+  if(!m?.isMaterial)throw Error("零件未指定材质")
   const obj=new T.Mesh(geometry,m)
   obj.castShadow=obj.receiveShadow=true
   return put(g,obj,...xyz)
@@ -39,6 +40,8 @@ export function plate(g,m,shape,x,y,z,d,b=.022){
   return mesh(g,geo,m,x,y,z)
 }
 export function ring(g,m,x,y,z,r,inner,d,b=.018){
+  if(!(r>inner&&inner>0&&d>0))throw Error("无效环形尺寸 "+[r,inner,d])
+  b=Math.min(b,(r-inner)*.32,d*.41)
   const s=new T.Shape()
   s.absarc(0,0,r-b,0,TAU)
   hole(s,0,0,inner+b)
