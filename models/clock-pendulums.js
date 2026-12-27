@@ -1,7 +1,7 @@
 import {T,PI,TAU,place,cos,sin,atan2,asin,hypot,abs,min,max,mod,deg,xy,group,post,bench,arm,pin,bore,pulley,box,ring,rodX,rodY,disc,sector,ball,bolt,range,pick,round,tag,model,orange,brass,dark,steel,bright,iron,paint} from '../lib/solid.js'
 import {beats,suspension,escapeWheel} from '../lib/clockwork.js'
 import {connecting} from '../lib/linkage.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const surround=model(290,'擒纵','环摆擒纵','环架摆动 → 左右放行',
  '擒纵轮藏在摆动的圆环里，两侧挡销正对奇数个齿的两端，左右轮流放行。',
@@ -50,7 +50,7 @@ const twins=model([300,301],'擒纵','双轮擒纵机构','双轮相错 → 交�
      pair[0].rotation.z=-PI/2+PI/n+u
      pair[1].rotation.z=-PI/2+u
    },labels:[tag('前轮',pair[1],.956,.684,.159),tag('摆瓦',beam,0,.517,d/2,-1,1)]}
- },{aliases:{300:'双轮擒纵正面',301:'双轮擒纵侧面'}})
+ },{views:{300:'正面',301:'右侧'},aliases:{300:'双轮擒纵正面',301:'双轮擒纵侧面'}})
 
 function triplet(g,x,y,z,R,m=steel){
    const p=group(g,x,y,z)

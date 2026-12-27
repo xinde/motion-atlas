@@ -2,7 +2,7 @@ import {T,PI,TAU,deg,cos,sin,tan,sqrt,atan2,acos,abs,hypot,max,min,mod,floor,xy,
 import {centerline} from '../lib/pitch.js'
 import {gear} from '../lib/gears.js'
 import {bevel,lateral,gearbox} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const spiral=model([191,209],'齿轮','渐开螺线轮','转角增加 → 速比渐变',
  '沿着一周逐渐变大的半径滚动，两只非圆轮的传动比也随接触点改变。',

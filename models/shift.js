@@ -1,6 +1,6 @@
 import {T,PI,TAU,deg,sin,cos,max,min,abs,sqrt,mod,clamp,round,tag,group,model,pick,range,bench,post,pin,pulley,bore,arm,ring,box,disc,rodX,rodY,strut,ball,orange,iron,dark,paint,steel,brass,bright,belt} from '../lib/solid.js'
 import {ratchet,ratchetPawl} from '../lib/ratchet.js'
-import {trio,bearing} from './bevel.js'
+import {trio,bearing} from '../lib/transmission.js'
 import {lateral,bevelAngle} from '../lib/bevel.js'
 import {band} from '../lib/bands.js'
 import {gear,meshAngle} from '../lib/gears.js'
@@ -90,7 +90,8 @@ const train=model([58,59],'轮系','移带式齿轮变速箱','输入换挡 → 
    const top=group(a,0,2.58,0)
    for(const X of [-3.582,3.582]){
      for(const Y of [y,y+d]){
-       box(g,paint,X,Y-.66,0,.335,1.691,.511)
+       const low=Y===y?h:Y-d+.223,high=Y-.212
+       box(g,paint,X,(low+high)/2,0,.335,high-low,.423)
        ring(g,iron,X,Y,0,.28,bore,.49).rotation.y=PI/2
      }
    }
@@ -107,7 +108,8 @@ const train=model([58,59],'轮系','移带式齿轮变速箱','输入换挡 → 
    const idle=pulley(a,0,y+d,.588,.729,dark,.416,0,.309,false)
    const upper=pulley(top,0,0,1.441,.494,orange,2.332,0)
    pin(top,0,0,.172,3.61)
-   box(g,iron,3.521,1.655,0,.312,1.908,.314)
+   box(g,iron,3.521,1.648,0,.312,1.509,.314)
+   ring(a,dark,0,2.58,3.521,.217,bore,.322)
    band(a,[[0,y+d,.736],[0,2.58,.494]],.588+.546*(choice?gearset.length+1-choice:0),.281)
    const ratio=choice?gearset[choice-1]/(36-gearset[choice-1]):0
    return {move(t){

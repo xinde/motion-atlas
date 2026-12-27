@@ -1,5 +1,5 @@
 import {T,PI,TAU,sin,cos,asin,tan,atan2,abs,mod,hypot,sqrt,min,max,xy,dist,angle,crossing,face,place,round,deg,model,range,pick,group,arm,post,bench,box,ball,strut,rodY,rodX,ring,sector,turned,slotted,pin,pulley,bore,disc,path,plate,slotPath,bolt,tag,brass,orange,dark,bright,steel,iron,paint} from '../lib/solid.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {lateral,gearbox} from '../lib/bevel.js'
 import {connecting,rail} from '../lib/linkage.js'
 import {cord} from '../lib/bands.js'

@@ -1,7 +1,7 @@
 import {T,PI,TAU,cos,sin,asin,deg,tan,mod,clamp,smooth,abs,sqrt,hypot,atan2,xy,max,min,post,bench,group,pulley,ring,disc,box,sector,rodX,rodY,arm,tag,pin,bore,model,range,pick,round,teal,dark,paint,orange,brass,iron,steel,bright} from '../lib/solid.js'
 import {escapeWheel,beats,suspension} from '../lib/clockwork.js'
 import {gearbox} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {connecting} from '../lib/linkage.js'
 
 const crown=model([234,298,299,302],'擒纵','冠轮擒纵机构','摆轴往复 → 逐齿释放',

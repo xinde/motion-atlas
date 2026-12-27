@@ -2,7 +2,7 @@ import {T,PI,TAU,cos,sin,sqrt,atan2,hypot,min,max,abs,mod,model,range,pick,round
 import {cord,band,routing} from '../lib/bands.js'
 import {sheave,load,lineCord,bowCord} from '../lib/hoist.js'
 import {gearbox,lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {Xguide,rail} from '../lib/linkage.js'
 
 const windlass=model([129,352],'滑轮','差动绞盘','同轴卷绕 → 缓慢提升',

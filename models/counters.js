@@ -3,7 +3,7 @@ import {gear} from '../lib/gears.js'
 import {ratchet,ratchetPawl} from '../lib/ratchet.js'
 import {screw} from '../lib/helix.js'
 import {lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const counter=model([65,70,71],'间歇','拨销分度计数器','连续旋转 → 逐格计数',
  '主动盘每转一周，拨销推过一根圆柱销。止动件在两次拨动之间限制计数盘的位置。',

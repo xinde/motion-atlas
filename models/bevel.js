@@ -1,13 +1,9 @@
+import {bearing,trio} from '../lib/transmission.js'
 import {T,PI,TAU,deg,hypot,cos,sin,atan2,min,max,abs,mod,clamp,model,range,pick,round,group,bench,pin,post,pulley,arm,ring,rodX,rodY,box,disc,bolt,tag,orange,iron,dark,bright,paint,steel,brass,bore} from '../lib/solid.js'
 import {gear} from '../lib/gears.js'
 import {bevel,gearbox,lateral,bevelAngle} from '../lib/bevel.js'
 import {band} from '../lib/bands.js'
 
-export function bearing(g,x,y,h){
-  box(g,paint,x,(y+h-.173)/2,0,.46,y-h-.173,.645)
-  ring(g,iron,x,y,0,.339,.123,.51,.021).rotation.y=PI/2
-  bolt(g,x,(h+y)/2,.334,.108)
-}
 const miter=model([25,43],'齿轮','锥齿轮传动','相交轴 → 变向旋转',
  '两只节锥共用一个锥顶。改变轴夹角，齿面也要随着轴线重新倾斜。',
  '齿数相等且轴线垂直时，这对齿轮又叫等径锥齿轮。切到正面看轮齿如何向共同的锥顶收缩。将轴夹角调低，可以比较图 43 中的斜交轴布局。',
@@ -31,21 +27,6 @@ const miter=model([25,43],'齿轮','锥齿轮传动','相交轴 → 变向旋转
       metric:'转速比 '+round(N/n,3)}
  },{aliases:{25:'直交锥齿轮',43:'斜交锥齿轮'},presets:{43:[20,20,69]},keywords:'伞齿轮 等径锥齿轮 垂直轴'})
 
-export function trio(g,n,m,{z=0,x=0,y=0,carrier=false,cut=null,stem=.31,balance=true}={}){
-  const main=group(g,x,y,z),fork=carrier?group(main):main
-  const G=gearbox(main),V=carrier?gearbox(fork):G
-  const upright=bevel(V,n,n,m,orange,PI/2,{cut})
-  const A=lateral(G,-1),B=lateral(G)
-  const l=bevel(A,n,n,m,iron),r=bevel(B,n,n,m,steel),w=l.userData.d
-  pin(V,0,0,carrier?.118:stem,w+.212)
-  if(carrier){
-    ring(fork,dark,0,0,0,.236,bore,.416).rotation.y=PI/2
-    if(balance)rodY(fork,brass,0,-.327,0,.12,.298)
-    if(balance)rodY(fork,iron,0,-.612,0,.299,.361)
-  }
-  const turn=t=>{upright.rotation.z=t;l.rotation.z=bevelAngle(t,n,n,-1);r.rotation.z=bevelAngle(t,n,n)}
-  return {A,B,l,r,w,turn,upright,fork,V}
-}
 const reverse=model(7,'带传动','移带换向箱','移动皮带 → 正停反转',
  '把皮带拨到左轮、中轮或右轮，观察立轴的转向。中轮空套在轴上，只随带转动。',
  '两侧锥齿轮夹住同一只立轴齿轮。一侧连内轴，另一侧连套筒。皮带移到不同轮上，就能在不停输入轴的情况下切换方向。从侧面看，三个带轮分属不同的轴套。',
@@ -75,10 +56,10 @@ const reverse=model(7,'带传动','移带换向箱','移动皮带 → 正停反�
    },labels:[tag('立轴轮',upright,0,0,w+.231,-1),tag('选挡带轮',rolls[k===1?1:k===0?2:0],0,0,.217,1,1)],metric:['正向','空转','反向'][k]}
  })
 
-const differential=model(503,'轮系','锥齿差速器','两轴转动 → 合成旋转',
+const differential=model([503,495],'轮系','锥齿差速器','两轴转动 → 合成旋转',
  '改变两边半轴的转速差，观察行星锥齿轮何时自转、何时只跟随行星架公转。',
- '把左侧的转速定为 1，两侧转速的平均值就是行星架的转速。输入同速同向时，中间齿轮相对行星架静止。输入等速反向时，行星架静止。',
- [range('右轴相对转速',-1,2,.05,.35,'×'),range('锥轮齿数',14,26,2,18,' 齿')],(g,[q,n])=>{
+ '两侧转速的平均值就是行星架转速。差速模式下左轴转速为 1，两侧同速同向则行星轮不再自转。选择行星架驱动，把右半轴设为 0，就得到图 495 的固定锥轮装配，左侧绳鼓转速是行星架的两倍。',
+ [range('右轴相对转速',-1,2,.05,.35,'×'),range('锥轮齿数',14,26,2,18,' 齿'),pick('输入方式',['左半轴驱动','行星架驱动'])],(g,[q,n,mode])=>{
     const h=-2.21
     bench(g,h,5.816,4.016)
     const {l,r,fork,w,upright}=trio(g,n,2.056/n,{carrier:true})
@@ -89,11 +70,16 @@ const differential=model(503,'轮系','锥齿差速器','两轴转动 → 合成
       disc(a,i<0?orange:brass,0,0,2.512,.271,.12)
       disc(a,dark,.163,0,2.578,.052,.03)
     }
+    if(mode){
+      ring(l,dark,0,0,1.548,.482,.23,.421)
+      for(const z of [1.315,1.778])ring(l,brass,0,0,z,.619,.226,.058)
+    }
+    const speed=mode?2-q:1
     return {move(t){
-      fork.rotation.x=t*(q+1)/2
-      l.rotation.z=bevelAngle(0,n,n,-1)-t;r.rotation.z=bevelAngle(0,n,n)+q*t;upright.rotation.z=t*(1-q)/2
-    },labels:[tag('行星轮',upright,0,0,w+.24,-1),tag('右半轴',r,0,0,2.61)],metric:'行星架相对转速 '+round((1+q)/2,3)+'×'}
- },{keywords:'行星轮 差动 汽车差速器'})
+      fork.rotation.x=t*(q+speed)/2
+      l.rotation.z=bevelAngle(0,n,n,-1)-speed*t;r.rotation.z=bevelAngle(0,n,n)+q*t;upright.rotation.z=t*(speed-q)/2
+    },labels:[tag('行星轮',upright,0,0,w+.24,-1),tag('右半轴',r,0,0,2.61)],metric:mode?'绳鼓相对转速 '+round(speed,3)+'×':'行星架相对转速 '+round((1+q)/2,3)+'×'}
+ },{aliases:{495:'固定锥轮倍速器',503:'锥齿差速器'},presets:{495:[0,18,1]},keywords:'行星轮 差动 汽车差速器'})
 
 const intermittent=model(74,'间歇','缺齿锥轮分配器','连续旋转 → 两路间歇',
  '只在输入锥轮的一段圆周保留轮齿。它们依次经过左右齿轮，让两根输出轴交替转动。',

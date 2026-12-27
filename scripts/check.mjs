@@ -41,7 +41,7 @@ function verify(m,p,strict){
       }
     }
   }
-  assert.ok(moved,'没有运动')
+  assert.equal(moved,!m.stationaryWhen?.(p),moved?'应当保持静止':'没有运动')
   g.traverse(o=>o.geometry?.dispose())
   total++
   return pose.join('|')

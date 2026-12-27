@@ -2,7 +2,7 @@ import {T,PI,TAU,mod,floor,plate,hole,cos,sin,acos,hypot,atan2,sqrt,abs,min,max,
 import {gearbox,lateral} from '../lib/bevel.js'
 import {band,cord,routing} from '../lib/bands.js'
 import {screw} from '../lib/helix.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const split=model(243,'带传动','一带双立轴','水平轴 → 两根竖轴',
   '同一根绳带绕过两边的立轴带轮，再经两只导轮下沉，包住中间的水平轴轮。',

@@ -1,5 +1,5 @@
 import {T,PI,TAU,sin,cos,sqrt,asin,min,max,abs,hypot,xy,place,face,model,pick,range,round,group,bench,post,pin,bore,box,ring,disc,ball,mesh,arm,pulley,rodX,rodY,bolt,strut,coil,mat,tag,orange,iron,steel,bright,brass,paint,dark} from '../lib/solid.js'
-import {trio,bearing} from './bevel.js'
+import {trio,bearing} from '../lib/transmission.js'
 import {bevel,gearbox,lateral,bevelAngle} from '../lib/bevel.js'
 import {load} from '../lib/hoist.js'
 

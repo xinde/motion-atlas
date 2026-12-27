@@ -5,7 +5,7 @@ import {cord} from '../lib/bands.js'
 import {escapeWheel,beats} from '../lib/clockwork.js'
 import {gear,annulus,meshAngle} from '../lib/gears.js'
 import {connecting} from '../lib/linkage.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const loop=model(399,'螺旋','双螺母收紧链环','螺母转动 → 链环缩短',
  '每个半环一边是螺杆，另一边是活动螺母。两只螺母同时调节，使链环两侧等量缩短。',

@@ -123,6 +123,6 @@ const comb=model([217,218],'凸轮','精梳机间歇送辊','凸轮往复 → �
      const p=[x+1.15+.442*f,0],q=xy(X,0,1.004,lever.rotation.z)
      place(stud,p);place(tie,p,angle(p,q));stem.scale.x=dist(p,q)-.201;stem.position.x=dist(p,q)/2
    },labels:[tag('心形槽',cam,-1.16,.784,.152,-1),tag('送辊',roller,0,0,.417)],metric:'每周期净进给 120°'}
- },{aliases:{217:'精梳心形凸轮',218:'精梳槽轮拨钩'}})
+ },{views:{217:'正面',218:'立体'},angles:{218:190},aliases:{217:'精梳心形凸轮',218:'精梳槽轮拨钩'}})
 export default [doubleCam,segment,alternating,stops,comb]
 

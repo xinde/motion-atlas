@@ -2,7 +2,7 @@ import {PI,TAU,cos,sin,mod,abs,min,max,group,bench,post,pin,bore,pulley,arm,ring
 import {screw,nut} from '../lib/helix.js'
 import {gearbox,lateral} from '../lib/bevel.js'
 import {gear,rack,meshAngle} from '../lib/gears.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 const travel=model(104,'螺旋','行走蜗轮滑座','蜗轮转动 → 滑座平移',
  '固定长螺杆，转动蜗轮，轮轴便带着整个滑座沿螺杆移动。','它与固定轮轴的蜗杆传动使用同一对啮合件。这里让蜗轮连同轴承座移动，每越过一齿，轮心就移过一个螺距。演示时左右往返。',

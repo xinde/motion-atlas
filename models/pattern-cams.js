@@ -2,7 +2,7 @@ import {T,PI,TAU,sin,cos,sqrt,tan,acos,atan2,hypot,min,max,abs,mod,xy,place,face
 import {roller,rollerHeight,polar,cam,support,rockerAngle} from '../lib/cam.js'
 import {lateral} from '../lib/bevel.js'
 import {sweep} from '../lib/helix.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {Xguide,Yguide,crankDisk,connecting} from '../lib/linkage.js'
 
 const axial=model(136,'凸轮','齿形端面凸轮','连续旋转 → 短程振动',

@@ -2,7 +2,7 @@ import {T,PI,TAU,mod,sin,cos,asin,atan2,sqrt,abs,xy,dist,angle,face,place,group,
 import {board,trace,pencil,ink} from '../lib/drawing.js'
 import {cord} from '../lib/bands.js'
 import {bevel,lateral,bevelAngle} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {gear,rack} from '../lib/gears.js'
 import {screw,nut} from '../lib/helix.js'
 import {crankDisk} from '../lib/linkage.js'

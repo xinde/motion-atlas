@@ -2,7 +2,7 @@ import {T,PI,TAU,sin,cos,sqrt,asin,acos,atan2,min,max,floor,abs,xy,mod,clamp,ran
 import {bevel,bevelAngle,lateral,gearbox} from '../lib/bevel.js'
 import {gear,rack} from '../lib/gears.js'
 import {sweep,nut,screw} from '../lib/helix.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {connecting} from '../lib/linkage.js'
 
 const index=model(364,'间歇','斜槽滚子分度器','连续旋转 → 垂轴间歇转动',

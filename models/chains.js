@@ -1,6 +1,6 @@
 import {T,PI,TAU,sin,cos,atan2,abs,mod,floor,min,max,sqrt,hypot,xy,crossing,place,face,ring,sector,disc,box,group,plate,path,hole,pin,bore,arm,bench,post,pulley,rodX,rodY,tag,model,pick,range,round,steel,dark,bright,orange,brass,iron,paint} from '../lib/solid.js'
 import {gearbox,bevelAngle} from '../lib/bevel.js'
-import {trio,bearing} from './bevel.js'
+import {trio,bearing} from '../lib/transmission.js'
 import {connecting} from '../lib/linkage.js'
 
 const six=model(226,'轮系','六锥轮合成传动','同齿数输入 → 差动增速',

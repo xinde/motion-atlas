@@ -1,7 +1,7 @@
 import {T,PI,TAU,cos,sin,tan,asin,acos,atan2,hypot,abs,sqrt,max,min,mod,floor,xy,face,place,round,model,pick,range,tag,bench,post,group,ring,disc,rodY,rodX,box,pin,arm,sector,turned,pulley,bore,orange,steel,brass,dark,paint,iron,bright,belt,rope} from '../lib/solid.js'
 import {connecting,rail} from '../lib/linkage.js'
 import {gearbox,lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {ratchet,ratchetPawl} from '../lib/ratchet.js'
 import {band,cord,routing} from '../lib/bands.js'
 

@@ -2,7 +2,7 @@ import {T,PI,TAU,pulley,xy,atan2,sin,cos,tan,sqrt,abs,acos,asin,clamp,mod,min,ma
 import {sweep} from '../lib/helix.js'
 import {gearbox,lateral} from '../lib/bevel.js'
 import {lifterStand} from '../lib/cam.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 
 function bandFace(g,m,fn,start=0,end=TAU,n=180){
   return sweep(g,m,t=>{

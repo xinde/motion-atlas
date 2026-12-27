@@ -2,7 +2,7 @@ import {T,PI,TAU,deg,cos,sin,atan2,sqrt,hypot,xy,min,max,mod,clamp,smooth,round,
 import {gear,meshAngle} from '../lib/gears.js'
 import {screw,nut} from '../lib/helix.js'
 import {lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {connecting,rail,Xguide} from '../lib/linkage.js'
 
 // Fixed length output link with the far end constrained by a straight guide.

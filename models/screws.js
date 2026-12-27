@@ -1,7 +1,7 @@
 import {T,PI,TAU,sin,cos,deg,abs,max,min,group,model,pick,range,round,bench,post,pin,pulley,box,ring,disc,rodX,rodY,ball,bolt,tag,bore,orange,iron,bright,dark,steel,brass,paint} from '../lib/solid.js'
 import {screw,nut} from '../lib/helix.js'
 import {gearbox,lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 const pitch=range('螺距',.235,.58,.005,.38)
 const boltNut=model(102,'螺旋','螺栓与螺母','旋转运动 → 轴向移动',
  '握住螺栓转动螺母。每旋转一圈，螺母沿轴向移动一个螺距。','从斜上方看，内外螺纹的凸起和凹槽交错。调整螺距可以比较相同转数下的位移。为保证螺母始终留在螺栓上，每行程三圈，随后退回。',

@@ -1,7 +1,7 @@
 import {T,PI,TAU,sin,cos,sqrt,atan2,asin,acos,clamp,hypot,smooth,mod,abs,xy,dist,angle,face,crossing,place,bench,post,group,model,range,pick,round,arm,pin,bore,ring,box,bolt,pulley,disc,rodY,rodX,ball,guide,tag,steel,orange,bright,iron,brass,dark,paint,rope,turned} from '../lib/solid.js'
 import {crankDisk,connecting} from '../lib/linkage.js'
 import {lateral} from '../lib/bevel.js'
-import {bearing} from './bevel.js'
+import {bearing} from '../lib/transmission.js'
 import {screw,nut} from '../lib/helix.js'
 import {gear,meshAngle} from '../lib/gears.js'
 import {load,sheave} from '../lib/hoist.js'
@@ -119,7 +119,7 @@ const eccentric=model([262,263,265],'摩擦','锥面随动变速','锥轮转动 
       wheel.rotation.z=-shaft.rotation.z*R/r
       stem.scale.z=2.538-H-.104;stem.position.y=(2.538+H+.104)/2
     },labels:[tag('摩擦滚子',follower,0,.441,0),tag('锥轮',cone,0,-R,-1.113,-1,1)]}
- },{aliases:{262:'偏心锥轮端视',263:'偏心锥轮侧视',265:'移动式摩擦滚轮'},presets:{265:[1,.173,.21]}})
+ },{views:{262:'右侧',263:'正面'},aliases:{262:'偏心锥轮端视',263:'偏心锥轮侧视',265:'移动式摩擦滚轮'},presets:{265:[1,.173,.21]}})
 
 const rest=model(268,'连杆','滚轮支点摆杆','曲柄转动 → 起伏与滑移',
  '长杆一端跟着曲柄销转，另一端搭在固定滚轮上，沿支点同时滑动和摆动。',
