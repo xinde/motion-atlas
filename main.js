@@ -1,7 +1,11 @@
 import {viewer} from './viewer.js'
-import models from './mechanisms.js'
+import {catalog,resolve,loadModel,refName,match,sources} from './lib/catalog.js'
+import {refId,original,normalize,format} from './lib/model.js'
 const $=s=>document.querySelector(s)
 const icons={
+ sliders:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ star:'<path d="m12 2 3 6.4 7 .9-5.1 5 1.2 7-6.1-3.5-6.1 3.5 1.2-7-5.1-5 7-.9z"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 1 1 4.1 2.6c-.9.4-1.3 1-1.3 2M12 16.6v.2"/>',
  full:'<path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/>',
  small:'<path d="M8 3v5H3m18 0h-5V3M3 16h5v5m8 0v-5h5"/>',
@@ -27,8 +31,13 @@ try{view=viewer(canvas,$('#labels'))}catch(error){
   throw error
 }
 const thumb=import.meta.env.DEV&&new URLSearchParams(location.search).has('thumb')
-const pad=n=>String(n).padStart(2,'0')
-let index,angle,turns=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!thumb,rate=1,dir=1,last=0
+let item,spec,values,source,angle=0,turns=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!thumb,rate=1,dir=1,last=0
+let generation=0,scheduled=0
+const paramsByKey=new Map()
+const narrow=matchMedia('(max-width: 975px)')
+const saved=new Set()
+try{for(const k of JSON.parse(localStorage.getItem('atlas-saved')||'[]'))saved.add(k)}catch{}
+const notice=$('#notice')
 function play(on){
   playing=on
   const b=$('#play')
@@ -54,36 +63,175 @@ function frame(now){
   update(advance);last=now
   requestAnimationFrame(frame)
 }
-function choose(i){
-  const m=models[index=i]
-  turns=0;angle=m.angle
-  $('#number').textContent='FIG. '+pad(i+1);$('#type').textContent=m.type
-  $('h1').textContent=m.title;$('#description').textContent=m.desc
-  document.title=m.title+' · 机械图鉴'
-  view.open(m,thumb);play(playing);update()
-  if(thumb)return
-  Array.from(page.children).forEach((b,k)=>b.setAttribute('aria-current',k===i))
-  const card=page.children[i]
-  if(card.offsetLeft<page.scrollLeft-1||card.offsetLeft+card.offsetWidth>page.scrollLeft+page.clientWidth+1)page.scrollLeft=card.offsetLeft
+function star(){
+  const on=saved.has(item.key)
+  $('#save').setAttribute('aria-pressed',on)
+  $('#save span').textContent=on?'已收藏':'收藏'
+  $('#save').title=on?'取消收藏':'收藏当前机构'
+  $('#save').setAttribute('aria-label',$('#save').title)
 }
-function library(el){
-  models.forEach((m,i)=>{
-    const b=document.createElement('button')
-    b.setAttribute('aria-current',index===i)
-    b.innerHTML='<small>'+pad(i+1)+'</small><img alt="" src="./thumb/'+(i+1)+'.webp"><span>'+m.title+'</span>'
-    b.onclick=()=>{dialog.close();if(index!==i)location.hash='m'+(i+1)}
-    el.append(b)
+$('#save').onclick=()=>{
+  if(!item)return
+  if(saved.has(item.key))saved.delete(item.key);else saved.add(item.key)
+  try{localStorage.setItem('atlas-saved',JSON.stringify([...saved]))}catch{}
+  star()
+}
+function parameters(open){
+  $('#parameters').hidden=!open
+  $('#adjust').setAttribute('aria-expanded',open)
+  $('main').classList.toggle('editing',open)
+}
+$('#adjust').onclick=()=>parameters($('#parameters').hidden)
+narrow.onchange=()=>parameters(!narrow.matches)
+function referenceNumber(){
+  const presets=spec.presets||{}
+  for(const n of spec.refs){
+    if((presets[n]||spec.defaults).every((v,i)=>v===values[i]))return n
+  }
+  const variants=spec.refs.filter(n=>Object.hasOwn(presets,n))
+  if(variants.length){
+    const slots=spec.controls.map((c,i)=>c.choices?i:-1).filter(i=>i>=0)
+    if(slots.length)return spec.refs.find(n=>slots.every(i=>(presets[n]||spec.defaults)[i]===values[i]))||source
+  }
+  return source
+}
+function syncUI(){
+  const n=referenceNumber()
+  $('#number').textContent=refName(item,n)
+  const display=item.aliases[n]||item.title
+  $('h1').textContent=display
+  $('h1').classList.toggle('long',display.length>7)
+  document.title=display+' · 机械图鉴'
+  $('#resetParams').disabled=values.every((v,i)=>v===(spec.presets?.[source]||spec.defaults)[i])
+}
+function redraw(){
+  scheduled=0
+  const metric=view.open(spec,values,false,true)
+  $('#metric').textContent=metric
+  paramsByKey.set(item.key,values)
+  const base=source?'b'+source:item.key
+  const suffix=values.every((v,i)=>v===(spec.presets?.[source]||spec.defaults)[i])?'':'~'+values.join(',')
+  history.replaceState(null,'','#'+base+suffix)
+  syncUI()
+  update()
+}
+function controls(){
+  const area=$('#knobs')
+  area.replaceChildren()
+  spec.controls.forEach((c,i)=>{
+    const row=document.createElement('label')
+    const heading=document.createElement('span')
+    heading.textContent=c.name
+    const readout=document.createElement('b')
+    const field=document.createElement(c.choices?'select':'input')
+    row.append(heading,readout,field);area.append(row)
+    field.setAttribute('aria-label',c.name)
+    if(c.choices){
+      c.choices.forEach((s,j)=>field.add(new Option(s,j)))
+    }else{
+      field.type='range'
+      field.min=c.min;field.max=c.max;field.step=c.step
+    }
+    field.value=values[i]
+    const refresh=()=>{
+      if(c.choices)return
+      readout.textContent=format(c,values[i])
+      field.style.setProperty('--pct',((values[i]-c.min)*100/(c.max-c.min))+'%')
+      field.setAttribute('aria-valuetext',readout.textContent)
+    }
+    refresh()
+    field.oninput=()=>{
+      values[i]=+field.value
+      refresh()
+      if(!scheduled)scheduled=requestAnimationFrame(redraw)
+    }
   })
+  syncUI()
 }
-function route(){
-  const n=Number(location.hash.slice(2))
-  choose(Number.isInteger(n)&&models[n-1]?n-1:0)
+$('#resetParams').onclick=()=>{
+  if(!spec)return
+  values=normalize(spec,spec.presets?.[source])
+  controls();cancelAnimationFrame(scheduled);redraw()
 }
-if(!thumb)library(page)
-route()
-if(thumb)window.drawThumbnail=choose
-else requestAnimationFrame(frame)
-window.onhashchange=route
+async function choose(target){
+  const id=++generation
+  cancelAnimationFrame(scheduled);scheduled=0
+  if(!thumb){
+    notice.hidden=false
+    notice.textContent='正在组装模型…'
+    $('article').inert=true
+  }
+  try{
+    const entry=await loadModel(target.item)
+    if(id!==generation)return
+    item=target.item;source=target.num;spec=entry
+    const restored=target.params||spec.presets?.[source]||spec.defaults
+    values=normalize(spec,restored)
+    const metric=view.open(spec,values,thumb)
+    turns=0;angle=spec.angle
+    update()
+    if(thumb)return
+    $('#type').textContent=spec.type
+    $('#description').textContent=spec.desc
+    $('#metric').textContent=metric
+    controls();star();play(playing)
+    page.querySelector('[aria-current=true]')?.removeAttribute('aria-current')
+    const card=page.children[item.index]
+    card.setAttribute('aria-current','true')
+    if(card.offsetLeft<page.scrollLeft-1||card.offsetLeft+card.offsetWidth>page.scrollLeft+page.clientWidth+1)page.scrollLeft=card.offsetLeft
+    notice.hidden=true
+  }catch(e){
+    if(thumb)throw e
+    console.error(e)
+    notice.textContent='模型载入失败，请检查网络后刷新。'
+  }finally{if(id===generation)$('article').inert=false}
+}
+const observe=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)if(isIntersecting){
+    target.src=target.dataset.src
+    observe.unobserve(target)
+  }
+},{rootMargin:'90px'})
+function navigate(m,ref){
+  dialog.close()
+  const old=paramsByKey.get(m.key)
+  const route=ref?'b'+ref:m.key+(old?'~'+old.join(','):'')
+  if(location.hash==='#'+route)return
+  location.hash=route
+}
+function library(el,items,ref=0){
+  const frag=document.createDocumentFragment()
+  el.querySelectorAll('img[data-src]').forEach(img=>observe.unobserve(img))
+  for(const m of items){
+    const b=document.createElement('button')
+    if(m===item)b.setAttribute('aria-current','true')
+    const n=ref||m.refs[0]
+    const txt=ref?m.aliases[ref]||m.title:m.title
+    const code=n?refId(n):'E'+m.legacy
+    b.title=txt+' · '+(n?m.refs.map(refId).join(' / '):'拓展示例')
+    b.innerHTML='<small>'+code+'</small><img decoding="async" alt=""><span>'+txt+'</span>'
+    const img=b.querySelector('img')
+    img.dataset.src=m.image;observe.observe(img)
+    b.onclick=()=>navigate(m,ref)
+    frag.append(b)
+  }
+  el.replaceChildren(frag)
+}
+function route(){choose(resolve(location.hash))}
+if(thumb){
+  window.drawThumbnail=async key=>{
+    const item=catalog.find(m=>m.key===key)
+    await choose({item,num:item.refs[0]})
+    update()
+    return canvas.toDataURL('image/webp',.906)
+  }
+}else{
+  $('#total').textContent=catalog.length
+  parameters(!narrow.matches)
+  library(page,catalog)
+  route();window.onhashchange=route
+  requestAnimationFrame(frame)
+}
 $('#play').onclick=()=>play(!playing)
 $('#restart').onclick=()=>{turns=0;angle=0;update()}
 $('#reverse').onclick=e=>{dir*=-1;e.currentTarget.setAttribute('aria-pressed',dir<0)}
@@ -115,12 +263,47 @@ function show(title,html){
   $('#content').innerHTML=html
   dialog.showModal()
 }
-$('#all').onclick=()=>{show('全部机构','<div class="gallery"></div>');library($('.gallery'))}
-$('#principle').onclick=()=>{
-  const m=models[index]
-  show(m.title,'<small>'+m.en+'</small><h3>工作原理</h3><p>'+m.detail+'</p><h3>常见应用</h3><p>'+m.use+'</p>')
+let filter='',sortBy='default',query=''
+$('#all').onclick=()=>{
+  show('全部机构',$('#browser').innerHTML)
+  const input=$('#search')
+  $('.query i').innerHTML=icon('search')
+  input.value=query
+  $('#order').value=sortBy
+  const cats=[...new Set(catalog.map(m=>m.cat))]
+  function filterResults(){
+    const numeric=query.trim().match(/^(?:图|#|b|fig\.?)?0*(\d+)$/i)
+    const ref=numeric?+numeric[1]:0
+    const list=catalog.filter(m=>(!filter||m.cat===filter)&&match(m,query)&&(sortBy!=='saved'||saved.has(m.key)))
+    if(sortBy==='number')list.sort((a,b)=>(a.refs[0]||Infinity)-(b.refs[0]||Infinity))
+    $('#result').textContent=list.length+' 个机构'+(!query&&!filter&&sortBy!=='saved'?' · 对应 '+sources.size+' 幅原图':'')
+    library($('.gallery'),list,ref)
+    $('.gridScroll').scrollTop=0
+    $('#empty').hidden=list.length>0
+    $('#empty').textContent=sortBy==='saved'&&!saved.size?'还没有收藏，点击模型上方的星标即可收藏。':'无匹配机构，试试其他图号或分类。'
+    Array.from($('#filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',(cats[i-1]||'')===filter))
+  }
+  for(const name of ['',...cats]){
+    const btn=document.createElement('button')
+    btn.textContent=name||'全部';btn.onclick=()=>{filter=name;filterResults()}
+    $('#filters').append(btn)
+  }
+  input.oninput=()=>{
+    query=input.value
+    if(/\d/.test(query)){filter='';if(sortBy==='saved')$('#order').value=sortBy='default'}
+    filterResults()
+  }
+  input.onkeydown=e=>{if(e.key==='Enter')$('.gallery button')?.click()}
+  $('#order').onchange=e=>{sortBy=e.target.value;filterResults()}
+  filterResults()
+  if(!narrow.matches)input.focus()
 }
-$('#help').onclick=()=>show('操作指南','<h3>从不同角度观察</h3><p>拖动模型旋转，滚轮缩放，按住右键拖动可平移。触屏上单指旋转，双指捏合缩放或平移。</p><p>点击立方体切换视角，点击取景框恢复初始视角。标签按钮可开关零件名称。</p><h3>手动驱动</h3><p>拖动进度条可暂停并改变驱动相位。按空格播放或暂停，按 ← 或 → 每次调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><p>机构为运动原理示意，部分支撑、紧固件与锁止结构已简化。</p>')
+$('#principle').onclick=()=>{
+  const refs=spec.refs.map(n=>'<div class="citation"><button data-ref="'+n+'">'+refName(item,n)+' '+(item.aliases[n]||spec.title)+'</button><a href="'+original(n)+'" target="_blank" rel="noopener noreferrer">原图 ↗</a></div>').join('')
+  show(spec.title,'<small>'+spec.cat+' · '+spec.type+'</small><h3>工作原理</h3><p>'+spec.detail+'</p>'+(spec.use?'<h3>常见应用</h3><p>'+spec.use+'</p>':'')+(refs?'<h3>原书图号</h3>'+refs:'<h3>拓展示例</h3><p>图鉴补充的运动示例，未占用原书图号。</p>'))
+  document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>navigate(item,+b.dataset.ref))
+}
+$('#help').onclick=()=>show('操作指南','<h3>选择和调节</h3><p>在全部机构中按名称、分类或原图号查找。同一机构的视图和参数变体合并在一起。调节参数后可复制浏览器地址分享当前配置，重置可回到预设值。</p><h3>从不同角度观察</h3><p>拖动模型旋转，滚轮缩放，按住右键拖动可平移。触屏上单指旋转，双指捏合缩放或平移。</p><p>点击立方体切换视角，点击取景框恢复初始视角。标签按钮可开关零件名称。</p><h3>手动驱动</h3><p>拖动进度条可暂停并改变驱动相位。按空格播放或暂停，按 ← 或 → 每次调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><p>机构为运动原理示意，部分支撑、紧固件与锁止结构已简化。</p>')
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 function scrollList(sign){
@@ -146,7 +329,7 @@ $('#full').onclick=async()=>{
 }
 document.onfullscreenchange=()=>fullIcon(!!document.fullscreenElement)
 document.addEventListener('keydown',e=>{
-  if(dialog.open)return
+  if(dialog.open||e.target.closest('#parameters,select'))return
   if(e.key==='Escape')fullIcon(false)
   if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();play(!playing)}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
@@ -155,3 +338,10 @@ document.addEventListener('keydown',e=>{
     update()
   }
 })
+
+new ResizeObserver(()=>{
+  const bottom=$('#parameters').getBoundingClientRect().bottom-$('header').offsetHeight
+  $('main').style.setProperty('--panel',Math.max(0,bottom-104)+'px')
+  $('main').style.setProperty('--tool-y',(bottom+8)+'px')
+}).observe($('#parameters'))
+

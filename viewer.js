@@ -52,80 +52,123 @@ export function viewer(canvas,labels){
   orbit.enableDamping=false;orbit.zoomSpeed=1.13
   orbit.minZoom=.5;orbit.maxZoom=4.5;orbit.screenSpacePanning=true
   let root,model,parts,items=[],W,H,thumb=false,dirty=true,visible=true
-  let scale,cx,cy,fitPoints=[]
-  const worldUp=vec(),offset=vec(),ray=new T.Raycaster(),ndc=new T.Vector2()
-  // Fit a tilted base without changing the zoom or the user's pan.
-  function refit(){
-    worldUp.set(0,1,0).applyQuaternion(camera.quaternion)
-    const mobile=W<=720,top=mobile?116:10,bottom=H-(mobile?73:H<500?76:90)
-    let k=scale
-    if(!thumb)for(const p of fitPoints){
-      const y=worldUp.dot(p)
-      if(y>.001)k=Math.min(k,(cy-top)/y)
-      if(y<-.001)k=Math.min(k,(bottom-cy)/-y)
+  let fitPoints=[],center=vec(),origin=vec(),focus,rect,changing=true
+  const xAxis=vec(),yAxis=vec(),offset=vec(),ray=new T.Raycaster(),ndc=new T.Vector2()
+  // Sample the entire stroke once when a model is built. Frame its extremal
+  // points, not a rotating bounding box whose size would pulse every frame.
+  function measure(){
+    const dirs=[]
+    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)
+      if(i||j||k)dirs.push(vec(i,j,k))
+    dirs.push(vec(.918,0,-.398),vec(-.918,0,.398),vec(-.164,.914,-.378),vec(.164,-.914,.378))
+    const scores=dirs.map(()=>-Infinity),p=vec(),points=dirs.map(()=>vec())
+    const list=[]
+    root.traverse(o=>{if(o.geometry?.attributes?.position)list.push(o)})
+    for(let i=0;i<12;i++){
+      parts.move(i*Math.PI/6)
+      root.updateMatrixWorld(true)
+      for(const o of list){
+        const a=o.geometry.attributes.position
+        if(!o.visible||!a.count)continue
+        for(let j=0;j<a.count;j+=Math.max(1,Math.floor(a.count/61))){
+          p.fromBufferAttribute(a,j).applyMatrix4(o.matrixWorld)
+          for(let k=0;k<dirs.length;k++){
+            const s=dirs[k].dot(p)
+            if(s>scores[k]){scores[k]=s;points[k].copy(p)}
+          }
+        }
+      }
     }
+    const bounds=new T.Box3().setFromPoints(points)
+    bounds.getCenter(center)
+    fitPoints=points.map(p=>p.sub(center))
+    return bounds
+  }
+  function refit(){
+    if(!rect)return
+    xAxis.set(1,0,0).applyQuaternion(camera.quaternion)
+    yAxis.set(0,1,0).applyQuaternion(camera.quaternion)
+    let l=Infinity,r=-Infinity,t=-Infinity,b=Infinity
+    for(const p of fitPoints){
+      const x=xAxis.dot(p),y=yAxis.dot(p)
+      l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y)
+    }
+    const k=Math.min(rect.w/(r-l+.05),rect.h/(t-b+.05))
+    const cx=rect.x-(l+r)*k/2,cy=rect.y+(t+b)*k/2
     Object.assign(camera,{left:-cx/k,right:(W-cx)/k,top:cy/k,bottom:-(H-cy)/k})
-    camera.updateProjectionMatrix()
+    camera.updateProjectionMatrix();changing=false
   }
   function preset(name='立体'){
-    orbit.target.set(0,-.29,0);camera.zoom=1
-    camera.position.copy(vec(...views[name]).normalize().multiplyScalar(23).add(orbit.target))
-    orbit.update();camera.updateProjectionMatrix();dirty=true
+    orbit.target.copy(center);camera.zoom=1
+    camera.position.copy(vec(...views[name]).normalize().multiplyScalar(25).add(center))
+    orbit.update();changing=dirty=true
   }
   function resize(){
     if(!model)return
-    W=thumb?420:canvas.clientWidth;H=thumb?244:canvas.clientHeight
-    const mobile=W<=720,compact=W<=975
-    renderer.setPixelRatio(thumb?1:Math.min(2,devicePixelRatio))
-    renderer.setSize(W,H,false)
-    const upper=mobile?118:20,lower=mobile?77:94
-    scale=thumb?Math.min(W*.975/model.span,H/6.975):Math.min(
-      W*(mobile?.89:compact?.62:.645)/model.span,
-      Math.max(190,H-upper-lower)/(model.span>8.4?5.94:6.47))
-    cx=thumb?W*.5:W*(mobile?.49:compact?.575:.566);cy=thumb?.5*H:(H+upper-lower)*.5-(mobile?0:Math.min(H*.033,24))
-    refit();dirty=true
+    W=thumb?360:canvas.clientWidth;H=thumb?208:canvas.clientHeight
+    if(!W||!H)return
+    const mobile=W<=720
+    const ratio=thumb?1:Math.min(2,devicePixelRatio)
+    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
+    if(canvas.width!==Math.floor(W*ratio)||canvas.height!==Math.floor(H*ratio))renderer.setSize(W,H,false)
+    if(thumb)rect={w:W*.934,h:H*.893,x:W*.495,y:H*.485}
+    else {
+      const lower=mobile?76:(H<500?82:103)
+      const upper=mobile?115:Math.min(45,H*.062)
+      const left=mobile?8:Math.max(240,Math.min(W*.258,430))
+      const right=mobile?8:Math.max(78,Math.min(W*.095,154))
+      rect={w:(W-left-right)*.949,h:Math.max(120,H-lower-upper)*.961,
+        x:(W+left-right)/2,y:(H+upper-lower)/2}
+    }
+    dirty=changing=true
   }
-  function open(spec,isThumb=false){
+  function open(spec,params,isThumb=false,keepView=false){
+    const next=new T.Group()
+    const assembly=spec.build(next,params)
+    const lastCenter=center.clone()
     if(root){
       scene.remove(root)
-      root.traverse(o=>o.geometry?.dispose())
+      root.traverse(o=>{
+        o.geometry?.dispose()
+        if(o.material?.userData.owned)o.material.dispose()
+      })
     }
     model=spec;thumb=isThumb
-    root=new T.Group();scene.add(root)
-    parts=model.build(root)
-    const base=root.children[0],bottom=base.position.y-.421
+    root=next;scene.add(root);parts=assembly
+    const bounds=measure(),bottom=root.userData.floor??bounds.min.y
     ground.position.y=bottom;contact.position.y=bottom+.001
-    const size=new T.Box3().setFromObject(base).getSize(vec())
-    fitPoints=[]
-    for(const i of [-1,1])for(const j of [-1,1]){
-      fitPoints.push(vec(i*size.x/2,bottom+.29,j*size.z/2))
-      fitPoints.push(vec(i*size.x*.33,2.06,j*.41))
-    }
-    if(model.en==='Eccentric cam')fitPoints.push(vec(0,3.53,0))
-    if(model.en==='V-twin mechanism')fitPoints.push(vec(-2.1,2.46,-.5))
+    const base=root.children[0],box=new T.Box3().setFromObject(base)
+    const size=box.getSize(vec())
+    contact.position.x=box.getCenter(vec()).x;contact.position.z=box.getCenter(vec()).z
     contact.scale.set(size.x*1.27,size.z*1.67,1)
     labels.replaceChildren()
-    items=parts.labels.map(([name,object,x,y,z,dx,dy])=>{
+    items=thumb?[]:parts.labels.map(([name,object,x,y,z,dx,dy])=>{
       const tag=document.createElement('div')
       tag.className='tag';tag.innerHTML='<i></i><b></b>'
       tag.lastChild.textContent=name;labels.append(tag)
       return {tag,object,point:vec(x,y,z),dx,dy}
     })
-    preset();resize()
+    if(!keepView)preset()
+    else{
+      const delta=center.clone().sub(lastCenter)
+      orbit.target.add(delta);camera.position.add(delta);orbit.update()
+    }
+    resize()
+    return parts.metric||''
   }
-  orbit.addEventListener('change',()=>{dirty=true})
+  orbit.addEventListener('change',()=>{dirty=changing=true})
   function render(t,force=false){
     if(!parts || (!force&&!dirty))return
-    refit()
+    if(changing)refit()
     parts.move(t)
     renderer.render(scene,camera)
     if(!thumb&&visible){
       for(const {tag,object,point,dx,dy} of items){
         const anchor=object.localToWorld(point.clone()),pos=anchor.clone().project(camera)
         const x=(1+pos.x)*W/2,y=(1-pos.y)*H/2
-        const len=W<721?48:Math.min(131,H*.204)
+        const len=W<721?Math.min(45,Math.max(9,(Math.max(x,W-x)===x?W-x:x)-60)):Math.min(131,H*.204)
         const sy=dy<0&&y-len<(W<=720?104:13)?1:dy>0&&y+len>H-90?-1:dy
-        const sx=dx<0&&x<len*.71+68?1:dx>0&&x>W-len*.71-68?-1:dx
+        const sx=dx<0&&x<len*.71+59?1:dx>0&&x>W-len*.71-59?-1:dx
         tag.style.transform='translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'
         tag.firstChild.style.width=len+'px'
         tag.lastChild.style.transform='translate('+(len*.707+21)+'px,calc('+len*.707+'px - 50%)) scale('+sx+','+sy+')'
