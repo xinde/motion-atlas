@@ -10,6 +10,10 @@ export function library(dialog, select) {
     const keys = JSON.parse(localStorage.getItem('atlas-saved') || '[]')
     if (Array.isArray(keys)) for (const key of keys) saved.add(key)
   } catch {}
+  let available = new Set(),
+    refreshGallery,
+    autoOffline = false,
+    online = navigator.onLine
   let item,
     source,
     spec,
@@ -20,7 +24,7 @@ export function library(dialog, select) {
   function show(title, html) {
     $('dialog h2').textContent = title
     $('#content').innerHTML = html
-    dialog.showModal()
+    if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0
   }
   function star() {
@@ -61,6 +65,8 @@ export function library(dialog, select) {
     clearImages(el)
     for (const m of items) {
       const b = document.createElement('button')
+      b.dataset.family = m.file
+      b.classList.toggle('needs-network', !online && !available.has(m.file))
       if (m === item) b.setAttribute('aria-current', 'true')
       const ref = matchingRef(m, term),
         n = ref || m.refs[0]
@@ -73,6 +79,10 @@ export function library(dialog, select) {
       if (!ref && m.refs.length > 1) b.firstChild.textContent += ' +' + (m.refs.length - 1)
       const img = b.querySelector('img')
       img.dataset.src = m.image
+      img.onload = () => img.classList.toggle('placeholder', img.naturalWidth !== 360)
+      img.onerror = () => {
+        if (!img.src.endsWith('/nut.svg')) img.src = './nut.svg'
+      }
       observe.observe(img)
       b.onclick = () => {
         if (dialog.open) dialog.close()
@@ -84,6 +94,10 @@ export function library(dialog, select) {
   }
 
   function openCatalog() {
+    if (!online && sortBy === 'default') {
+      sortBy = 'offline'
+      autoOffline = true
+    }
     show('全部机构', $('#browser').innerHTML)
     const search = $('#search'),
       order = $('#order'),
@@ -95,19 +109,27 @@ export function library(dialog, select) {
     const scroll = $('.gridScroll')
     function results(top = 0) {
       const list = catalog.filter(
-        m => (!filter || m.cat === filter) && match(m, query) && (sortBy !== 'saved' || saved.has(m.key))
+        m =>
+          (!filter || m.cat === filter) &&
+          match(m, query) &&
+          (sortBy !== 'saved' || saved.has(m.key)) &&
+          (sortBy !== 'offline' || available.has(m.file))
       )
       if (sortBy === 'number') list.sort((a, b) => (a.refs[0] || Infinity) - (b.refs[0] || Infinity))
       $('#result').textContent =
         list.length +
         ' 个机构' +
-        (!query && !filter && sortBy !== 'saved' ? ' · 对应 ' + sources.size + ' 幅原图' : '')
+        (!query && !filter && !['saved', 'offline'].includes(sortBy)
+          ? ' · 对应 ' + sources.size + ' 幅原图'
+          : '')
       cards($('.gallery'), list, query)
       $('#empty').hidden = list.length > 0
       $('#empty').textContent =
         sortBy === 'saved' && !saved.size
           ? '还没有收藏，点击模型上方的星标即可收藏。'
-          : '无匹配机构，试试其他图号或分类。'
+          : sortBy === 'offline' && !available.size
+            ? '还没有可用的离线机构，请联网后打开图鉴。'
+            : '无匹配机构，试试其他图号或分类。'
       for (const [i, b] of [...filters.children].entries()) b.setAttribute('aria-pressed', cats[i] === filter)
       scroll.scrollTop = top
     }
@@ -135,9 +157,11 @@ export function library(dialog, select) {
       }
     }
     order.onchange = () => {
+      autoOffline = false
       sortBy = order.value
       results()
     }
+    refreshGallery = () => results(scroll.scrollTop)
     results(lastTop)
     scroll.onscroll = () => {
       lastTop = scroll.scrollTop
@@ -202,7 +226,7 @@ export function library(dialog, select) {
   $('#help').onclick = () =>
     show(
       '操作指南',
-      '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><p>参考 <a href="https://507movements.com/toc.html" target="_blank" rel="noopener noreferrer">507 Mechanical Movements</a></p>'
+      '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>安装与离线</h3><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。外部原图需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><p>参考 <a href="https://507movements.com/toc.html" target="_blank" rel="noopener noreferrer">507 Mechanical Movements</a></p>'
     )
   $('#close').onclick = () => dialog.close()
   dialog.onclick = e => {
@@ -211,6 +235,7 @@ export function library(dialog, select) {
   dialog.addEventListener('close', () => {
     if (dialog.open) return
     clearImages(dialog)
+    refreshGallery = null
     $('#content').replaceChildren()
   })
 
@@ -244,6 +269,38 @@ export function library(dialog, select) {
   cards(page, catalog)
 
   return {
+    show,
+    open(mode) {
+      query = ''
+      filter = ''
+      autoOffline = false
+      sortBy = mode
+      lastTop = 0
+      openCatalog()
+    },
+    availability(families) {
+      const wasOnline = online
+      online = navigator.onLine
+      const same = available.size === families.length && families.every(f => available.has(f))
+      if (same && wasOnline === online) return
+      available = new Set(families)
+      if (!online || !wasOnline) {
+        for (const b of document.querySelectorAll('button[data-family]'))
+          b.classList.toggle('needs-network', !online && !available.has(b.dataset.family))
+      }
+      if (!wasOnline && online) {
+        for (const img of document.querySelectorAll('img.placeholder')) {
+          img.removeAttribute('src')
+          observe.observe(img)
+        }
+      }
+      if (autoOffline && online) {
+        autoOffline = false
+        sortBy = 'default'
+        if ($('#order')) $('#order').value = sortBy
+        refreshGallery?.()
+      } else if (sortBy === 'offline' && $('.gallery')) refreshGallery?.()
+    },
     select(target) {
       item = target
       spec = null

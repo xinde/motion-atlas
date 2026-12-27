@@ -3,19 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="application-name" content="机械图鉴" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="机械图鉴" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <meta
       name="description"
       content="通过三维模型探索 507 幅机械运动原图。旋转、缩放、逐帧驱动，直接改变齿数、杆长与传动比。"
     />
     <title>机械图鉴 · Mechanism Atlas</title>
     <link rel="icon" href="./nut.svg" />
-    <script type="module" crossorigin src="./assets/index-D5ilYo51.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CauJeG6h.css">
+    <script type="module" crossorigin src="./assets/index-CzjarypX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CF4IqQUf.css">
   </head>
   <body>
     <header>
       <div class="brand"><img src="./nut.svg" alt="" />机械图鉴<span>MECHANISM ATLAS</span></div>
+      <button id="app" aria-label="安装与离线" aria-haspopup="dialog" title="安装与离线">
+        <i data-icon="download"></i><span>安装应用</span>
+      </button>
       <button id="copy" aria-label="复制当前参数与视角链接" title="复制当前参数与视角链接">
         <i data-icon="copy"></i><span>复制视角</span>
       </button>
@@ -133,11 +143,47 @@
           <option value="default">推荐顺序</option>
           <option value="number">按原图编号</option>
           <option value="saved">只看收藏</option>
+          <option value="offline">可离线使用</option>
         </select>
       </div>
       <div class="gridScroll">
         <div class="gallery"></div>
         <p id="empty" hidden></p></div
     ></template>
+    <template id="appCenter">
+      <section class="appInfo">
+        <div class="appIdentity">
+          <img src="./icons/atlas-192.png" alt="" width="52" height="52" />
+          <div><strong>机械图鉴</strong><span id="runMode">三维机械互动图鉴</span></div>
+          <button id="installApp" class="appPrimary" hidden>安装</button>
+        </div>
+        <p id="installGuide"></p>
+        <div id="offlineBox">
+          <div class="offlineTitle">
+            <h3>离线图鉴</h3>
+            <span id="connectivity"></span>
+          </div>
+          <p>已浏览的机构自动保存。下载全部后，断网也能旋转模型、调节参数和查看原理。</p>
+          <div class="offlineStats"><strong id="localCount">正在读取…</strong><span id="localSize"></span></div>
+          <progress id="localProgress" max="100" value="0" aria-label="离线资源下载进度"></progress>
+          <p id="offlineMessage" role="status"></p>
+          <div class="offlineActions">
+            <button id="downloadAll" class="appPrimary" disabled>下载全部</button>
+            <button id="localItems" class="appSecondary" disabled>查看已缓存</button>
+            <button id="clearLocal" hidden>清理</button>
+          </div>
+          <div id="confirmClear" hidden>
+            <p>只保留启动文件和当前机构。收藏记录会保留。</p>
+            <div class="offlineActions">
+              <button id="doClear" class="appSecondary">确认清理</button><button id="keepLocal">取消</button>
+            </div>
+          </div>
+        </div>
+        <div class="appVersion">
+          <span id="versionStatus" role="status">应用更新</span>
+          <button id="updateApp">检查更新</button>
+        </div>
+      </section>
+    </template>
   </body>
 </html>

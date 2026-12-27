@@ -40,7 +40,24 @@ const location = async key => {
   await ready()
 }
 try {
-  if (args.includes('--sheet')) {
+  if (args.includes('--app-previews')) {
+    fs.mkdirSync('public/screens', { recursive: true })
+    for (const [width, height, id, name] of [
+      [1440, 900, 92, 'desktop'],
+      [400, 800, 505, 'phone'],
+    ]) {
+      await page.setViewportSize({ width, height })
+      await page.goto(url + '#b' + id)
+      await page.waitForFunction(n => document.getElementById('number')?.textContent.endsWith(String(n)), id)
+      await ready()
+      await page.waitForTimeout(280)
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('#list img[src]')].every(img => img.naturalWidth > 0)
+      )
+      await page.screenshot({ path: 'public/screens/' + name + '.jpg', quality: 88 })
+      if (name === 'desktop') await page.screenshot({ path: 'media/overview.png' })
+    }
+  } else if (args.includes('--sheet')) {
     const list = selected(args)
     await page.setViewportSize({ width: 1120, height: 500 })
     await page.setContent(

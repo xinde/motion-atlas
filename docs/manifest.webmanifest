@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "机械图鉴 · Mechanism Atlas",
+  "short_name": "机械图鉴",
+  "lang": "zh-CN",
+  "description": "用可调节的三维模型探索 507 幅机械运动图，逐帧观察传动、连接和运动轨迹。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#ffffff",
+  "categories": ["education", "reference", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/atlas-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/atlas-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/atlas-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screens/desktop.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "在桌面上修改连杆长度和曲柄半径" },
+    { "src": "screens/phone.jpg", "sizes": "400x800", "type": "image/jpeg", "form_factor": "narrow", "label": "用手指转动三维行星齿轮机构" }
+  ],
+  "shortcuts": [
+    { "name": "全部机构", "url": "./?open=library", "description": "按图号或名称搜索" },
+    { "name": "我的收藏", "url": "./?open=saved" },
+    { "name": "离线图鉴", "url": "./?open=offline" }
+  ]
+}

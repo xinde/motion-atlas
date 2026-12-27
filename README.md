@@ -8,6 +8,20 @@
 
 [![曲柄滑块示例，可调整曲柄半径和连杆长度](media/overview.png)](https://xinde.github.io/motion-atlas/#b92)
 
+## 安装与离线浏览
+
+[打开安装与离线](https://xinde.github.io/motion-atlas/?open=offline) · [查看收藏](https://xinde.github.io/motion-atlas/?open=saved)
+
+- 在电脑或 Android 手机上，点顶部下载图标。浏览器提供安装弹窗时，点“安装”并确认。如果面板只显示提示，请在浏览器菜单里选择安装。[Chrome 安装说明](https://support.google.com/chrome/answer/9658361)
+- 在 iPhone 上，用 Safari 打开图鉴，点“共享” → “添加到主屏幕”。如有“作为网页 App 打开”，开启后点“添加”。[Apple 安装说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+- 在 Mac 的 Safari 中，可以通过“文件” → “添加到程序坞”安装。[Apple 网页 App 说明](https://support.apple.com/zh-cn/104996)
+
+**初次打开请保持联网。** 浏览过的模型会按机构族自动缓存，其他模型继续按需加载。如果准备在无网络环境中使用，建议在安装后的应用内打开“安装与离线”，点“下载全部”，等到显示“已全部下载”。整套站点文件和缩略图约 4.8 MB。断网后仍能搜索图鉴、转动模型、调节参数和查看原理。外部原图仍需联网。
+
+下载可暂停，网络中断后可继续补齐缺失文件。在“全部机构”的筛选菜单中选择“可离线使用”，就能只看本机可打开的模型。清理下载会保留当前机构、启动文件与收藏记录。浏览器或系统清理站点数据后，请重新检查离线状态。
+
+发现新版时可点“更新并重启”，继续查看原来的机构、参数和视角。
+
 ## 先试一个问题
 
 打开[曲柄滑块](https://xinde.github.io/motion-atlas/#b92)，暂停播放，切到正面。把相位从 0° 拖到 180°，滑块就从一个行程端点到达另一个端点。把曲柄半径设成 1，往复行程会变成 2。保持半径不变，再加长连杆，看看两个端点如何一起平移。
@@ -56,10 +70,15 @@ npm run dev
 | `npm run thumbnails -- --missing` | 在开发服务运行时补齐 WebP 缩略图 |
 | `npm run thumbnails -- 92 507` | 重新渲染指定图号对应的卡片 |
 | `npm run test:browser -- --all` | 在浏览器中检查交互与全部 507 个入口 |
-| `npm run build` | 更新目录并把静态站点构建到 `docs/` |
+| `npm run build` | 更新目录、构建 `docs/`、生成离线资源清单和 Service Worker，检查发布文件 |
+| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个离线入口、续传、升级和清理 |
+| `npm run icons` | 从现有矢量标志生成各尺寸的应用图标 |
+| `npm run screens` | 从桌面和手机实拍页面生成应用安装预览与 README 截图 |
 | `npm run preview` | 在本机预览构建结果 |
 
-缩略图和浏览器检查使用 Playwright。首次运行前执行 `npx playwright install chromium`，也可用 `CHROME_BIN` 指定本机可执行文件。脚本默认连接 `http://127.0.0.1:5173/`，可用环境变量 `URL` 改为预览服务或已发布地址。加上 `--all --adjust` 会在遍历图号的同时测试调参与重置。
+缩略图、图标和浏览器检查使用 Playwright。首次运行前执行 `npx playwright install chromium`，也可用 `CHROME_BIN` 指定本机可执行文件。脚本默认连接 `http://127.0.0.1:5173/`，可用环境变量 `URL` 改为预览服务或已发布地址。加上 `--all --adjust` 会在遍历图号的同时测试调参与重置。
+
+离线缓存只在正式构建中启用。先执行 `npm run build`，再执行 `npm run test:pwa`。PWA 检查会在本机临时启动隔离的项目子路径服务器，无需另外运行开发服务。
 
 GitHub Pages 使用 `main` 分支的 `docs/` 目录。修改参数化模型后应同步更新对应缩略图、索引和构建产物。
 

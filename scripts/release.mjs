@@ -39,3 +39,34 @@ for (const file of families) {
   assert.equal(chunks.length, 1, '找不到独立的机构模块 ' + file)
 }
 console.log({ families: families.length, previewCount: previews.length, previewBytes: bytes })
+
+// The web manifest and worker are part of the same release as the bundles.
+// Paths must also work if this project is mounted at /motion-atlas/.
+const app = JSON.parse(fs.readFileSync('docs/manifest.webmanifest', 'utf8'))
+for (const k of ['id', 'start_url', 'scope']) assert.equal(app[k], './')
+assert.equal(app.display, 'standalone')
+for (const size of [192, 512]) {
+  assert(app.icons.some(icon => icon.sizes === size + 'x' + size && icon.purpose === 'any'))
+}
+assert(app.icons.some(icon => icon.purpose === 'maskable' && icon.sizes === '512x512'))
+for (const icon of [...app.icons, { src: 'icons/apple-touch-icon.png', sizes: '180x180' }]) {
+  const png = fs.readFileSync('docs/' + icon.src)
+  assert.equal(png.subarray(1, 4).toString(), 'PNG')
+  assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes)
+}
+for (const screen of app.screenshots) assert(fs.statSync('docs/' + screen.src).size > 1000)
+assert(html.includes('rel="manifest"') && html.includes('rel="apple-touch-icon"'))
+const sw = fs.readFileSync('docs/sw.js', 'utf8')
+const data = JSON.parse(sw.match(/const config = (\{[^\n]+\})/)[1])
+assert.equal(Object.keys(data.groups).length, families.length)
+assert(data.shell.includes(data.entry))
+assert(data.shell.length < 22, 'PWA 启动资源过多')
+assert(data.shell.filter(f => f.startsWith('thumb/')).length === 1)
+assert(data.shell.every(path => path in data.sizes))
+assert(dist.every(f => 'assets/' + f in data.sizes))
+for (const [path, bytes] of Object.entries(data.sizes)) {
+  assert(!path.startsWith('/') && !path.includes('..'))
+  assert.equal(fs.statSync('docs/' + path).size, bytes)
+}
+for (const path of previews) assert('thumb/' + path in data.sizes)
+console.log('PWA', data.version, Object.keys(data.sizes).length, 'offline resources')

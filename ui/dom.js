@@ -1,5 +1,10 @@
 export const $ = s => document.querySelector(s)
 const icons = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  offline:
+    '<path d="m3 3 18 18M9 5a17 17 0 0 1 13 3M2 8a16 16 0 0 1 3-1.7M5 12a11 11 0 0 1 4.2-2.3M14 9.5a10 10 0 0 1 5 2.5M8.5 15.5a5 5 0 0 1 6 0M12 19h.01"/>',
+  device: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-3.5-11 2.5 2.5L15 8.5"/>',
+  update: '<path d="M20 11a8 8 0 0 0-14.6-4L3 10m0-6v6h6M4 13a8 8 0 0 0 14.6 4l2.4-3m0 6v-6h-6"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
   sliders:

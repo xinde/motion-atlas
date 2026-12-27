@@ -1,6 +1,7 @@
 import { $, icon } from './ui/dom.js'
 import { library } from './ui/library.js'
 import { parameterPanel } from './ui/parameters.js'
+import { application } from './pwa/client.js'
 import { player, fullscreen } from './ui/player.js'
 import { loadModel } from './lib/catalog.js'
 import { catalog, resolve, referenceFor, configFor, modelLink } from './lib/routes.js'
@@ -13,6 +14,8 @@ const cachedRoutes = new Map()
 const drive = thumb ? null : player($('dialog'))
 let panel,
   browser,
+  offline,
+  blocked,
   viewerTask,
   view,
   spec,
@@ -55,6 +58,18 @@ function redraw() {
   drive.update()
 }
 
+function showUnavailable(item) {
+  blocked = true
+  notice.classList.add('offline-notice')
+  notice.hidden = false
+  notice.innerHTML = '<strong>此机构尚未缓存</strong>联网后可继续打开，或先查看本机已保存的机构。<br>'
+  const local = document.createElement('button')
+  local.textContent = '查看已缓存'
+  local.onclick = () => browser.open('offline')
+  notice.append(local)
+  $('#description').textContent = item.title + '需要联网加载。'
+  cover.hidden = true
+}
 async function choose(target) {
   const id = ++generation
   const { item, num, params, camera } = target
@@ -62,7 +77,9 @@ async function choose(target) {
   clearTimeout(pendingLink)
   scheduled = 0
   if (!thumb) {
+    blocked = false
     busy(true)
+    notice.classList.remove('offline-notice')
     notice.hidden = false
     notice.textContent = '正在组装模型…'
     if (!view) {
@@ -77,6 +94,11 @@ async function choose(target) {
     $('#parameters').classList.add('pending')
   }
   try {
+    if (!thumb && !(await offline.canOpen(item))) {
+      if (id === generation) showUnavailable(item)
+      return
+    }
+    if (id !== generation) return
     const [entry, app] = await Promise.all([loadModel(item), renderer()])
     if (id !== generation) return
     const config = configFor(entry, num, params)
@@ -100,9 +122,11 @@ async function choose(target) {
     notice.hidden = true
     cover.hidden = true
     busy(false)
+    offline.visit(item)
   } catch (err) {
     if (id !== generation) return
     if (thumb) throw err
+    if (!navigator.onLine) return showUnavailable(item)
     console.error(err)
     notice.hidden = false
     notice.textContent = err.message.includes('WebGL')
@@ -148,6 +172,13 @@ if (thumb) {
   }
 } else {
   browser = library($('dialog'), navigate)
+  offline = application(browser, () => {
+    if (view && spec && !blocked && !scheduled && !stage.classList.contains('loading'))
+      history.replaceState(null, '', modelLink(spec, source, values, drive.snapshot()))
+  })
+  window.addEventListener('online', () => {
+    if (blocked) location.reload()
+  })
   panel = parameterPanel(next => {
     values = next
     if (!scheduled) scheduled = requestAnimationFrame(redraw)
@@ -156,4 +187,12 @@ if (thumb) {
   $('#copy').onclick = copyLink
   window.onhashchange = () => choose(resolve(location.hash))
   window.onhashchange()
+  const shortcut = new URL(location.href)
+  const open = shortcut.searchParams.get('open')
+  if (['library', 'saved', 'offline'].includes(open)) {
+    shortcut.searchParams.delete('open')
+    history.replaceState(null, '', shortcut)
+    if (open === 'offline') offline.open()
+    else browser.open(open === 'library' ? 'default' : 'saved')
+  }
 }
