@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "catalog": "node scripts/catalog.mjs",
-    "build": "node scripts/catalog.mjs && vite build --base=./ --outDir docs",
+    "build": "node scripts/catalog.mjs && vite build --base=./ --outDir docs && node scripts/release.mjs",
     "preview": "vite preview --outDir docs",
     "lint": "oxlint lib models ui scripts main.js parts.js viewer.js test.mjs",
     "format": "prettier --write lib models ui scripts main.js parts.js viewer.js test.mjs index.html styles style.css",
