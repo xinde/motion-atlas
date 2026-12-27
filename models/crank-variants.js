@@ -101,7 +101,7 @@ const shaped=model([146,354],'连杆','闭槽横头机构','旋转运动 → 直
     for(const i of [-1,1]){
       rodY(slide,bright,i*(r+.682),0,.381,.092,4.691)
       box(slide,iron,i*(r+.437),0,.378,.514,.219,.224)
-      Yguide(g,i*(r+.682),-1.544,h,.381,i)
+      Yguide(g,i*(r+.682),-1.725,h,.381,i)
     }
     return {move(t){wheel.rotation.z=t;slide.position.y=y+travel(t)},
       labels:[tag('槽框',slide,-r,.251,.495,-1),tag('曲柄销',wheel,r,0,1.034)],metric:'行程 '+round(1.228*r)}

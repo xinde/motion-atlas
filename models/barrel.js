@@ -1,4 +1,4 @@
-import {T,PI,TAU,xy,atan2,sin,cos,tan,sqrt,abs,acos,asin,clamp,mod,min,max,deg,round,group,model,range,pick,pin,bore,arm,face,place,guide,disc,ring,box,rodX,rodY,ball,strut,tag,bench,post,steel,dark,iron,bright,brass,orange,paint} from '../lib/solid.js'
+import {T,PI,TAU,pulley,xy,atan2,sin,cos,tan,sqrt,abs,acos,asin,clamp,mod,min,max,deg,round,group,model,range,pick,pin,bore,arm,face,place,guide,disc,ring,box,rodX,rodY,ball,strut,tag,bench,post,steel,dark,iron,bright,brass,orange,paint} from '../lib/solid.js'
 import {sweep} from '../lib/helix.js'
 import {gearbox,lateral} from '../lib/bevel.js'
 import {lifterStand} from '../lib/cam.js'
@@ -39,12 +39,16 @@ const swash=model([95,272],'凸轮','斜盘推杆机构','空间旋转 → 轴�
       labels:[tag('斜盘',wheel,-1.164,.103,.085,-1),tag('推杆',slide,0,1.838,.121)],metric:'理论行程 '+round(2*x*slope,3)}
   },{aliases:{95:'立轴斜盘',272:'斜面盘形凸轮'},presets:{272:[16,1.15,1]}})
 
-const barrel=model([106,107,167],'凸轮','圆柱槽凸轮','圆柱旋转 → 轴向往复',
+const barrel=model([106,107,167,362],'凸轮','圆柱槽凸轮','圆柱旋转 → 轴向往复',
  '销头嵌入鼓轮外圆上的闭合槽。随着鼓轮转动，槽的左右起伏让推杆沿轴移动。',
  '改变每圈的起伏次数，比较相同转速下推杆换向的频率。图 167 将往复杆作为输入，反向带动槽鼓，几何约束相同。槽线在中段接近等速，在换向点做圆滑过渡，避免尖锐的折角。',
- [range('每圈往复',1,5,1,2,' 次'),range('往复幅度',.219,.971,.001,.71)],(g,[n,A])=>{
+ [range('每圈往复',1,5,1,2,' 次'),range('往复幅度',.219,.971,.001,.71),pick('输出件',['推销','随动鼓'])],(g,[n,A,drum])=>{
     const h=-1.814,r=1.297,L=1.625
     bench(g,h,6.356,3.354)
+    if(drum){
+      box(g,iron,0,3.269,-.484,5.244,.222,.359)
+      for(const i of [-1,1])box(g,dark,2.48*i,2.609,-.484,.17,1.371,.206)
+    }
     const G=lateral(g),wheel=group(G),v=a=>A*asin(.985*sin(n*(a-PI/2)))/asin(.985)
     for(const x of [-2.639,2.639])bearing(g,x,0,h)
     pin(G,0,0,-3.076,3.076)
@@ -60,16 +64,21 @@ const barrel=model([106,107,167],'凸轮','圆柱槽凸轮','圆柱旋转 → �
       ring(wheel,dark,0,0,i*(L+.071),.486,bore,.15)
       disc(wheel,orange,.742,0,i*(L+.015),.081,.041,24)
       box(g,iron,i*2.489,1.071,-.492,.327,2.494,.243)
-      box(g,paint,i*2.489,2.112,-.181,.312,.296,.613)
+      ring(g,paint,i*2.489,2.112,0,.284,.107,.312).rotation.y=PI/2
+      box(g,paint,i*2.489,2.112,-.34,.312,.298,.231)
     }
-    rodX(g,bright,0,2.112,0,.094,5.413)
+    if(!drum)rodX(g,bright,0,2.112,0,.094,5.413)
     const slide=group(g)
     ring(slide,orange,0,2.112,0,.246,.102,.539,.02).rotation.y=PI/2
+    if(drum){
+      rodX(slide,bright,0,2.112,0,.083,7.649)
+      const hub=pulley(slide,-.913,2.112,0,.576,steel,.61,5,.104);hub.rotation.y=PI/2
+    }
     rodY(slide,brass,0,1.556,0,.053,.829)
     rodY(slide,dark,0,1.697,0,.092,.493)
     return {move(t){wheel.rotation.z=t;slide.position.x=v(PI/2-t)},
       labels:[tag('随动销',slide,0,1.548,.073,-1),tag('圆柱凸轮',wheel,0,.367,L+.024)],metric:'行程 '+round(A*2)+' · 每圈 '+n+' 次'}
- },{aliases:{106:'单波圆柱凸轮',107:'多波圆柱凸轮',167:'反驱槽鼓'},presets:{106:[1,.874],107:[5,.512],167:[1,.941]}})
+ },{aliases:{106:'单波圆柱凸轮',107:'多波圆柱凸轮',167:'反驱槽鼓',362:'斜槽移鼓'},presets:{106:[1,.874,0],107:[5,.512,0],167:[1,.941,0],362:[1,.715,1]}})
 
 const traverse=model(108,'螺旋','交叉往复丝杠','单向旋转 → 自动折返',
  '圆柱表面有左右旋向相反的两道槽。拨销沿其中一条行走，到端部后换入另一条返回。',

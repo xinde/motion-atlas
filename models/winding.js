@@ -5,10 +5,10 @@ import {gearbox,lateral} from '../lib/bevel.js'
 import {bearing} from './bevel.js'
 import {Xguide,rail} from '../lib/linkage.js'
 
-const windlass=model(129,'滑轮','差动绞盘','同轴卷绕 → 缓慢提升',
+const windlass=model([129,352],'滑轮','差动绞盘','同轴卷绕 → 缓慢提升',
  '同轴的两只卷筒一收一放。只有收放长度之差会用来提起下方动滑轮。',
  '大筒每圈多收的绳长等于两个圆周长之差，重物两侧各分担一半。半径差越小，提升越慢。仔细看，动滑轮虽然升得慢，却转得很快。这里示意单层收放绳。',
- [range('大筒半径',.649,.934,.005,.799),range('半径差',.054,.304,.005,.189)],(g,[R,d])=>{
+ [range('大筒半径',.649,.934,.005,.799),range('半径差',.054,.304,.005,.189),pick('悬挂形式',['单吊轮','三角支架'])],(g,[R,d,k])=>{
     const r=R-d,y=1.892,h=-3.611,q=.806,L=hypot(2*q,d)/2,z=(R+r)/2+.041
     bench(g,h,6.454,3.786)
     const axis=lateral(g)
@@ -29,6 +29,10 @@ const windlass=model(129,'滑轮','差动绞盘','同轴卷绕 → 缓慢提升'
     bowCord(p,0,0,0,L,false)
     rodY(p,iron,0,-.61,.305,.046,1.254)
     load(p,0,-1.149,.303,1.027,.587)
+    if(k)for(const i of [-1,1]){
+      strut(p,steel,[0,.077,.322],[i*.754,-1.118,.322],.052)
+      box(p,brass,0,-1.111,.334,1.73,.116,.136)
+    }
     return {move(t){
       const u=PI*sin(t)
       spool.rotation.z=u;p.position.y=-.967-u*d/2;wheel.rotation.z=u*(R+r)/(2*L)
@@ -37,7 +41,7 @@ const windlass=model(129,'滑轮','差动绞盘','同轴卷绕 → 缓慢提升'
         lines[j].join([x,p.position.y,w],[x,y,w])
       }
     },labels:[tag('大卷筒',spool,0,R,-q,-1),tag('动滑轮',p,0,0,.427)],metric:'每圈提升 '+round(d*PI,3)}
- },{keywords:'中国绞盘 差动卷筒 省力'})
+ },{keywords:'中国绞盘 差动卷筒 省力',aliases:{129:'差动绞盘',352:'支架式差动绞盘'},presets:{352:[.804,.214,1]}})
 
 const fiddle=model([124,134],'带传动','绕绳卷筒','绳索平移 ⇄ 轴转动',
  '绳索在卷筒上绕一周。可以拉弓让钻轴正反转，也可以转动卷筒牵引绳索。',

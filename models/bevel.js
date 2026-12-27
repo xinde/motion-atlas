@@ -31,7 +31,7 @@ const miter=model([25,43],'齿轮','锥齿轮传动','相交轴 → 变向旋转
       metric:'转速比 '+round(N/n,3)}
  },{aliases:{25:'直交锥齿轮',43:'斜交锥齿轮'},presets:{43:[20,20,69]},keywords:'伞齿轮 等径锥齿轮 垂直轴'})
 
-export function trio(g,n,m,{z=0,x=0,y=0,carrier=false,cut=null,stem=.31}={}){
+export function trio(g,n,m,{z=0,x=0,y=0,carrier=false,cut=null,stem=.31,balance=true}={}){
   const main=group(g,x,y,z),fork=carrier?group(main):main
   const G=gearbox(main),V=carrier?gearbox(fork):G
   const upright=bevel(V,n,n,m,orange,PI/2,{cut})
@@ -40,8 +40,8 @@ export function trio(g,n,m,{z=0,x=0,y=0,carrier=false,cut=null,stem=.31}={}){
   pin(V,0,0,carrier?.118:stem,w+.212)
   if(carrier){
     ring(fork,dark,0,0,0,.236,bore,.416).rotation.y=PI/2
-    rodY(fork,brass,0,-.327,0,.12,.298)
-    rodY(fork,iron,0,-.612,0,.299,.361)
+    if(balance)rodY(fork,brass,0,-.327,0,.12,.298)
+    if(balance)rodY(fork,iron,0,-.612,0,.299,.361)
   }
   const turn=t=>{upright.rotation.z=t;l.rotation.z=bevelAngle(t,n,n,-1);r.rotation.z=bevelAngle(t,n,n)}
   return {A,B,l,r,w,turn,upright,fork,V}
