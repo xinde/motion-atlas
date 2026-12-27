@@ -14,13 +14,14 @@ function sawrack(g,x,y,w,count,p,z,d,m=iron,reverse=false){
   return out
 }
 
-const hooks=model(80,'棘轮','双钩提拉齿条','摆杆往复 → 逐齿上升',
+const hooks=model([80,271],'棘轮','双钩提拉齿条','摆杆往复 → 逐齿上升',
  '横杆两端各带一根交叉的拉钩。左右交替抬升，每次摆动将中间的齿条提升一格。',
- '抬起的一侧拉住齿肩，另一侧沿齿背下滑，准备接下一齿。注意两根钩杆在交叉处的前后间距。到达展示行程上限后，沿原路径退回起点。',
- [range('齿距',.23,.39,.01,.31),range('往复次数',1,3,1,2,' 次')],(g,[p,k])=>{
+ '抬起的一侧拉住齿肩，另一侧沿齿背下滑，准备接下一齿。注意两根钩杆在交叉处的前后间距。图 271 横向布置，调到横置即可对照。到达展示行程上限后，沿原路径退回起点。',
+ [range('齿距',.23,.39,.01,.31),range('往复次数',1,3,1,2,' 次'),pick('输出方向',['竖直','水平'])],(root,[p,k,side])=>{
    const h=-3.842,y=1.319,L=1.249,N=12
-   bench(g,h,5.341,3.411)
-   post(g,0,y,h,-1.109,.981)
+   bench(root,side?-2.561:h,side?7.891:5.341,3.411)
+   const g=group(root);if(side){g.rotation.z=-PI/2;box(root,paint,-1.32,-1.31,-1.081,.343,2.614,.36)}
+   post(g,0,y,side?-3.177:h,-1.109,.981)
    const lever=arm(g,orange,2*L,.78,.165,.143,{holes:[[0,0,bore],[L,0,bore],[2*L,0,bore]],bush:false,flat:true})
    for(const x of [0,2*L])pin(lever,x,0,-.374,.461)
    const rack=group(g)
@@ -55,7 +56,7 @@ const hooks=model(80,'棘轮','双钩提拉齿条','摆杆往复 → 逐齿上�
        link.join([X+(tx-X)*.105/M,B+(ty-B)*.105/M,z],[tx+(X-tx)*.059/M,ty+(B-ty)*.059/M,z])
      }
    },labels:[tag('摇杆',lever,L+.573,0,.087,1),tag('拉钩',hooks[1].hook,0,0,.173,-1,1)],metric:'提升 '+(2*k)+' 格 · '+round(2*k*p)}
- })
+ },{aliases:{80:'双钩提拉齿条',271:'横置双爪齿条'},presets:{271:[.31,2,1]}})
 
 const regulator=model(84,'棘轮','双排换向进给','改变框高 → 左右进给',
  '转动的拨头位于上下两排棘齿之间。调节齿框高度，可以让拨头接触上排、下排或完全脱开。',
