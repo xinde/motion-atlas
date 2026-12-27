@@ -1,0 +1,245 @@
+.library {
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 0 var(--pad) calc(var(--lib) * 0.112);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lib-head {
+  height: calc(var(--lib) * 0.295);
+  gap: 10px;
+}
+h2 {
+  font-weight: 650;
+  font-size: 18px;
+}
+.lib-head small {
+  font: 500 12px var(--mono);
+  background: #f0f2f5;
+  padding: 3px 7px;
+  border-radius: 6px;
+  color: #676e78;
+}
+#all {
+  margin-left: auto;
+  font-size: 13px;
+}
+.lib-head .divider {
+  margin: 0 7px;
+}
+#prev,
+#next {
+  border: 1px solid var(--line);
+  width: 30px;
+  min-height: 29px;
+}
+.list,
+.gallery {
+  --count: 6;
+  --gap: 14px;
+  display: grid;
+  gap: var(--gap);
+  position: relative;
+}
+.list {
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--count) - 1) * var(--gap)) / var(--count));
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  flex: 1;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+:is(.list, .gallery) button {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border-radius: 11px;
+  border: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  gap: 2px;
+  font-size: 14px;
+  padding: 5px 0 10px;
+  min-height: 0;
+  scroll-snap-align: start;
+}
+:is(.list, .gallery) button[aria-current='true'] {
+  background: #fff6ef;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 0.5px var(--orange);
+  color: #e5520a;
+}
+:is(.list, .gallery) button:hover {
+  border-color: var(--orange);
+}
+.list button:focus-visible {
+  outline-offset: -3px;
+}
+:is(.list, .gallery) img {
+  width: 90%;
+  height: 0;
+  flex: 1;
+  object-fit: contain;
+}
+:is(.list, .gallery) small {
+  position: absolute;
+  color: #687485;
+  font: 11px var(--mono);
+}
+:is(.list, .gallery) [aria-current='true'] small {
+  color: inherit;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+  width: min(450px, 92vw);
+  color: inherit;
+  box-shadow: 0 24px 80px #18233226;
+}
+dialog::backdrop {
+  background: #19202a59;
+}
+.dialogHead {
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+#close {
+  width: 32px;
+}
+#content {
+  padding: 4px 24px 24px;
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.8;
+}
+#content h3 {
+  font-size: 15px;
+  margin: 17px 0 4px;
+  color: var(--ink);
+}
+#content p + p {
+  margin-top: 10px;
+}
+.list button,
+.gallery button {
+  content-visibility: auto;
+  overflow: hidden;
+}
+.list span,
+.gallery span {
+  text-wrap: balance;
+  line-height: 1.26;
+  padding: 0 4px;
+}
+.list span {
+  min-height: 1.26em;
+}
+:is(.list, .gallery) small {
+  z-index: 1;
+  pointer-events: none;
+}
+dialog:has(.gallery) {
+  width: min(1020px, 95vw);
+  max-height: 91dvh;
+}
+dialog:has(.gallery) #content {
+  padding: 10px 24px 20px;
+}
+.query {
+  position: relative;
+}
+.query i {
+  position: absolute;
+  left: 12px;
+  color: #929aa5;
+}
+#search {
+  height: 42px;
+  border: 1px solid #d8dce2;
+  background: #f8f9fa;
+  border-radius: 9px;
+  width: 100%;
+  padding: 0 14px 0 42px;
+  font-size: 15px;
+  cursor: text;
+}
+#filters {
+  display: flex;
+  gap: 5px 6px;
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+}
+#filters button {
+  font-size: 13px;
+  color: #4f5865;
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 0 10px;
+  min-height: 31px;
+  background: #f4f6f8;
+}
+#filters button[aria-pressed='true'] {
+  color: #c34708;
+  background: #fff0e6;
+}
+.summary {
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.gridScroll {
+  max-height: 52dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding: 2px 6px 3px 2px;
+}
+.gallery {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  gap: 10px;
+}
+.gallery button {
+  height: 132px;
+}
+#empty {
+  padding: 45px 0;
+  text-align: center;
+}
+.citation {
+  border-top: 1px solid #e3e6ea;
+  padding: 6px 0;
+  gap: 8px;
+}
+.citation button {
+  color: #343c47;
+  font-size: 13px;
+  text-align: left;
+}
+.citation a {
+  font-size: 13px;
+  color: #d14c0a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+:is(.list, .gallery) small {
+  top: 6px;
+  left: 7px;
+  background: #f7f8faca;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+:is(.list, .gallery) [aria-current='true'] small {
+  background: #fff6efcc;
+}
+#content .note {
+  margin: 10px 0;
+}
+#content a,
+.citation [aria-current='true'] {
+  color: #c34708;
+}

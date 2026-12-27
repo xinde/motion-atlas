@@ -1,0 +1,225 @@
+article {
+  position: absolute;
+  left: var(--pad);
+  pointer-events: none;
+  width: clamp(224px, 21vw, 330px);
+  top: clamp(25px, 4.4vh, 60px);
+}
+.figure {
+  gap: 12px;
+  font-size: 13px;
+  color: var(--gray);
+  font-weight: 500;
+}
+.figure strong {
+  font: 600 14px var(--mono);
+  letter-spacing: 0.6px;
+  color: #ed560d;
+}
+.figure b {
+  background: #b9bfc6;
+  width: 24px;
+  height: 1px;
+}
+.figure strong {
+  white-space: nowrap;
+}
+#variants {
+  font: 600 12px var(--mono);
+  color: #bc4707;
+  background: #ffede1;
+  padding: 3px 6px;
+  min-height: 22px;
+  pointer-events: auto;
+  margin-left: -5px;
+  border-radius: 5px;
+}
+#variants:hover {
+  box-shadow: 0 0 0 1px #ffbb8a;
+}
+h1 {
+  margin: 15px 0 13px;
+  font-size: clamp(30px, 2.75vw, 45px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.24;
+  white-space: nowrap;
+}
+h1.long {
+  font-size: clamp(22px, 2.16vw, 36px);
+  white-space: normal;
+  text-wrap: balance;
+}
+article p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.72;
+  max-width: 100%;
+  color: #606975;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 10px;
+  margin-top: 16px;
+}
+#adjust,
+#principle {
+  margin: 0;
+  position: static;
+  gap: 6px;
+  border: 1px solid #d9dee4;
+  border-radius: 8px;
+  min-height: 35px;
+  background: #fff;
+  padding: 0 11px;
+  pointer-events: auto;
+  font-size: 13px;
+}
+#adjust[aria-expanded='true'] {
+  background: #fff3e9;
+  border-color: #ffbe9d;
+  color: #d64d08;
+}
+#adjust i,
+#adjust svg,
+#resetParams svg,
+#resetParams i {
+  width: 16px;
+  height: 16px;
+}
+#parameters {
+  margin-top: 16px;
+  pointer-events: auto;
+  padding: 14px 17px 12px;
+  background: #fff;
+  border: 1px solid #e0e3e8;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #222b3807;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.paramHead {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#resetParams {
+  font-size: 12px;
+  gap: 5px;
+  min-height: 24px;
+  color: var(--gray);
+}
+#resetParams svg,
+#resetParams i {
+  width: 14px;
+  height: 14px;
+}
+#resetParams:disabled {
+  opacity: 0.59;
+}
+#knobs .field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 13px;
+  line-height: 20px;
+  align-items: center;
+  color: #4b535f;
+  min-height: 42px;
+  column-gap: 7px;
+}
+#knobs .field + .field {
+  margin-top: 6px;
+}
+#knobs input[type='range'] {
+  grid-column: 1/-1;
+  cursor: ew-resize;
+  appearance: none;
+  min-width: 0;
+  height: 22px;
+  background: none;
+  margin: 0;
+  touch-action: none;
+}
+#knobs input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--orange) var(--pct), #e3e6ea var(--pct));
+}
+#knobs input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 13px;
+  width: 13px;
+  margin-top: -4.5px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  background: #fff;
+}
+#knobs input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 3px;
+  background: #e3e6ea;
+}
+#knobs input[type='range']::-moz-range-progress {
+  height: 4px;
+  background: var(--orange);
+}
+#knobs input[type='range']::-moz-range-thumb {
+  height: 10px;
+  width: 10px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  background: #fff;
+}
+#knobs .field:has(select) {
+  grid-template-columns: auto 1fr;
+  min-height: 36px;
+}
+#metric:not(:empty) {
+  border-top: 1px solid #e8ebee;
+  margin-top: 8px;
+  padding-top: 11px;
+  color: #596473;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+#knobs .field label {
+  cursor: pointer;
+}
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font: 500 13px var(--mono);
+  white-space: pre;
+  color: var(--ink);
+}
+.readout input {
+  appearance: textfield;
+  font: inherit;
+  background: white;
+  padding: 2px 3px;
+  text-align: right;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-sizing: content-box;
+  max-width: 8ch;
+  cursor: text;
+}
+.readout input::-webkit-inner-spin-button,
+.readout input::-webkit-outer-spin-button {
+  appearance: none;
+}
+.readout input:hover {
+  border-color: #d2d8df;
+}
+.readout input:focus {
+  background: #fff8f1;
+  border-color: #ffb791;
+  outline: 0;
+}
+#knobs .inactive {
+  opacity: 0.5;
+}
+#knobs .inactive input {
+  cursor: not-allowed;
+}

@@ -1,0 +1,162 @@
+import { strict as assert } from 'node:assert'
+import { Group, Vector3 } from 'three'
+import fs from 'node:fs'
+import { entries, families, settings } from './common.mjs'
+import { refId, original, normalize } from '../lib/model.js'
+import {
+  catalog,
+  sources,
+  resolve,
+  match,
+  matchingRef,
+  configFor,
+  referenceFor,
+  modelLink,
+} from '../lib/routes.js'
+import { indexAngle } from '../models/geneva.js'
+import { slowRatio } from '../models/epicyclic.js'
+
+const tau = Math.PI * 2
+let count = 0
+const equal = (v, w, eps = 1e-7) => {
+  count++
+  assert(Math.abs(v - w) < eps, `Expected ${v} ≈ ${w}`)
+}
+assert.equal(sources.size, 507)
+assert.equal(entries.length, catalog.length)
+assert.equal(families.length, new Set(catalog.map(m => m.file)).size)
+// A family may only depend on shared helpers. Importing a sibling here
+// would also fetch all of that sibling's mechanisms on first selection.
+for (const file of families) {
+  const code = fs.readFileSync(new URL('../models/' + file, import.meta.url), 'utf8')
+  assert(!/from\s*['"](?:\.\/|.*\/models\/)/.test(code), '机构模块互相依赖 ' + file)
+}
+for (let i = 1; i <= 12; i++) assert.equal(resolve('#m' + i).item.legacy, i)
+for (let n = 1; n <= 507; n++) {
+  const item = sources.get(n),
+    m = entries[item.index]
+  assert.equal(item.key, m.key)
+  const target = resolve('#b' + refId(n))
+  assert.equal(target.item, item)
+  assert.equal(target.num, n)
+  for (const q of [String(n), '图 ' + refId(n), '#b' + n, original(n)]) {
+    assert.deepEqual(
+      catalog.filter(row => match(row, q)),
+      [item]
+    )
+  }
+  if (item.aliases[n]) {
+    assert(match(item, item.aliases[n]))
+    assert.equal(matchingRef(item, item.aliases[n]), n)
+  }
+  const p = configFor(m, n)
+  assert.equal(referenceFor(m, n, p), n)
+  assert.deepEqual(p, normalize(m, m.presets?.[n]))
+  for (const values of [p, m.controls.map(c => c.max)]) {
+    const optics = [-1385.123, 0.564, 1.267, 3.5, -1, 0, 1.11]
+    const state = normalize(m, values),
+      newTarget = resolve(modelLink(m, n, state, optics))
+    assert.equal(newTarget.num, n)
+    assert.deepEqual(configFor(m, n, newTarget.params), state)
+    assert.deepEqual(newTarget.camera, optics)
+  }
+}
+assert(match(sources.get(92), '旋转变横向运动'))
+assert.equal(resolve('#b999').item, catalog[0])
+assert.equal(resolve('#b6~bad').params, null)
+assert.equal(resolve('#b6@1,2,3').camera, null)
+assert.equal(configFor(entries[0], 92, [1e7, NaN])[0], entries[0].controls[0].max)
+assert.equal(configFor(entries[0], 92, [1e7, NaN])[1], entries[0].defaults[1])
+
+function each(n, test) {
+  const m = entries[sources.get(n).index]
+  for (const params of settings(m, 2, 3)) {
+    const group = new Group(),
+      rig = m.build(group, params)
+    const parts = rig.labels.map(([, o]) => o)
+    const set = t => {
+      rig.move(t)
+      group.updateMatrixWorld(true)
+    }
+    test(params, parts, set)
+  }
+}
+const times = [-13.9, -Math.PI, 0, 0.584, 1.29, Math.PI / 2, Math.PI, 5.683, tau, 27.468]
+const point = (g, r = 0) => g.localToWorld(new Vector3(r, 0, 0))
+const atHinge = (a, b) => {
+  equal(a.x, b.x)
+  equal(a.y, b.y)
+}
+each(92, ([r, L], [crank, rod, slider], set) => {
+  for (const t of times) {
+    set(t)
+    atHinge(point(crank, r), point(rod))
+    atHinge(point(rod, L), point(slider))
+    equal(slider.position.y, 0)
+  }
+  set(0)
+  const x = slider.position.x
+  set(Math.PI)
+  equal(x - slider.position.x, 2 * r)
+})
+each(93, ([r], [slide], set) => {
+  for (const t of times) {
+    set(t)
+    equal(slide.position.x, r * Math.cos(t))
+  }
+})
+each(24, ([n, N], [a, b], set) => {
+  set(0)
+  const offset = b.rotation.z
+  for (const t of times) {
+    set(t)
+    equal(a.rotation.z * n + (b.rotation.z - offset) * N, 0)
+  }
+})
+for (let n = 4; n <= 16; n++) {
+  for (const t of times) equal(indexAngle(t, n) - indexAngle(t + tau, n), tau / n)
+  equal(indexAngle(0.95 * Math.PI, n), indexAngle(0.79 * Math.PI, n))
+}
+each(329, ([, r], [planet, pointOnSlide], set) => {
+  for (const t of times) {
+    set(t)
+    const plate = planet.children.at(-1)
+    atHinge(point(plate, r), point(pointOnSlide))
+  }
+})
+each(356, ([tilt], [axis], set) => {
+  for (const t of times) {
+    set(t)
+    const n = point(axis).sub(axis.localToWorld(new Vector3(0, 0, -1)))
+    equal(n.x, Math.sin((tilt * Math.PI) / 180))
+    equal(n.y, 0)
+    equal(n.z, Math.cos((tilt * Math.PI) / 180))
+  }
+})
+each(505, ([n, , lock], [sun, planet], set) => {
+  const N = n + 36
+  for (const t of times) {
+    set(t)
+    const w = planet.parent.rotation.z
+    const ring = lock === 1 || lock === 3 ? t : lock >= 2 ? (-t * n) / N : 0
+    equal(n * sun.rotation.z + N * ring, (N + n) * w)
+  }
+})
+each(507, ([e, k, index], [, marker], set) => {
+  const c = 100 - 20 * index
+  const ratio = slowRatio(e, 49, k, 51, 10, c)
+  set(0)
+  const initial = marker.parent.rotation.z
+  for (const t of times) {
+    set(t)
+    equal(marker.parent.rotation.z - initial, t * ratio)
+  }
+  if (e === 61 && k === 41 && c === 100) {
+    equal(ratio, 1 / 25000, 1e-12)
+    set(tau * 25000)
+    equal(marker.parent.rotation.z - initial, tau)
+  }
+})
+console.log(
+  'Verified ' + sources.size + ' figure links, 12 legacy links and ' + count + ' kinematic constraints.'
+)

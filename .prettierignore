@@ -1,0 +1,7 @@
+docs/
+public/
+node_modules/
+.codegraph/
+catalog.js
+CATALOG.md
+package-lock.json

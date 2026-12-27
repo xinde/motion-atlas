@@ -1,74 +1,143 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <meta name="theme-color" content="#f7f8fa">
-  <title>机械图鉴 · Mechanism Atlas</title>
-  <link rel="icon" href="./nut.svg">
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-<header>
-  <div class="brand"><img src="./nut.svg" alt="">机械图鉴<span>MECHANISM ATLAS</span></div>
-  <button id="save" aria-pressed="false" aria-label="收藏当前机构" title="收藏当前机构"><i data-icon="star"></i><span>收藏</span></button>
-  <button id="help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
-  <div class="divider"></div>
-  <button id="full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
-</header>
-<main>
-  <section class="stage">
-    <canvas id="canvas" aria-label="可自由旋转的三维机械模型"></canvas>
-    <div id="labels"></div>
-    <div id="notice" role="status">正在组装模型…</div>
-    <article>
-      <div class="figure"><strong id="number"></strong><b></b><span id="type"></span></div>
-      <h1></h1>
-      <p id="description"></p>
-      <div class="actions">
-        <button id="adjust" aria-controls="parameters" aria-expanded="true"><i data-icon="sliders"></i>调节参数</button>
-        <button id="principle"><i data-icon="book"></i>工作原理</button>
-      </div>
-      <section id="parameters" aria-label="机构参数" hidden>
-        <div class="paramHead"><span>机构参数</span><button id="resetParams" title="恢复本图参数"><i data-icon="restart"></i>重置</button></div>
-        <div id="knobs"></div><div id="metric"></div>
-      </section>
-    </article>
-    <div class="tools">
-      <div class="row">
-        <button id="views" aria-label="切换视角" title="切换视角" aria-expanded="false"><i data-icon="cube"></i></button>
-        <div class="menu" id="viewMenu" hidden></div>
-        <button id="home" aria-label="复位视角" title="复位视角"><i data-icon="focus"></i></button>
-        <button id="tags" aria-label="零件标注" aria-pressed="true" title="零件标注"><i data-icon="tag"></i></button>
-      </div>
-      <div class="row">
-        <button id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
-        <button id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
-      </div>
-    </div>
-    <div class="hint"><i data-icon="mouse"></i>拖动旋转<span></span>滚轮缩放<span></span>右键平移</div>
-    <div class="player">
-      <button id="play"></button>
-      <button id="restart" title="回到起点" aria-label="回到起点"><i data-icon="restart"></i></button>
-      <input type="range" min="0" max="360" step="0.1" value="0" aria-label="驱动相位，拖动可暂停并手动控制" id="phase">
-      <output id="reading" for="phase"></output>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta
+      name="description"
+      content="通过三维模型探索 507 幅机械运动原图。旋转、缩放、逐帧驱动，直接改变齿数、杆长与传动比。"
+    />
+    <title>机械图鉴 · Mechanism Atlas</title>
+    <link rel="icon" href="./nut.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="./nut.svg" alt="" />机械图鉴<span>MECHANISM ATLAS</span></div>
+      <button id="copy" aria-label="复制当前参数与视角链接" title="复制当前参数与视角链接">
+        <i data-icon="copy"></i><span>复制视角</span>
+      </button>
+      <span id="feedback" class="sr" role="status"></span>
+      <button id="save" aria-pressed="false" aria-label="收藏当前机构" title="收藏当前机构">
+        <i data-icon="star"></i><span>收藏</span>
+      </button>
+      <button id="help" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
       <div class="divider"></div>
-      <button id="speed" aria-label="播放速度" aria-expanded="false"><span>1.0×</span><i data-icon="down"></i></button>
-      <div class="menu" id="speeds" hidden></div>
-      <button id="reverse" title="反向播放" aria-label="反向播放" aria-pressed="false"><i data-icon="reverse"></i></button>
-    </div>
-  </section>
-  <section class="library" aria-label="机构库">
-    <div class="lib-head"><h2>机构库</h2><small id="total"></small>
-      <button id="all" title="输入名称或原图编号查找"><i data-icon="grid"></i>全部机构</button><div class="divider"></div>
-      <button id="prev" title="上一页" aria-label="上一页"><i data-icon="left"></i></button>
-      <button id="next" title="下一页" aria-label="下一页"><i data-icon="right"></i></button>
-    </div>
-    <div class="list" id="list"></div>
-  </section>
-</main>
-<dialog><div class="dialogHead"><h2></h2><button id="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
-<template id="browser"><div class="query"><i data-icon="search"></i><input id="search" type="search" placeholder="输入机构名称、用途或图号，例如 092" aria-label="搜索机构" autocomplete="off"></div><div id="filters"></div><div class="summary"><span id="result" aria-live="polite"></span><select id="order" aria-label="排序"><option value="default">推荐顺序</option><option value="number">按原图编号</option><option value="saved">只看收藏</option></select></div><div class="gridScroll"><div class="gallery"></div><p id="empty" hidden></p></div></template>
-<script type="module" src="./main.js"></script>
-</body>
+      <button id="full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
+    </header>
+    <main>
+      <section class="stage">
+        <canvas id="canvas" aria-label="可自由旋转的三维机械模型"></canvas>
+        <div id="labels"></div>
+        <img id="cover" hidden alt="" />
+        <div id="notice" role="status">正在组装模型…</div>
+        <article>
+          <div class="figure">
+            <strong id="number"></strong><button id="variants" aria-label="切换原图与变体" hidden></button
+            ><b></b><span id="type"></span>
+          </div>
+          <h1></h1>
+          <p id="description"></p>
+          <div class="actions">
+            <button id="adjust" aria-controls="parameters" aria-expanded="true">
+              <i data-icon="sliders"></i>调节参数
+            </button>
+            <button id="principle"><i data-icon="book"></i>工作原理</button>
+          </div>
+          <section id="parameters" aria-label="机构参数" hidden>
+            <div class="paramHead">
+              <span>机构参数</span
+              ><button id="resetParams" title="恢复本图参数"><i data-icon="restart"></i>重置</button>
+            </div>
+            <div id="knobs"></div>
+            <div id="metric"></div>
+          </section>
+        </article>
+        <div class="tools">
+          <div class="row">
+            <button id="views" aria-label="切换视角" title="切换视角" aria-expanded="false">
+              <i data-icon="cube"></i>
+            </button>
+            <div class="menu" id="viewMenu" hidden></div>
+            <button id="home" aria-label="复位视角" title="复位视角"><i data-icon="focus"></i></button>
+            <button id="tags" aria-label="零件标注" aria-pressed="true" title="零件标注">
+              <i data-icon="tag"></i>
+            </button>
+          </div>
+          <div class="row">
+            <button id="plus" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+            <button id="minus" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+          </div>
+        </div>
+        <div class="hint"><i data-icon="mouse"></i>拖动旋转<span></span>滚轮缩放<span></span>右键平移</div>
+        <div class="player">
+          <button id="play"></button>
+          <button id="restart" title="回到起点" aria-label="回到起点"><i data-icon="restart"></i></button>
+          <input
+            type="range"
+            min="0"
+            max="360"
+            step="0.1"
+            value="0"
+            aria-label="驱动相位，拖动可暂停并手动控制"
+            id="phase"
+          />
+          <output id="reading" for="phase"></output>
+          <div class="divider"></div>
+          <button id="speed" aria-label="播放速度" aria-expanded="false">
+            <span>1.0×</span><i data-icon="down"></i>
+          </button>
+          <div class="menu" id="speeds" hidden></div>
+          <button id="reverse" title="反向播放" aria-label="反向播放" aria-pressed="false">
+            <i data-icon="reverse"></i>
+          </button>
+        </div>
+      </section>
+      <section class="library" aria-label="机构库">
+        <div class="lib-head">
+          <h2>机构库</h2>
+          <small id="total"></small>
+          <button id="all" title="输入名称或原图编号查找"><i data-icon="grid"></i>全部机构</button>
+          <div class="divider"></div>
+          <button id="prev" title="上一页" aria-label="上一页"><i data-icon="left"></i></button>
+          <button id="next" title="下一页" aria-label="下一页"><i data-icon="right"></i></button>
+        </div>
+        <div class="list" id="list"></div>
+      </section>
+    </main>
+    <noscript>请启用 JavaScript 和 WebGL 2 来查看三维机构。</noscript>
+    <dialog aria-labelledby="dialog-title">
+      <div class="dialogHead">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <template id="browser"
+      ><div class="query">
+        <i data-icon="search"></i
+        ><input
+          id="search"
+          type="search"
+          placeholder="搜索图号、名称或运动，如 092、旋转变直线"
+          aria-label="搜索机构"
+          autocomplete="off"
+        />
+      </div>
+      <div id="filters"></div>
+      <div class="summary">
+        <span id="result" aria-live="polite"></span
+        ><select id="order" aria-label="排序">
+          <option value="default">推荐顺序</option>
+          <option value="number">按原图编号</option>
+          <option value="saved">只看收藏</option>
+        </select>
+      </div>
+      <div class="gridScroll">
+        <div class="gallery"></div>
+        <p id="empty" hidden></p></div
+    ></template>
+    <script type="module" src="./main.js"></script>
+  </body>
 </html>

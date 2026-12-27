@@ -4,19 +4,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=./ --outDir docs",
-    "preview": "vite preview --outDir docs",
-    "test": "node scripts/check.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "build": "node scripts/catalog.mjs && vite build --base=./ --outDir docs",
+    "preview": "vite preview --outDir docs",
+    "lint": "oxlint lib models ui scripts main.js parts.js viewer.js test.mjs",
+    "format": "prettier --write lib models ui scripts main.js parts.js viewer.js test.mjs index.html styles style.css",
+    "test:catalog": "node scripts/catalog.mjs --check && node scripts/verify.mjs",
+    "test:models": "node scripts/check.mjs --assets",
+    "test:controls": "node scripts/controls.mjs --presets",
+    "test:motion": "node scripts/continuity.mjs --all",
+    "test:joins": "node scripts/joins.mjs",
     "test:fit": "node scripts/fit.mjs",
     "test:browser": "node test.mjs",
+    "test": "npm run lint && npm run test:catalog && npm run test:models && npm run test:controls && npm run test:motion && npm run test:joins -- --all",
     "thumbnails": "node scripts/browser.mjs --thumbs"
   },
   "dependencies": {
     "three": "0.185.0"
   },
   "devDependencies": {
+    "oxlint": "1.99.0",
     "playwright": "1.61.1",
+    "prettier": "3.10.3",
     "three-mesh-bvh": "^0.9.8",
     "vite": "8.1.3"
   }

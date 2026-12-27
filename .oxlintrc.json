@@ -1,0 +1,6 @@
+{
+  "env": { "browser": true, "node": true, "es2024": true },
+  "categories": { "correctness": "error" },
+  "rules": { "no-undef": "error" },
+  "ignorePatterns": ["docs/**", "public/**", ".codegraph/**"]
+}
