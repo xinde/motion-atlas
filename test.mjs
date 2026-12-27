@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { resolve, refName, configFor, sources } from './lib/routes.js'
-import { original } from './lib/model.js'
+import { original } from './lib/book.js'
 import { entries } from './scripts/common.mjs'
 
 const url = process.env.URL || 'http://127.0.0.1:5173/'
@@ -240,6 +240,12 @@ async function controls() {
   assert(resolve(new URL(await copy()).hash).camera[3] > 1, '双击零件未放大')
 }
 async function catalogTest() {
+  await click('#sources')
+  const credits = await content('.source-info')
+  assert(credits.includes('Henry T. Brown') && credits.includes('1903 年第 20 版'))
+  assert(credits.includes('独立制作') && credits.includes('非官方') && credits.includes('507movements.com'))
+  assert.equal(await page.locator('.source-info a[href*="507movements.com"]').count(), 0)
+  await click('#close')
   await click('#save')
   await page.reload()
   await ready()
@@ -258,7 +264,9 @@ async function catalogTest() {
   await page.waitForSelector('h1:has-text("双轮擒纵侧面")')
   await ready()
   await click('#variants')
-  assert((await attr('.citation:last-child a', 'href')) === original(301))
+  assert((await attr('.citation [data-ref="301"] + a', 'href')) === original(301))
+  assert((await content('.source-credit')).includes('非官方'))
+  assert((await content('.citation [data-ref="301"] + a')).includes('第 80 页'))
   await click('button[data-ref="300"]')
   await page.waitForSelector('h1:has-text("双轮擒纵正面")')
   await click('#principle')

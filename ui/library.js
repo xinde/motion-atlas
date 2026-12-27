@@ -1,5 +1,6 @@
 import { $, icon } from './dom.js'
-import { refId, original } from '../lib/model.js'
+import { refId } from '../lib/model.js'
+import { book, declaration, original, platePage } from '../lib/book.js'
 import { catalog, sources, matchingRef, match, refName } from '../lib/routes.js'
 
 export function library(dialog, select) {
@@ -179,6 +180,28 @@ export function library(dialog, select) {
       $('#search').focus()
     }
   })
+  const credit =
+    '<p class="source-credit">依据 ' +
+    book.author +
+    '《' +
+    book.title +
+    '》（1903 年第 20 版）独立制作，非官方项目。</p>'
+  function showSources() {
+    show(
+      '出处与声明',
+      `<div class="source-info">
+      <p class="note">${declaration}</p>
+      <h3>主要参考原著</h3>
+      <p>${book.author} 著<br><cite>${book.title}</cite><br>${book.edition}。</p>
+      <p><a href="${book.scan}#page=7" target="_blank" rel="noopener noreferrer">原著扫描本（PDF，12.8 MB） ↗</a><br><a href="${book.record}" target="_blank" rel="noopener noreferrer">查看扫描本书目信息 ↗</a></p>
+      <p>在“工作原理”中点击 PDF 页码可查看原书图版，下一页为英文说明。若未自动跳页，请按标注的 PDF 页码查找。</p>
+      <h3>制作说明</h3>
+      <p>编制时也查阅了 507movements.com 的公开资料。本项目自行编写三维建模代码、运动方程和中文说明，缩略图由模型渲染生成。未转载该站的动画、程序或扫描图。</p>
+      <p>部分原图未标明尺寸或约束，演示中补充了教学假设。阅读外部扫描本需要联网。</p>
+    </div>`
+    )
+  }
+  $('#sources').onclick = showSources
   function info(refsOnly = false) {
     if (!spec) return
     const refs = spec.refs
@@ -194,7 +217,13 @@ export function library(dialog, select) {
           (item.aliases[n] || spec.title) +
           '</button><a href="' +
           original(n) +
-          '" target="_blank" rel="noopener noreferrer">原图 ↗</a></div>'
+          '" target="_blank" rel="noopener noreferrer" aria-label="查看原书图 ' +
+          refId(n) +
+          '，PDF 第 ' +
+          platePage(n) +
+          ' 页">PDF 第 ' +
+          platePage(n) +
+          ' 页 ↗</a></div>'
       )
       .join('')
     const body =
@@ -210,7 +239,7 @@ export function library(dialog, select) {
       refsOnly ? '原图与变体' : spec.title,
       (refsOnly ? '<p class="note">点选图号，载入对应的装配、视角或相位。</p>' : body) +
         (refs
-          ? (refsOnly ? '' : '<h3>原书图号</h3>') + refs
+          ? (refsOnly ? '' : '<h3>原书图号</h3>') + refs + credit
           : '<h3>拓展示例</h3><p>图鉴补充的运动示例，未占用原书图号。</p>')
     )
     document.querySelectorAll('[data-ref]').forEach(
@@ -226,7 +255,13 @@ export function library(dialog, select) {
   $('#help').onclick = () =>
     show(
       '操作指南',
-      '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>安装与离线</h3><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。外部原图需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><p>参考 <a href="https://507movements.com/toc.html" target="_blank" rel="noopener noreferrer">507 Mechanical Movements</a></p>'
+      '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>安装与离线</h3><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>出处与声明</h3><p>主要参考 ' +
+        book.author +
+        '《' +
+        book.title +
+        '》（1903 年第 20 版）。</p><p>' +
+        declaration +
+        '</p><p><a href="?open=sources" target="_blank" rel="noopener noreferrer">查看完整出处与声明 ↗</a></p>'
     )
   $('#close').onclick = () => dialog.close()
   dialog.onclick = e => {
@@ -270,6 +305,7 @@ export function library(dialog, select) {
 
   return {
     show,
+    sources: showSources,
     open(mode) {
       query = ''
       filter = ''

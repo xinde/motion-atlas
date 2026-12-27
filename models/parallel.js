@@ -252,8 +252,8 @@ const beam = model(
   '连杆',
   '摆柱摇梁机构',
   '摆柱补偿 → 近似直线',
-  '支承长梁的一端也能摆动。短半径杆限制梁中点，让另一端沿着接近竖直的方向运动。',
-  '原书中图 341 的约束位置不够明确。这里将半径杆接在梁的中点，以摆柱和半径杆共同抵消主要的横向偏移。试着缩短摆柱，查看横头短槽中的残余侧移。',
+  '摆柱托着摇梁的一端。短杆约束梁上的铰点，另一端便沿接近竖直的方向运动。',
+  '比较原书图 340 和 341。切换到近缸布置时，短杆的铰点靠近活塞一侧。图中没有尺寸，本演示在两种布置下分别取梁长的 50% 和 31%。观察横头短槽，可以看出铰点位置怎样影响侧移。',
   [
     range('摆柱长度', 3.41, 4.871, 0.003, 4.106),
     range('摆幅', 6, 15, 1, 12, '°'),
@@ -264,7 +264,9 @@ const beam = model(
       Y = 1.611,
       h = -3.91,
       F = [x, Y - L],
-      E = [-x, Y]
+      E = [-x, Y],
+      reachLength = 2 * x * (k ? 0.31 : 0.5),
+      toPillar = 2 * x - reachLength
     bench(g, h, 6.034, 4.063)
     post(g, ...F, h, -0.799, 0.629)
     post(g, ...E, h, -0.984, 0.225)
@@ -272,22 +274,22 @@ const beam = model(
       main = connecting(g, orange, x * 2, 0.665, 0.181, {
         holes: [
           [0, 0, 0.091],
-          [x, 0, bore],
+          [reachLength, 0, bore],
           [x * 2, 0, bore],
         ],
         flat: true,
       })
-    const reach = connecting(g, steel, x, 0)
-    pin(reach, x, 0, -0.126, 0.798)
+    const reach = connecting(g, steel, reachLength, 0)
+    pin(reach, reachLength, 0, -0.126, 0.798)
     pin(pillar, L, 0, -0.114, 0.477)
     const out = follower(g, -x, Y, 2 * x * sin(a * deg) + 0.041, h, 1.315, 3.229)
     if (k) box(pillar, dark, L * 0.524, 0, 0.144, L * 0.642, 0.106, 0.124)
     return {
       move(t) {
         const u = a * deg * sin(t),
-          virtual = xy(...E, x, u)
-        const B = crossing(F, virtual, L, x, -1)
-        const M = xy(...B, -x, u),
+          virtual = xy(...E, toPillar, u)
+        const B = crossing(F, virtual, L, reachLength, -1)
+        const M = xy(...B, -toPillar, u),
           P = xy(...B, -2 * x, u)
         face(main, P, B)
         face(pillar, F, B)

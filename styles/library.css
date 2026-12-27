@@ -243,3 +243,39 @@ dialog:has(.gallery) #content {
 .citation [aria-current='true'] {
   color: #c34708;
 }
+
+#sources {
+  color: var(--gray);
+  font-size: 12px;
+  gap: 3px;
+  white-space: nowrap;
+}
+#sources:hover {
+  color: #c34708;
+}
+#content .source-credit {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--gray);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.source-info cite {
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  #sources span {
+    display: none;
+  }
+  .lib-head .divider {
+    display: none;
+  }
+}
+@media (max-width: 354px) {
+  .lib-head #all i {
+    display: none;
+  }
+  .lib-head #sources {
+    font-size: 11px;
+  }
+}

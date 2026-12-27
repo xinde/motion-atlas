@@ -98,7 +98,7 @@ export function application(browser, beforeUpdate) {
           ? '正在清理…'
           : message ||
             (complete
-              ? '已保存全部模型和缩略图，外部原图仍需联网。'
+              ? '已保存全部模型和缩略图，原著扫描本仍需联网。'
               : !online
                 ? '联网后可以补充离线资源。'
                 : ''))

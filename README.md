@@ -2,7 +2,11 @@
 
 [打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
 
-用 Three.js 观察机械运动的中文互动网站。对照 Henry T. Brown 的 [507 Mechanical Movements](https://507movements.com/toc.html)，507 个图号归入 **330 项机构**。另外保留 4 个拓展示例，图鉴中共 334 项。
+用 Three.js 观察机械运动的中文互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另外保留 4 个拓展示例，图鉴中共 334 项。
+
+**独立制作与非官方声明**
+
+机械图鉴是独立制作的非官方教学项目，与 507movements.com 及其运营者无隶属或合作关系，未获其官方授权或背书。[查看站内声明](https://xinde.github.io/motion-atlas/?open=sources)
 
 同一机构有多张图时，目录只放一张卡片。不同图号可以对应不同装配、参数、视角或驱动相位。卡片上的 `+3` 表示还有三幅关联原图。原书编号与模型的逐项对应关系见 [CATALOG.md](CATALOG.md)。
 
@@ -16,7 +20,7 @@
 - 在 iPhone 上，用 Safari 打开图鉴，点“共享” → “添加到主屏幕”。如有“作为网页 App 打开”，开启后点“添加”。[Apple 安装说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 - 在 Mac 的 Safari 中，可以通过“文件” → “添加到程序坞”安装。[Apple 网页 App 说明](https://support.apple.com/zh-cn/104996)
 
-**初次打开请保持联网。** 浏览过的模型会按机构族自动缓存，其他模型继续按需加载。如果准备在无网络环境中使用，建议在安装后的应用内打开“安装与离线”，点“下载全部”，等到显示“已全部下载”。整套站点文件和缩略图约 4.8 MB。断网后仍能搜索图鉴、转动模型、调节参数和查看原理。外部原图仍需联网。
+**初次打开请保持联网。** 浏览过的模型会按机构族自动缓存，其他模型继续按需加载。如果准备在无网络环境中使用，建议在安装后的应用内打开“安装与离线”，点“下载全部”，等到显示“已全部下载”。整套站点文件和缩略图约 4.8 MB。断网后仍能搜索图鉴、转动模型、调节参数和查看原理。原著扫描本仍需联网。
 
 下载可暂停，网络中断后可继续补齐缺失文件。图鉴会分批下载、校验并保存资源，日常浏览仍然按需加载。在“全部机构”的筛选菜单中选择“可离线使用”，就能只看本机可打开的模型。清理下载会保留当前机构、启动文件与收藏记录。浏览器或系统清理站点数据后，请重新检查离线状态。
 
@@ -84,6 +88,8 @@ GitHub Pages 使用 `main` 分支的 `docs/` 目录。修改参数化模型后�
 
 ## 资料和适用范围
 
-原图编号与机械原理参考 [在线图版目录](https://507movements.com/toc.html) 和 [Brown 原书扫描本](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_(IA_fivehundredseven01brow).pdf)。三维几何和中文说明在本项目中独立编写。Three.js 的许可文本随站点分发。
+图号和机构原理以 Brown 原著为主。本站使用的[扫描本扉页](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=7)标明版次和出版信息。点击图号旁的 PDF 页码可查阅对应图版，下一页为英文说明。扫描本由 Internet Archive 数字化，经 Wikimedia Commons 提供，未打包进本站或离线资源。
+
+编制期间也查阅了 507movements.com 的公开资料。三维模型、运动演示和中文说明由本项目独立制作，缩略图由模型渲染生成。未转载该站的动画、代码或扫描图。原图没有给出完整尺寸或约束时，模型会采用教学假设，例如图 125 的中点导向和图 341 的短杆铰点位置。Three.js 的许可文本随站点分发。
 
 本图鉴用于观察运动原理。部分紧固、锁止、支承、柔性件和流体运动采用简化模型。个别历史构想按图示逻辑驱动，运行中的动画并不验证其能量收支。离散位置的几何检查无法证明任意连续姿态均无干涉，也不能替代公差、受力、疲劳或安全校核。

@@ -2,7 +2,8 @@ import { strict as assert } from 'node:assert'
 import { Group, Vector3 } from 'three'
 import fs from 'node:fs'
 import { entries, families, settings } from './common.mjs'
-import { refId, original, normalize } from '../lib/model.js'
+import { book, original, platePage } from '../lib/book.js'
+import { refId, normalize } from '../lib/model.js'
 import {
   catalog,
   sources,
@@ -32,14 +33,31 @@ for (const file of families) {
   assert(!/from\s*['"](?:\.\/|.*\/models\/)/.test(code), '机构模块互相依赖 ' + file)
 }
 for (let i = 1; i <= 12; i++) assert.equal(resolve('#m' + i).item.legacy, i)
+// Multiple figures share each plate. Check the offsets against sample plates.
+for (const [n, p] of [
+  [1, 14],
+  [10, 14],
+  [11, 16],
+  [92, 32],
+  [93, 34],
+  [125, 40],
+  [329, 86],
+  [341, 90],
+  [486, 122],
+  [507, 126],
+])
+  assert.equal(platePage(n), p)
+assert.equal(new Set([...sources.keys()].map(platePage)).size, 57)
 for (let n = 1; n <= 507; n++) {
+  assert.equal(original(n), book.scan + '#page=' + platePage(n))
+  if (n > 1) assert([0, 2].includes(platePage(n) - platePage(n - 1)))
   const item = sources.get(n),
     m = entries[item.index]
   assert.equal(item.key, m.key)
   const target = resolve('#b' + refId(n))
   assert.equal(target.item, item)
   assert.equal(target.num, n)
-  for (const q of [String(n), '图 ' + refId(n), '#b' + n, original(n)]) {
+  for (const q of [String(n), '图 ' + refId(n), '#b' + n, 'mm_' + refId(n) + '.html']) {
     assert.deepEqual(
       catalog.filter(row => match(row, q)),
       [item]
@@ -117,6 +135,17 @@ for (let n = 4; n <= 16; n++) {
   for (const t of times) equal(indexAngle(t, n) - indexAngle(t + tau, n), tau / n)
   equal(indexAngle(0.95 * Math.PI, n), indexAngle(0.79 * Math.PI, n))
 }
+each(340, ([length, , near], [pillar, beam], set) => {
+  const span = 3.672,
+    arm = span * (near ? 0.31 : 0.5)
+  for (const t of times) {
+    set(t)
+    atHinge(point(beam, span), point(pillar, length))
+    const pivot = point(beam, arm)
+    equal(Math.hypot(pivot.x + 1.836, pivot.y - 1.611), arm)
+    assert(Math.abs(point(beam).x + 1.836) < 0.266)
+  }
+})
 each(329, ([, r], [planet, pointOnSlide], set) => {
   for (const t of times) {
     set(t)

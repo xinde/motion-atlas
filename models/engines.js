@@ -1,4 +1,8 @@
 import {
+  T,
+  TAU,
+  hole,
+  plate as makePlate,
   PI,
   cos,
   sin,
@@ -166,7 +170,7 @@ const straight = model(
   '内摆线直线机构',
   '行星滚动 → 精确直线',
   '行星轮的直径正好是固定内齿圈的一半。选取节圆上的一点，它就沿着同一条直径来回移动。',
-  '圆心在半径相等的两段上合成两个相反方向的旋转，横向分量严格抵消。改变齿数时，内齿圈同步保持两倍齿数。可以停在四分之一圈处观察两个死点。',
+  '按原书图 329，圆盘 C 带着偏心销公转，销上的行星轮 B 在固定内齿圈 D 中滚动。观察节圆上的连接点，公转和自转带来的水平位移正好抵消。把相位拖到 90° 和 270°，比较滑杆的两个行程端点。',
   [range('行星轮齿数', 14, 26, 2, 18, ' 齿'), range('节圆半径', 0.789, 1.147, 0.002, 0.947)],
   (g, [n, r]) => {
     const y = 1.431,
@@ -179,7 +183,12 @@ const straight = model(
     ring(ringOuter, dark, 0, 0, -0.623, 2 * r + 0.25, 2 * r + 0.191, 0.793)
     pulley(g, 0, y, -1.097, 2 * r + 0.249, dark, 0.139, 5)
     const carrier = group(g, 0, y, 0)
-    connecting(carrier, steel, r, -0.416)
+    // Brown, fig. 329, plate C. Bore the central shaft and orbiting journal.
+    const carrierDisk = new T.Shape()
+    carrierDisk.absarc(0, 0, 1.43 * r, 0, TAU)
+    hole(carrierDisk, 0, 0, bore + 0.012)
+    hole(carrierDisk, r, 0, bore + 0.012)
+    makePlate(carrier, steel, carrierDisk, 0, 0, -0.416, 0.147, 0.012)
     pin(carrier, r, 0, -0.536, 0.577)
     const small = gear(carrier, r, 0, 0, n, m, orange)
     const plate = arm(small, steel, r, 0.46, 0.167, 0.154, { bush: false })
