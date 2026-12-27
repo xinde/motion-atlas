@@ -1,6 +1,8 @@
 // Check the built GitHub Pages tree, not the dev server. It must have one
 // preview per catalogue card, and independently loadable mechanism families.
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
+import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { entries, families } from './common.mjs'
 
@@ -70,3 +72,22 @@ for (const [path, bytes] of Object.entries(data.sizes)) {
 }
 for (const path of previews) assert('thumb/' + path in data.sizes)
 console.log('PWA', data.version, Object.keys(data.sizes).length, 'offline resources')
+
+const extras = Object.keys(data.sizes).filter(p => !data.shell.includes(p))
+let packed = 0
+for (const pack of data.packs) {
+  const content = fs.readFileSync('docs/' + pack.file)
+  assert.equal(createHash('sha256').update(content).digest('hex'), pack.sha)
+  const bytes = pack.gzip ? gunzipSync(content) : content
+  let offset = 0
+  assert.equal(packed, pack.start)
+  for (const path of extras.slice(pack.start, pack.start + pack.count)) {
+    const next = offset + data.sizes[path]
+    assert(bytes.subarray(offset, next).equals(fs.readFileSync('docs/' + path)), path + ' 分包内容不一致')
+    offset = next
+    packed++
+  }
+  assert.equal(offset, bytes.length)
+}
+assert.equal(extras.length, packed)
+console.log('Verified', packed, 'resources in', data.packs.length, 'offline batches')

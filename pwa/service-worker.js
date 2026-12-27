@@ -22,7 +22,7 @@ function localPath(input) {
 async function saved(cache) {
   return new Set((await cache.keys()).map(request => localPath(request.url)).filter(path => assets.has(path)))
 }
-async function parallel(files, task, paused = () => false) {
+async function parallel(files, task, paused = () => false, concurrency = 5) {
   let next = 0,
     error
   const run = async () => {
@@ -35,7 +35,7 @@ async function parallel(files, task, paused = () => false) {
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.min(5, files.length) }, run))
+  await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, run))
   if (error) throw error
 }
 async function getFile(file, fresh = false) {
@@ -62,6 +62,90 @@ async function getFile(file, fresh = false) {
 }
 async function storeFile(cache, file, fresh = false) {
   if (!(await cache.match(url(file)))) await cache.put(url(file), await getFile(file, fresh))
+}
+// A full download is a few hundred small files. Fetch at most two batches
+// at a time over the network. Cache Storage only receives original URLs,
+// so the normal lazy loader never has to download or import a bundle.
+async function readPack(pack) {
+  const response = await fetch(url(pack.file), { cache: 'no-store', credentials: 'same-origin' })
+  if (!response.ok || response.redirected) throw Error('Offline batch unavailable')
+  const raw = await response.arrayBuffer()
+  const hash = await crypto.subtle.digest('SHA-256', raw)
+  const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
+  if (digest !== pack.sha) throw Error('Incomplete offline batch')
+  const decoded = pack.gzip
+    ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+    : raw
+  const files = extras.slice(pack.start, pack.start + pack.count)
+  if (decoded.byteLength !== files.reduce((n, f) => n + config.sizes[f], 0)) throw Error('Invalid batch size')
+  return new Uint8Array(decoded)
+}
+
+async function retry(read, paused) {
+  for (let i = 0; ; i++) {
+    if (paused()) return null
+    try {
+      return await read()
+    } catch (err) {
+      if (i >= 2 || self.navigator.onLine === false) throw err
+      await new Promise(resolve => setTimeout(resolve, i === 0 ? 360 : 1100))
+    }
+  }
+}
+
+async function fetchMissing(cache, needed, paused = () => false, progress = () => {}) {
+  const loose = new Set(needed),
+    queue = []
+  for (const pack of config.packs) {
+    if (pack.gzip && typeof DecompressionStream === 'undefined') continue
+    const files = extras.slice(pack.start, pack.start + pack.count)
+    const missing = files.filter(f => needed.has(f))
+    if (missing.length < Math.min(4, pack.count) || missing.length < pack.count / 3) continue
+    for (const file of missing) loose.delete(file)
+    queue.push({ pack, files })
+  }
+  const single = async file => {
+    const response = await retry(() => getFile(file, true), paused)
+    if (response && !paused()) {
+      await cache.put(url(file), response)
+      await progress()
+    }
+  }
+  await parallel([...loose], single, paused, 3)
+  await parallel(
+    queue,
+    async ({ pack, files }) => {
+      let bytes
+      try {
+        bytes = await retry(() => readPack(pack), paused)
+      } catch (e) {
+        if (self.navigator.onLine === false) throw e
+        // A proxy may block a .bin file. Keep the normal URLs as a fallback.
+        await parallel(
+          files.filter(f => needed.has(f)),
+          single,
+          paused,
+          2
+        )
+        return
+      }
+      if (!bytes) return
+      let offset = 0
+      for (const file of files) {
+        if (paused()) return
+        const end = offset + config.sizes[file]
+        if (needed.has(file)) {
+          const type = file.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'image/webp'
+          const content = new Response(bytes.subarray(offset, end), { headers: { 'Content-Type': type } })
+          await cache.put(url(file), content)
+          await progress()
+        }
+        offset = end
+      }
+    },
+    paused,
+    2
+  )
 }
 async function previousRelease() {
   const keys = (await caches.keys()).filter(s => s.startsWith(prefix) && s !== name)
@@ -92,14 +176,17 @@ async function install() {
     }
   }
   try {
+    const missing = new Set()
     await parallel([...wanted], async file => {
       let response
       if (prior && prior.meta.revisions[file] === config.revisions[file])
         response = await prior.cache.match(url(file))
-      if (!response)
+      if (!response && basics.has(file))
         response = await getFile(file, file === 'index.html' || Boolean(prior && config.revisions[file]))
-      await cache.put(url(file), response)
+      if (response) await cache.put(url(file), response)
+      else missing.add(file)
     })
+    await fetchMissing(cache, missing)
     const { groups, revisions } = config
     await cache.put(key, new Response(JSON.stringify({ groups, revisions, paths })))
   } catch (e) {
@@ -204,17 +291,16 @@ async function manage(cache, data) {
     await notify(cache)
     const existing = await saved(cache)
     if (data.type === 'DOWNLOAD') {
-      await parallel(
-        paths.filter(p => !existing.has(p)),
-        async path => {
-          // Retry incomplete resources from the server, bypassing cached HTTP errors.
-          await storeFile(cache, path, true)
+      await fetchMissing(
+        cache,
+        new Set(paths.filter(p => !existing.has(p))),
+        () => current.paused,
+        async () => {
           if (Date.now() - last > 350) {
             last = Date.now()
             await notify(cache)
           }
-        },
-        () => current.paused
+        }
       )
       if (current.paused) reason = 'paused'
     } else {

@@ -29,6 +29,8 @@ let server,
   allowNetwork = true,
   artificialUpdate = false,
   failOnce = '',
+  corruptOnce = '',
+  blockPack = '',
   backlog = 0
 const network = []
 if (!remote) {
@@ -44,6 +46,10 @@ if (!remote) {
       res.writeHead(503).end('Offline')
       return
     }
+    if (file === blockPack) {
+      res.writeHead(404).end('Batch blocked')
+      return
+    }
     if (file === failOnce) {
       failOnce = ''
       res.writeHead(503).end('Try again')
@@ -52,6 +58,10 @@ if (!remote) {
     if (backlog) await new Promise(r => setTimeout(r, backlog))
     try {
       let body = readFileSync('docs/' + file)
+      if (file === corruptOnce) {
+        corruptOnce = ''
+        body = body.subarray(0, Math.floor(body.length / 2))
+      }
       if (artificialUpdate) {
         if (file === 'sw.js') {
           const next = {
@@ -81,7 +91,12 @@ const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
+const batches = new Set()
 const context = await browser.newContext({ viewport: { width: 1320, height: 842 }, reducedMotion: 'reduce' })
+context.on('response', response => {
+  if (response.url().includes('/offline/')) batches.add(response.url())
+  if (remote && response.status() >= 400) console.log('HTTP error', response.url(), response.status())
+})
 let page
 async function newTab() {
   const tab = await context.newPage()
@@ -259,12 +274,17 @@ async function download() {
     const prior = (await inventory())[0].paths.length
     assert(prior < Object.keys(build.sizes).length)
     backlog = 0
-    failOnce = 'thumb/b498.webp'
+    allowNetwork = false
     await click('#downloadAll')
     await waitText('#offlineMessage', '已保留进度')
     assert((await inventory())[0].paths.length >= prior)
+    allowNetwork = true
+    corruptOnce = build.packs.at(-2).file
+    failOnce = build.packs.at(-3).file
+    blockPack = build.packs[3].file
     console.log('Pause and interrupted download recovery passed')
   }
+  const start = network.length
   await click('#downloadAll')
   await page.waitForFunction(
     () =>
@@ -281,10 +301,26 @@ async function download() {
     throw new Error('Incomplete download')
   }
   const cache = (await inventory())[0]
+  if (!remote) {
+    const requests = network.slice(start)
+    for (const n of [-3, -2]) assert(requests.filter(file => file === build.packs.at(n).file).length >= 2)
+    assert(requests.filter(file => file === blockPack).length >= 3)
+    assert(requests.some(file => file.startsWith('thumb/')))
+    assert(requests.length < 100, 'Too many individual requests')
+    blockPack = ''
+    console.log('Transient error, truncated packet and fallback to original URLs passed')
+  }
   const expected = Object.keys(build.sizes)
   assert.equal(cache.paths.filter(f => expected.includes(f)).length, expected.length)
   assert((await text('#localCount')).includes(catalog.length + ' / ' + catalog.length))
-  console.log('Complete offline cache:', expected.length, 'files;', await text('#localSize'))
+  console.log(
+    'Complete offline cache:',
+    expected.length,
+    'files;',
+    await text('#localSize'),
+    batches.size,
+    'distinct batches'
+  )
   await click('#close')
 }
 async function checkOfflineCollection() {

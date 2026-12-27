@@ -3,3 +3,4 @@ docs/** linguist-generated=true
 catalog.js linguist-generated=true
 public/thumb/*.webp binary
 docs/thumb/*.webp binary
+docs/offline/*.bin binary
