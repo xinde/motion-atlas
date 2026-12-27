@@ -54,10 +54,10 @@ const single=model([75,225,235,232,277],'棘轮','摇臂棘轮进给','往复摆
     metric:'每周期转过 '+round(s/deg)+'°'}
  },{presets:{225:[14,1,1],235:[18,1,2],232:[12,2,1],277:[10,1,2]},aliases:{75:'推杆棘轮进给',225:'摇臂棘轮',235:'弹簧棘爪进给',232:'提爪棘轮进给',277:'弹簧拨爪分度'}})
 
-const reversible=model([121,155],'棘轮','可逆棘轮进给','推杆往复 → 可逆步进',
+const reversible=model([121,155,415],'棘轮','可逆棘轮进给','推杆往复 → 可逆步进',
  '把棘爪换到另一边，进给轴便反向转动。可比较圆盘和弯臂两种驱动。',
- '机床工作台的每次进给量由一次拨过的齿数决定。切换方向时，示例同时镜像了爪和齿的配合面，展示双向棘爪对相反齿面的作用。',
- [toothCount,pick('进给方向',['逆时针','顺时针']),pick('载体',['摆盘','肘杆'])],(g,[n,rev,mode])=>{
+ '机床工作台的每次进给量由一次拨过的齿数决定。图 415 从两个相反方向的爪中选择一个接合，这里展开到外缘。切换方向时，示例同时镜像了爪和齿的配合面，展示双向棘爪对相反齿面的作用。',
+ [toothCount,pick('进给方向',['逆时针','顺时针']),pick('载体',['摆盘','肘杆','双爪'])],(g,[n,rev,mode])=>{
    const h=-2.41,R=1.42,s=TAU/n
    bench(g,h,6.039,3.118)
    const p=group(g)
@@ -66,6 +66,7 @@ const reversible=model([121,155],'棘轮','可逆棘轮进给','推杆往复 →
    const w=ratchet(p,0,0,0,R,n,steel)
    const a=driver(p,w,Math.round(n/4)*s,.429)
    const frame=group(p)
+   const idle=mode===2?driver(p,w,-Math.round(n/4)*s,.543,steel):null
    if(!mode)pulley(frame,0,0,-.442,1.875,iron,.199,5)
    const bar=arm(frame,orange,1.833,.681,.191,.133)
    bar.rotation.z=-s/2
@@ -78,9 +79,10 @@ const reversible=model([121,155],'棘轮','可逆棘轮进给','推杆往复 →
    return {move(t){
       const u=lift(t)*s,v=ratchetStep(t,s)
       frame.rotation.z=u;w.rotation.z=v;a.set(u,v)
+      if(idle){idle.p.set(u,v,.217);idle.bar.rotation.z=idle.p.rotation.z}
       place(link,xy(0,0,1.833,bar.rotation.z+u));connector.rotation.z=u+.773
    },labels:[tag('换向爪',a.p,R+.131,0,.267,-1),tag('推杆',handle,.911,0,.068)],metric:'单次进给 '+round(s/deg)+'°'}
- },{aliases:{121:'摆盘双向进给',155:'肘杆双向进给'},presets:{155:[14,1,1]}})
+ },{aliases:{121:'摆盘双向进给',155:'肘杆双向进给',415:'双爪选向进给'},presets:{155:[14,1,1],415:[18,1,2]}})
 
 const spring=model(73,'棘轮','压簧单圈拨齿','连续旋转 → 单齿步进',
  '随盘转动的棘爪经过固定簧片时被压向轮齿，离开后弹起，棘轮停止。',

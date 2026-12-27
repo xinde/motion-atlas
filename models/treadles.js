@@ -3,10 +3,10 @@ import {crankDisk,connecting,slider} from '../lib/linkage.js'
 import {cord,routing} from '../lib/bands.js'
 import {sheave} from '../lib/hoist.js'
 
-const treadle=model([158,401],'连杆','踏板曲柄机构','踏板摆动 ⇄ 飞轮回转',
+const treadle=model([158,401,416],'连杆','踏板曲柄机构','踏板摆动 ⇄ 飞轮回转',
  '踏板绕右端摆动，连杆把它与上方轮盘的偏心销连起来。慢放观察连杆接近死点的位置。',
- '普通形式使用固定的曲柄销。图 401 加一只带弹簧的短滑座，使销在接近死点时相对轮盘横移。本例按规定的短行程示意弹簧的让位作用。',
- [range('曲柄半径',.485,.951,.001,.762),range('连杆长度',2.406,2.884,.002,2.642),pick('销座',['固定销','弹簧滑座'])],
+ '普通形式使用固定的曲柄销。图 401 加一只带弹簧的短滑座，使销在接近死点时相对轮盘横移。图 416 的弹簧从侧面辅助通过死点。本例按规定的短行程示意弹簧的让位作用。',
+ [range('曲柄半径',.485,.951,.001,.762),range('连杆长度',2.406,2.884,.002,2.642),pick('销座',['固定销','弹簧滑座','助力弹簧'])],
  (g,[r,L,k])=>{
     const A=[-.917,.914],B=[2.269,-1.293],D=3.293,h=-3.972
     bench(g,h,7.292,3.74)
@@ -17,9 +17,15 @@ const treadle=model([158,401],'连杆','踏板曲柄机构','踏板摆动 ⇄ �
     box(pedal,dark,D+.797,0,0,.679,.236,.651)
     pin(pedal,D,0,-.51,.105)
     const head=group(wheel,r,0,.536)
-    pin(head,0,0,k?.129:-.378,.658)
-    let spring
-    if(k){
+    pin(head,0,0,k===1?.129:-.378,.658)
+    let spring,assist
+    if(k===2){
+      box(g,dark,-2.999,-.942,1.478,.246,6.047,.219)
+      disc(g,steel,-2.855,.734,1.48,.085,.233)
+      assist=coil(g,brass,[-2.999,.72,1.49],[-.831,.72,1.49],.113,.013,12)
+      disc(head,bright,0,0,.921,.06,.578)
+    }
+    if(k===1){
       box(head,orange,0,0,0,.273,.331,.308)
       for(const i of [-1,1]){
         box(wheel,steel,r+i*.229,0,.536,.152,1.528,.322)
@@ -28,13 +34,14 @@ const treadle=model([158,401],'连杆','踏板曲柄机构','踏板摆动 ⇄ �
       spring=coil(wheel,brass,[r,-.542,.536],[r,-.183,.536],.081,.027,6)
     }
     return {move(t){
-      const e=k?.229*Math.exp(-14*cos(t)**2):0
+      const e=k===1?.229*Math.exp(-14*cos(t)**2):0
       wheel.rotation.z=t;head.position.y=e
-      if(k)spring.join([r,-.541,.536],[r,e-.189,.536])
+      if(k===1)spring.join([r,-.541,.536],[r,e-.189,.536])
       const p=xy(...xy(...A,r,t),e,t+PI/2),q=crossing(p,B,L,D,-1)
       face(link,p,q);face(pedal,B,q)
+      if(assist)assist.join([-2.749,.72,1.481],[p[0]-.156,p[1],1.481])
     },labels:[tag('曲柄销',head,0,0,.739,-1),tag('踏板',pedal,D+.371,0,.178,1,1)],metric:'连杆与踏臂共用端销'}
- },{aliases:{158:'踏板曲柄',401:'弹簧移销踏板'},presets:{401:[.762,2.642,1]}})
+ },{aliases:{158:'踏板曲柄',401:'弹簧移销踏板',416:'助力弹簧踏板'},presets:{401:[.762,2.642,1],416:[.762,2.642,2]}})
 
 const pulleyPedal=model([159,160],'带传动','绳索踏板','踏板摆动 → 绳轮转动',
  '踩动踏板，绳索经过上方导轮牵动另一侧的曲柄。也可用弹性回位方式让绳轮来回转动。',
