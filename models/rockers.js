@@ -1,0 +1,86 @@
+import {T,PI,TAU,cos,sin,atan2,asin,acos,abs,sqrt,hypot,mod,min,max,deg,xy,angle,crossing,face,place,dist,group,arm,box,pin,bore,ring,pulley,rodX,rodY,disc,guide,bolt,range,pick,model,round,bench,post,tag,orange,brass,iron,steel,bright,dark,paint} from '../lib/solid.js'
+import {connecting,crankDisk,slider} from '../lib/linkage.js'
+import {gear,meshAngle} from '../lib/gears.js'
+import {groovedDisk} from '../lib/cam.js'
+import {centerline,lobed} from '../lib/pitch.js'
+import {band} from '../lib/bands.js'
+
+const beam=model(145,'连杆','移动支点摇梁','曲柄旋转 ⇄ 摇梁摆动',
+ '连杆的一端在曲柄上，另一端装在可水平移动的支座上。中间铰点带动上方摇梁。',
+ '从右侧看，上下两根杆件的支点有不同的自由度。底部的支点会随曲柄左右移动，上方的支点固定在机架上。连杆把中间点的弧形轨迹传给摇梁。',
+ [range('曲柄半径',.466,1.029,.001,.829),range('中铰位置',41,67,1,53,'%')],(g,[r,f])=>{
+   const A=[-1.939,-.19],B=[2.017,2.306],L=3.217,h=-2.078
+   bench(g,h,8.172,4.114)
+   const wheel=crankDisk(g,A,r,h,-.272,.942,r+.432,iron)
+   const lower=arm(g,orange,L,.446,.183,.14,{bush:false,flat:true,holes:[[0,0,bore],[L*f/100,0,bore],[L,0,bore]]})
+   const lever=connecting(g,steel,2.14,.387)
+   const link=connecting(g,iron,2.678,.925)
+   post(g,...B,h,-1.316,.61)
+   pin(lower,L*f/100,0,-.115,.614);pin(lever,2.14,0,-.106,.677)
+   const carriage=group(g)
+   pin(carriage,0,0,.321,1.424)
+   box(carriage,dark,0,-.613,1.596,.38,1.554,.321)
+   box(carriage,orange,0,-1.337,1.596,.9,.179,.393)
+   box(g,iron,A[0]+L,-1.849,1.596,3.346,.452,.629)
+   return {move(t){
+     const P=xy(...A,r,t),Q=[P[0]+sqrt(L**2-(r*sin(t))**2),A[1]]
+     const U=xy(...P,L*f/100,angle(P,Q)),V=crossing(U,B,2.678,2.14)
+     wheel.rotation.z=t;place(carriage,Q);face(lower,P,Q);face(link,U,V);face(lever,B,V)
+   },labels:[tag('摇梁',lever,1.076,0,.11,-1),tag('移动支点',carriage,0,0,1.491,1,1)]}
+ },{angle:81})
+
+const groove=model(148,'齿轮','齿轮槽盘摇柄','齿轮回转 → 摇柄摆动',
+ '小齿轮带动大盘，曲槽牵引摇柄端部的滚子。摇柄在有限的角度内来回运动。',
+ '从正面观察，摇柄末端既要绕右边的固定轴画圆弧，又不能离开随大轮转动的槽。本例由预设摆角反求槽形，两只轮保持固定齿数比。',
+ [range('输入轮齿数',12,22,1,16,' 齿'),range('摆动半角',4,11,1,8,'°')],(g,[n,a])=>{
+   const N=40,m=.087,D=(n+N)*m/2,h=-2.244,X=.12,P=[2.399,0],L=2.086
+   bench(g,h,8.893,3.764)
+   post(g,X,0,h,-.812,.711);post(g,X-D,0,h,-.812,.36);post(g,...P,h,-.823,1.252)
+   const big=gear(g,X,0,0,N,m,iron,{window:0,detail:false})
+   const small=gear(g,X-D,0,0,n,m,orange)
+   const motion=t=>PI-.455+a*deg*sin(2*t)
+   const path=Array.from({length:324},(_,j)=>{
+      const t=j*TAU/324,Q=xy(...P,L,motion(-t))
+      return xy(0,0,hypot(Q[0]-X,Q[1]),atan2(Q[1],Q[0]-X)+t)
+   })
+   const plate=groovedDisk(big,0,0,.523,1.593,path,.099,.239)
+   const arm=connecting(g,steel,L,1.049)
+   pin(arm,L,0,-.632,.104,.083)
+   return {move(t){
+     small.rotation.z=t;const u=meshAngle(t,n,N)
+     big.rotation.z=u;place(arm,P,motion(u))
+   },labels:[tag('摇柄',arm,L*.47,0,.081),tag('槽盘',plate,-1,0,.164,-1)]}
+ })
+
+const odd=model([196,201],'齿轮','非圆轮摆架','旋转运动 → 变速摇摆',
+ '非圆轮在转动中改变啮合半径，迫使装在摇架上的轴朝两个方向移动。',
+ '图 196 由摇架承载非圆齿轮，图 201 改为承载小齿轮并通过带轮传递转动。两个圆心的距离随节线变化，摇架端点同时满足连杆定长和啮合切向条件。模型用平滑的非圆轮廓近似图示。',
+ [pick('摇架载轮',['非圆轮','小齿轮']),range('节线变化',8,24,1,16,'%')],(g,[k,e])=>{
+    const n=14,N=32,line=centerline(a=>1.251*(1+e*.01*cos(a)+.091*sin(2*a)))
+    const m=line.L/(PI*N),r=m*n/2,B=[1.716,.324],C=[-1.135,-1.589],L=2.889,h=-3.292
+    bench(g,h,6.674,4.36)
+    post(g,...B,h,-1.23,1.453);post(g,...C,h,-1.184,.373)
+    const big=lobed(g,...C,0,line,N,iron),small=gear(g,...C,0,n,m,orange,{add:.692,width:.177,window:0})
+    const lever=connecting(g,steel,L,.569,.214)
+    pin(lever,L,0,-.84,.894)
+    const swing=group(g,...B,.986)
+    if(k){
+      pulley(swing,0,0,0,.78,iron,.292)
+      pulley(swing,L,0,0,.384,brass,.32,0)
+      band(swing,[[0,0,.78],[L,0,.384]],0,.151)
+    }
+    return {move(t){
+      const a=t,q=line.at(a),v=xy(q.x,q.y,r,q.normal)
+      const J=crossing(B,C,L,hypot(...v),-1)
+      const U=k?C:J,V=k?J:C
+      const theta=angle(U,V)-atan2(v[1],v[0])
+      place(big,U,theta);place(small,V,theta+q.normal+PI-PI/n+line.length(a)/r)
+      face(lever,B,J)
+      if(k){
+        const aux=small.rotation.z-lever.rotation.z
+        swing.rotation.z=lever.rotation.z;swing.children[0].rotation.z=aux*.384/.78;swing.children[1].rotation.z=aux
+      }
+    },labels:[tag('非圆轮',big,0,0,.322,-1),tag('摇架',lever,L*.443,0,.119)]}
+ },{aliases:{196:'非圆轮浮动摇架',201:'带轮摇架传动'},presets:{201:[1,16]}})
+export default [beam,groove,odd]
+
