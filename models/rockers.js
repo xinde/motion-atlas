@@ -52,35 +52,52 @@ const groove=model(148,'齿轮','齿轮槽盘摇柄','齿轮回转 → 摇柄摆
    },labels:[tag('摇柄',arm,L*.47,0,.081),tag('槽盘',plate,-1,0,.164,-1)]}
  })
 
-const odd=model([196,201],'齿轮','非圆轮摆架','旋转运动 → 变速摇摆',
+const odd=model([196,201,221,222],'齿轮','非圆轮摆架','旋转运动 → 变速摇摆',
  '非圆轮在转动中改变啮合半径，迫使装在摇架上的轴朝两个方向移动。',
- '图 196 由摇架承载非圆齿轮，图 201 改为承载小齿轮并通过带轮传递转动。两个圆心的距离随节线变化，摇架端点同时满足连杆定长和啮合切向条件。模型用平滑的非圆轮廓近似图示。',
- [pick('摇架载轮',['非圆轮','小齿轮']),range('节线变化',8,24,1,16,'%')],(g,[k,e])=>{
-    const n=14,N=32,line=centerline(a=>1.251*(1+e*.01*cos(a)+.091*sin(2*a)))
-    const m=line.L/(PI*N),r=m*n/2,B=[1.716,.324],C=[-1.135,-1.589],L=2.889,h=-3.292
+ '图 196 由摇架承载非圆齿轮，图 201 改为承载小齿轮并通过带轮传递转动。图 221、222 再通过一对齿轮从摇架轴端输出，分别采用椭圆轮廓和偏心圆轮。两个圆心的距离随节线变化，摇架端点同时满足连杆定长和啮合切向条件。模型用平滑的非圆轮廓近似图示。',
+ [pick('摇架载轮',['非圆轮','带轮小齿轮','椭圆轮系','偏置轮系']),range('节线变化',8,24,1,16,'%')],(g,[k,e])=>{
+    const n=14,N=32,line=centerline(a=>k===2?1.19*(1-e*.008*cos(2*a)):k===3?1.179:1.251*(1+e*.01*cos(a)+.091*sin(2*a)))
+    const m=line.L/(PI*N),r=m*n/2,B=[1.716,.324],C=[-1.135,-1.589],L=2.889,h=-3.376
     bench(g,h,6.674,4.36)
-    post(g,...B,h,-1.23,1.453);post(g,...C,h,-1.184,.373)
+    post(g,...B,h,-1.758,1.453);post(g,...C,h,-1.678,k===3?-.442:.373,.104,.31,.36,k===3?0:1)
     const big=lobed(g,...C,0,line,N,iron),small=gear(g,...C,0,n,m,orange,{add:.692,width:.177,window:0})
     const lever=connecting(g,steel,L,.569,.214)
-    pin(lever,L,0,-.84,.894)
+    pin(lever,L,0,k>1?-1.87:-.84,.894)
     const swing=group(g,...B,.986)
-    if(k){
+    let output
+    if(k>1){
+      const Z=32,mm=2*L/(Z+n)
+      output=gear(g,...B,-1.096,Z,mm,brass)
+      gear(small,0,0,-1.096,n,mm,orange)
+      ring(small,iron,0,0,-.573,.163,bore,.764,.011)
+      ring(output,iron,0,0,.673,.213,bore,1.021,.01)
+      if(k===3){
+        
+        // An off-centre rotating plate carries the otherwise round gear.
+        const mount=pulley(g,...C,-.515,.597,steel,.191,0,.116,false)
+        mount.name='offset'
+        ring(big,brass,0,0,-.309,.154,bore,.226,.009)
+      }
+    }else if(k){
       pulley(swing,0,0,0,.78,iron,.292)
       pulley(swing,L,0,0,.384,brass,.32,0)
       band(swing,[[0,0,.78],[L,0,.384]],0,.151)
     }
     return {move(t){
       const a=t,q=line.at(a),v=xy(q.x,q.y,r,q.normal)
+      if(k===3)v[0]+=e*.013
       const J=crossing(B,C,L,hypot(...v),-1)
       const U=k?C:J,V=k?J:C
       const theta=angle(U,V)-atan2(v[1],v[0])
-      place(big,U,theta);place(small,V,theta+q.normal+PI-PI/n+line.length(a)/r)
+      place(big,k===3?xy(...U,e*.013,theta):U,theta);place(small,V,theta+q.normal+PI-PI/n+line.length(a)/r)
+      if(k===3)g.getObjectByName('offset').rotation.z=theta
       face(lever,B,J)
-      if(k){
+      if(k>1)output.rotation.z=meshAngle(small.rotation.z,n,32,angle(J,B))
+      else if(k){
         const aux=small.rotation.z-lever.rotation.z
         swing.rotation.z=lever.rotation.z;swing.children[0].rotation.z=aux*.384/.78;swing.children[1].rotation.z=aux
       }
     },labels:[tag('非圆轮',big,0,0,.322,-1),tag('摇架',lever,L*.443,0,.119)]}
- },{aliases:{196:'非圆轮浮动摇架',201:'带轮摇架传动'},presets:{201:[1,16]}})
+ },{aliases:{196:'非圆轮浮动摇架',201:'带轮摇架传动',221:'椭圆轮与浮动中间轮',222:'偏置轮与浮动中间轮'},presets:{201:[1,16],221:[2,19],222:[3,16]}})
 export default [beam,groove,odd]
 

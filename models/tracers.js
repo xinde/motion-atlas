@@ -1,4 +1,4 @@
-import {T,PI,TAU,cos,sin,sqrt,asin,acos,atan2,tan,abs,hypot,xy,min,max,place,face,angle,dist,round,group,model,range,pick,arm,slotted,ring,pin,bore,box,rodX,rodY,disc,tag,orange,iron,dark,bright,steel,brass,teal,paint} from '../lib/solid.js'
+import {T,PI,TAU,cos,sin,sqrt,asin,acos,atan2,tan,abs,hypot,xy,min,max,place,face,angle,dist,crossing,round,group,model,range,pick,arm,slotted,ring,pin,bore,box,rodX,rodY,disc,tag,orange,iron,dark,bright,steel,brass,teal,paint} from '../lib/solid.js'
 import {board,trace,pencil,ink} from '../lib/drawing.js'
 import {crankDisk,connecting,slider} from '../lib/linkage.js'
 import {cord} from '../lib/bands.js'
@@ -135,5 +135,37 @@ const conics=model([405,406],'绘图','绳规圆锥曲线','约束距离 → 曲
      })
    },labels:[tag('焦点',g,...F,.655,-1),tag('笔尖',tip,0,0,1)]}
  },{aliases:{405:'双曲线绳规',406:'抛物线绳规'},presets:{406:[1,.92]}})
-export default [ellipse,egg,circle,flexible,conics]
+export default [ellipse,egg,circle,flexible,conics,pantograph()]
+
+
+function pantograph(){
+ return model(246,'绘图','缩放描图仪','描点移动 → 等比复制',
+ '沿小图形移动描针，另一支笔就按比例画出放大的图形。两支笔始终与固定支点共线。',
+ '长短杆构成平行四边形。在两根长杆上移动中间铰点，改变相似三角形的边长比。切换曲线，观察比例变化时对应点到支点的距离。',
+ [range('放大倍数',1.48,2.78,.01,2),pick('描绘轮廓',['圆','三瓣线','椭圆'])],(g,[k,shape])=>{
+   board(g,8.71,6.813)
+   const A=[-1.872,-2.417],L=3.217,l=L/k
+   const axis=pin(g,...A,0,.389)
+   const bars=[.273,.642].map(z=>arm(g,z<.5?iron:steel,L,z,.163,.112,{holes:[[0,0,bore],[l,0,bore],[L,0,bore]],flat:true,bush:false}))
+   const u=connecting(g,orange,l,.94),v=connecting(g,brass,L-l,1.211)
+   pin(bars[0],L,0,-.109,.477)
+   pin(bars[0],l,0,-.091,.782)
+   pin(bars[1],l,0,-.092,.725)
+   const stylus=pencil(g,.688),smallTip=pencil(g,1.287)
+   function state(t){
+     const r=shape===1?.767+.257*cos(3*t):.938
+     const p=[-.39+r*cos(t),1.484+r*sin(t)*(shape===2?.65:1)]
+     const d=crossing(A,p,L,L,-1)
+     const q=xy(...A,l,angle(A,d)),U=xy(...d,l,angle(d,p)),tip=xy(...q,l,angle(d,p))
+     return {p,d,q,U,tip}
+   }
+   trace(g,t=>state(TAU*t).tip,.02,iron,.018,162,true)
+   trace(g,t=>state(TAU*t).p,.02,ink,.022,162,true)
+   return {move(t){
+     const {p,d,q,U,tip}=state(t)
+     face(bars[0],A,d);face(bars[1],d,p);face(u,q,tip);face(v,tip,U)
+     place(stylus,p);place(smallTip,tip)
+   },labels:[tag('描针',smallTip,0,0,1.661,-1),tag('绘图笔',stylus,0,0,1.064)],metric:'线性缩放 '+k+'×'}
+ },{angle:74,keywords:'仿形尺 比例尺 平行四边形'})
+}
 

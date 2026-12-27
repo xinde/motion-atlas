@@ -30,7 +30,7 @@ function test(m,p){
     }
     const groups={}
     for(const a of meshes)(groups[root(a).index]??=[]).push(a)
-    if(Object.keys(groups).length>1){
+    if(Object.keys(groups).length>1&&!m.detachedAt?.(j*Math.PI*2/steps,p)){
       const components=Object.values(groups).sort((a,b)=>b.length-a.length)
       console.log(m.key,m.title,p,j*360/steps,components.map(c=>c.length))
       for(const group of components.slice(1,4)){
