@@ -1,0 +1,52 @@
+// Broad-phase connectivity check. A visual gap is actionable when a whole
+// component is farther from every other part than the assembly clearance.
+import {Box3,Group,Vector3} from 'three'
+import {selected,settings} from './common.mjs'
+const args=process.argv.slice(2),steps=+(args.find(k=>k.startsWith('--steps='))?.slice(8)||16)
+const size=new Vector3(),center=new Vector3()
+function test(m,p){
+  const g=new Group(),rig=m.build(g,p),meshes=[]
+  g.traverse(o=>{
+    if(!o.isMesh||o.userData.visual)return
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox()
+    meshes.push({o,box:new Box3(),index:meshes.length})
+  })
+  for(let j=0;j<steps;j++){
+    rig.move(j*Math.PI*2/steps)
+    g.updateMatrixWorld(true)
+    for(const a of meshes){
+      a.box.copy(a.o.geometry.boundingBox).applyMatrix4(a.o.matrixWorld).expandByScalar(.028)
+      a.parent=a
+    }
+    const root=a=>{while(a.parent!==a)a=a.parent;return a}
+    meshes.sort((a,b)=>a.box.min.x-b.box.min.x)
+    for(let k=0;k<meshes.length;k++){
+      const a=meshes[k],r=root(a)
+      for(let l=k+1;l<meshes.length;l++){
+        const b=meshes[l]
+        if(b.box.min.x>a.box.max.x)break
+        if(a.box.intersectsBox(b.box))root(b).parent=r
+      }
+    }
+    const groups={}
+    for(const a of meshes)(groups[root(a).index]??=[]).push(a)
+    if(Object.keys(groups).length>1){
+      const components=Object.values(groups).sort((a,b)=>b.length-a.length)
+      console.log(m.key,m.title,p,j*360/steps,components.map(c=>c.length))
+      for(const group of components.slice(1,4)){
+        const b=new Box3()
+        group.forEach(a=>b.union(a.box))
+        console.log(' ',group.slice(0,6).map(a=>a.index).join(','),b.getCenter(center).toArray().map(v=>+v.toFixed(2)),b.getSize(size).toArray().map(v=>+v.toFixed(2)))
+      }
+      return 1
+    }
+  }
+  return 0
+}
+let warnings=0
+for(const m of selected(args))for(const p of settings(m,args.includes('--all')?2:0)){
+  if(test(m,p)){warnings++;break}
+}
+console.log('Connectivity warnings:',warnings)
+if(warnings)process.exitCode=1
+

@@ -24,7 +24,12 @@ const location=async key=>{
   await ready()
 }
 try{
-  if(args.includes('--thumbs')){
+  if(args.includes('--sheet')){
+    const list=selected(args)
+    await page.setViewportSize({width:1120,height:500})
+    await page.setContent('<style>body{display:grid;grid-template-columns:repeat(6,1fr);margin:0;gap:4px}div{font:13px sans-serif;text-align:center;background:#f7f8fa;padding:5px}img{display:block;width:100%;height:96px;object-fit:contain}</style>'+list.map(m=>'<div><img src="data:image/webp;base64,'+fs.readFileSync('public/thumb/'+(m.legacy||m.key)+'.webp','base64')+'">'+m.key+' '+m.title+'</div>').join(''))
+    await photo('sheet')
+  }else if(args.includes('--thumbs')){
     await page.goto(url+'?thumb')
     await page.waitForFunction(()=>window.drawThumbnail)
     const list=selected(args)
