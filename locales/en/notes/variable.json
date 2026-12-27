@@ -1,0 +1,14 @@
+{
+  "b30": {
+    "summary": "The shafts stay a fixed distance apart, but the contact point shifts and the driven gear speeds up and slows down.",
+    "detail": "Fig. 30 shows a square gear for a printing press and Fig. 33 an elliptical gear. Four-lobed and two-lobed conjugate pitch curves approximate these profiles so they can roll together on fixed axes. Teeth sit at equal distances along each curve. The gears return to their starting phase after a full turn even though their instantaneous speeds differ."
+  },
+  "b35": {
+    "summary": "A spring holds the pinion against a noncircular gear. Its shaft slides in a slot as the gear radius varies.",
+    "detail": "The pinion center lies on the normal to the profile at contact. The model finds its position along that line and tracks the rolling distance along the pitch curve. Reduce the flattening of the large gear to shorten the pinion’s travel."
+  },
+  "b39": {
+    "summary": "The planet is fixed to the connecting rod. With equal gears, one rod cycle turns the flywheel twice.",
+    "detail": "Follow a mark on the planet as it orbits the sun. The planet can only rock with the rod. Each cycle returns the rod to its starting angle, leaving the central shaft with two full turns from the orbit."
+  }
+}

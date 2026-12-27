@@ -30,12 +30,23 @@ const shell = [
   'index.html',
   'nut.svg',
   'manifest.webmanifest',
+  'manifest.en.webmanifest',
   ...icons,
-  ...dependencies('index.html', 'viewer.js', 'models/' + entries[0].file + '.js'),
+  ...dependencies(
+    'index.html',
+    'viewer.js',
+    'models/' + entries[0].file + '.js',
+    'locales/en/notes/' + entries[0].file + '.json'
+  ),
   image(entries[0]),
 ]
 const groups = Object.fromEntries(
-  families.map(file => [file.slice(0, -3), dependencies('models/' + file).filter(s => !shell.includes(s))])
+  families.map(file => [
+    file.slice(0, -3),
+    dependencies('models/' + file, 'locales/en/notes/' + file.slice(0, -3) + '.json').filter(
+      s => !shell.includes(s)
+    ),
+  ])
 )
 const paths = [...new Set([...shell, ...Object.values(groups).flat(), ...entries.map(image)])]
 const sizes = {},

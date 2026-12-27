@@ -1,3 +1,5 @@
+import { languageMenu } from './ui/language.js'
+import { local, t, title, motion } from './lib/i18n.js'
 import { $, icon } from './ui/dom.js'
 import { library } from './ui/library.js'
 import { parameterPanel } from './ui/parameters.js'
@@ -16,6 +18,7 @@ let panel,
   browser,
   offline,
   blocked,
+  loadError,
   viewerTask,
   view,
   spec,
@@ -62,13 +65,26 @@ function showUnavailable(item) {
   blocked = true
   notice.classList.add('offline-notice')
   notice.hidden = false
-  notice.innerHTML = '<strong>此机构尚未缓存</strong>联网后可继续打开，或先查看本机已保存的机构。<br>'
-  const local = document.createElement('button')
-  local.textContent = '查看已缓存'
-  local.onclick = () => browser.open('offline')
-  notice.append(local)
-  $('#description').textContent = item.title + '需要联网加载。'
+  notice.innerHTML = local(
+    '<strong>此机构尚未缓存</strong>联网后可继续打开，或先查看本机已保存的机构。<br>',
+    '<strong>This model is not cached</strong>Reconnect to open it or browse models saved on this device.<br>'
+  )
+  const link = document.createElement('button')
+  link.textContent = t('查看已缓存')
+  link.onclick = () => browser.open('offline')
+  notice.append(link)
+  $('#description').textContent =
+    title(item.title) + local('需要联网加载。', ' requires an internet connection.')
   cover.hidden = true
+}
+function showError(message) {
+  loadError = message
+  notice.hidden = false
+  notice.textContent = t(message)
+  const retry = document.createElement('button')
+  retry.textContent = t('重新载入')
+  retry.onclick = () => location.reload()
+  notice.append(retry)
 }
 async function choose(target) {
   const id = ++generation
@@ -78,18 +94,19 @@ async function choose(target) {
   scheduled = 0
   if (!thumb) {
     blocked = false
+    loadError = null
     busy(true)
     notice.classList.remove('offline-notice')
     notice.hidden = false
-    notice.textContent = '正在组装模型…'
+    notice.textContent = t('正在组装模型…')
     if (!view) {
       cover.src = item.image
-      cover.alt = item.title + ' 预览'
+      cover.alt = title(item.title) + local(' 预览', ' preview')
       cover.hidden = false
     }
     browser.select(item)
     browser.describe(null, num)
-    $('#type').textContent = item.type
+    $('#type').textContent = motion(item.type)
     $('#description').textContent = ''
     $('#parameters').classList.add('pending')
   }
@@ -112,7 +129,7 @@ async function choose(target) {
       app.render((spec.angle * Math.PI) / 180, true)
       return
     }
-    $('#description').textContent = spec.desc
+    $('#description').textContent = local(spec.desc, spec.english.summary)
     $('#metric').textContent = metric
     $('#parameters').classList.remove('pending')
     panel.mount(spec, source, values)
@@ -120,7 +137,9 @@ async function choose(target) {
     cachedRoutes.set(spec.key, modelLink(spec, source, values))
     drive.load(app, angle, camera)
     notice.hidden = true
+    notice.textContent = ''
     cover.hidden = true
+    cover.alt = ''
     busy(false)
     offline.visit(item)
   } catch (err) {
@@ -128,14 +147,11 @@ async function choose(target) {
     if (thumb) throw err
     if (!navigator.onLine) return showUnavailable(item)
     console.error(err)
-    notice.hidden = false
-    notice.textContent = err.message.includes('WebGL')
-      ? '浏览器无法启动 WebGL 2，请开启硬件加速后重试。'
-      : '模型加载失败，请检查网络。'
-    const retry = document.createElement('button')
-    retry.textContent = '重新载入'
-    retry.onclick = () => location.reload()
-    notice.append(retry)
+    showError(
+      err.message.includes('WebGL')
+        ? '浏览器无法启动 WebGL 2，请开启硬件加速后重试。'
+        : '模型加载失败，请检查网络。'
+    )
   }
 }
 function navigate(m, n) {
@@ -151,17 +167,17 @@ async function copyLink() {
   const b = $('#copy')
   try {
     await navigator.clipboard.writeText(link.href)
-    b.querySelector('span').textContent = '已复制'
+    b.querySelector('span').textContent = t('已复制')
     b.querySelector('i').innerHTML = icon('check')
-    $('#feedback').textContent = '已复制模型、参数和视角链接'
+    $('#feedback').textContent = t('已复制模型、参数和视角链接')
     clearTimeout(copyTimeout)
     copyTimeout = setTimeout(() => {
-      b.querySelector('span').textContent = '复制视角'
+      b.querySelector('span').textContent = t('复制视角')
       b.querySelector('i').innerHTML = icon('copy')
       $('#feedback').textContent = ''
     }, 1800)
   } catch {
-    window.prompt('复制下方链接，分享当前参数、相位和视角', link.href)
+    window.prompt(t('复制下方链接，分享当前参数、相位和视角'), link.href)
   }
 }
 if (thumb) {
@@ -171,6 +187,32 @@ if (thumb) {
     return $('canvas').toDataURL('image/webp', 0.906)
   }
 } else {
+  languageMenu(() => {
+    clearTimeout(copyTimeout)
+    $('#copy span').textContent = t('复制视角')
+    $('#copy i').innerHTML = icon('copy')
+    $('#feedback').textContent = ''
+    drive.translate()
+    offline.translate()
+    browser.translate()
+    if (stage.classList.contains('loading')) {
+      const { item } = resolve(location.hash)
+      $('#type').textContent = motion(item.type)
+      if (!cover.hidden) cover.alt = title(item.title) + local(' 预览', ' preview')
+      if (blocked) showUnavailable(item)
+      else if (loadError) showError(loadError)
+      else notice.textContent = t('正在组装模型…')
+      return
+    }
+    if (!spec) return
+    $('#description').textContent = local(spec.desc, spec.english.summary)
+    $('#type').textContent = motion(spec.type)
+    $('#metric').textContent = view.translate()
+    panel.mount(spec, source, values)
+    browser.describe(spec, referenceFor(spec, source, values))
+    drive.update()
+  })
+  drive.translate()
   browser = library($('dialog'), navigate)
   offline = application(browser, () => {
     if (view && spec && !blocked && !scheduled && !stage.classList.contains('loading'))

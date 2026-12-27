@@ -1,0 +1,14 @@
+{
+  "b460": {
+    "summary": "A link lifts the long scoop to pour water near its pivot. Moving the link to a different pin hole changes the lift.",
+    "detail": "The scoop and operating lever each have a fixed pivot. A rigid link between their pin holes closes a four-bar linkage that sets the scoop angle. Scrub the phase to follow the lower end dipping below the surface and rising again."
+  },
+  "b461": {
+    "summary": "Zigzag pipes rock from side to side. Each swing lifts water one stage, and valves prevent backflow.",
+    "detail": "Each uphill run briefly slopes downward as the frame tilts, letting water flow to its far end. Blue dots trace the handoff from stage to stage. In practice the flow also depends on swing speed and how quickly the valves respond."
+  },
+  "b462": {
+    "summary": "Discs on a chain lift water up the right-hand pipe. Water spills out as the discs pass over the top wheel.",
+    "detail": "The two wheel axes are parallel. The discs follow two straight runs and two semicircles. The transparent pipe is slightly wider than each disc. Changing the number of discs spaces them evenly around the entire loop."
+  }
+}

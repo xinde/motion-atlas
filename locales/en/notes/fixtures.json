@@ -1,0 +1,18 @@
+{
+  "b382": {
+    "summary": "The telescoping post can turn and change height. A hinge at the top lets the mirror tilt independently.",
+    "detail": "Pause with the mirror facing sideways, then adjust height and tilt separately. The two sleeves slide on a common axis. The trunnions on the bracket share a horizontal axis. Polished metal represents the mirror."
+  },
+  "b385": {
+    "summary": "Opening the door draws the two pivots together and lifts the weight. As it falls, it pushes the pivots apart.",
+    "detail": "From above, compare the distance between the fixed pivot and the pivot on the door. Then look from the side at the center joint. The two links are equal, so their end spacing sets the rise of the weight. Phase controls the door motion. Damping is omitted."
+  },
+  "b386": {
+    "summary": "Each rung pivots at both ends. Lift one rail and the rungs swing together, bringing the rails closer.",
+    "detail": "In the original the rungs fold into cavities in the rails. Here adjacent rungs occupy alternating planes so you can see them pass each other as the ladder closes. The span between the pins of each rung stays fixed."
+  },
+  "b387": {
+    "summary": "One end of the gangway follows the tide. Each step pivots on the sloping beam and a link to the handrail.",
+    "detail": "The main beam and handrail form a parallelogram. As the beam tilts, the height difference between the upper and lower attachment points stays constant, keeping the steps level. Watch the pivot at the ship move horizontally."
+  }
+}

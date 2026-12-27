@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { part, readout } from './lib/i18n.js'
 import { annotations } from './ui/annotations.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
@@ -255,9 +256,9 @@ export function viewer(canvas, labels, invalidate = () => {}) {
           const tag = document.createElement('div')
           tag.className = 'tag'
           tag.innerHTML = '<i></i><b></b>'
-          tag.lastChild.textContent = name
+          tag.lastChild.textContent = part(name)
           labels.append(tag)
-          return { tag, object, point: vec(x, y, z), dx, dy }
+          return { tag, name, object, point: vec(x, y, z), dx, dy }
         })
     if (!keepView) preset(thumb ? '立体' : spec.views?.[source])
     else {
@@ -267,7 +268,7 @@ export function viewer(canvas, labels, invalidate = () => {}) {
       orbit.update()
     }
     resize()
-    return parts.metric || ''
+    return readout(parts.metric || '')
   }
   orbit.addEventListener('change', invalidateView)
   function render(t, force = false) {
@@ -348,6 +349,11 @@ export function viewer(canvas, labels, invalidate = () => {}) {
     render,
     cameraState,
     restore,
+    translate() {
+      for (const { tag, name } of items) tag.lastChild.textContent = part(name)
+      resize()
+      return readout(parts?.metric || '')
+    },
     zoom(f) {
       camera.zoom = T.MathUtils.clamp(camera.zoom * f, orbit.minZoom, orbit.maxZoom)
       invalidateView()

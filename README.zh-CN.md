@@ -1,0 +1,106 @@
+[English](README.md) · **简体中文**
+
+# 机械图鉴 · Mechanism Atlas
+
+[打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
+
+用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另外保留 4 个拓展示例，图鉴中共 334 项。
+
+**独立制作与非官方声明**
+
+机械图鉴是独立制作的非官方教学项目，与 507movements.com 及其运营者无隶属或合作关系，未获其官方授权或背书。[查看站内声明](https://xinde.github.io/motion-atlas/?open=sources)
+
+同一机构有多张图时，目录只放一张卡片。不同图号可以对应不同装配、参数、视角或驱动相位。卡片上的 `+3` 表示还有三幅关联原图。原书编号与模型的逐项对应关系见 [CATALOG.md](CATALOG.md)。
+
+[![曲柄滑块示例，可调整曲柄半径和连杆长度](media/overview.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## 选择语言
+
+顶部语言菜单提供“跟随系统”（默认）、“简体中文”和“English”三个选项。跟随系统时，浏览器语言为中文就显示简体中文，其他语言则显示英语。应用会在本机记住手动选择。切换语言会保留当前机构、参数和观察视角，离线也能切换。搜索支持中英文机构名称。
+
+## 先试一个问题
+
+打开[曲柄滑块](https://xinde.github.io/motion-atlas/#b92)，暂停播放，切到正面。把相位从 0° 拖到 180°，滑块就从一个行程端点到达另一个端点。把曲柄半径设成 1，往复行程会变成 2。保持半径不变，再加长连杆，看看两个端点如何一起平移。
+
+| 想观察的现象 | 演示 | 可以尝试的操作 |
+| --- | --- | --- |
+| 圆周运动变成直线往复 | [苏格兰轭](https://xinde.github.io/motion-atlas/#b93) | 切换滚销和衬块，观察长槽中的相对运动 |
+| 同样转一圈，为什么只走一格 | [槽轮](https://xinde.github.io/motion-atlas/#b68) | 改变槽数，逐帧看拨销进入和退出 |
+| 两轴在空间交错 | [蜗杆与蜗轮](https://xinde.github.io/motion-atlas/#b31) | 对比单头和双头蜗杆，转到侧面检查啮合 |
+| 一根轴为什么能保持方向 | [三环陀螺仪](https://xinde.github.io/motion-atlas/#b356) | 改变转轴偏角，沿不同方向观察三层环架 |
+| 水从哪里进入转轮 | [立式水轮](https://xinde.github.io/motion-atlas/#b430) | 在上射、下射、胸射和明轮之间切换 |
+| 齿数仅差一齿会发生什么 | [弗格森机械悖论](https://xinde.github.io/motion-atlas/#b504) | 增大轴向间距，比较三个标记的方向 |
+| 25,000 圈如何换来一圈 | [微差行星减速器](https://xinde.github.io/motion-atlas/#b507) | 把 E 从 61 齿改到 60 或 62 齿，观察速比和转向 |
+
+## 操作
+
+- 点击“全部机构”或按 `/` 搜索名称、用途、图号或运动转换，例如 `092`、`曲柄滑块`、`slider-crank`、`rotary to linear` 或 `旋转变直线`。点图号旁的 `+` 或“工作原理”可以切换原图及相关装配。
+- 在模型上拖动旋转，滚轮缩放，右键拖动平移。双击某个零件可将它移到画面中间并放大。触屏上单指旋转，双指捏合缩放或平移。
+- 立方体菜单提供立体、正面、背面、两侧、俯视和仰视。转到下方时自动隐藏底座。点击取景框复位，点击标签图标切换零件标注。
+- 拖动进度条会暂停播放。方向键每次调 1°，按住 Shift 每次调 10°。空格播放或暂停。可反转方向，也可选择 0.25 到 2 倍速度。部分从动件需要多个输入周期才能回到原位。
+- “调节参数”支持滑杆、直接输入数值、选择装配。输入值会按有效范围和步长调整。重置恢复所选原图的预设。未注明长度单位时使用模型单位。
+- “复制视角”会生成带参数、累计相位、相机朝向、缩放和平移的链接。打开该链接会暂停在分享的位置。收藏保存在当前浏览器中。
+- 首版 `#m1` 至 `#m12` 链接仍可使用。原图直达链接使用 `#b1` 至 `#b507`，也接受带前导零的编号。
+
+## 安装与离线浏览
+
+[打开安装与离线](https://xinde.github.io/motion-atlas/?open=offline) · [查看收藏](https://xinde.github.io/motion-atlas/?open=saved)
+
+- 在电脑或 Android 手机上，点顶部下载图标。浏览器提供安装弹窗时，点“安装”并确认。如果面板只显示提示，请在浏览器菜单里选择安装。[Chrome 安装说明](https://support.google.com/chrome/answer/9658361)
+- 在 iPhone 上，用 Safari 打开图鉴，点“共享” → “添加到主屏幕”。如有“作为网页 App 打开”，开启后点“添加”。[Apple 安装说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
+- 在 Mac 的 Safari 中，可以通过“文件” → “添加到程序坞”安装。[Apple 网页 App 说明](https://support.apple.com/zh-cn/104996)
+
+**初次打开请保持联网。** 浏览过的模型会按机构族自动缓存，其他模型继续按需加载。如果准备在无网络环境中使用，建议在安装后的应用内打开“安装与离线”，点“下载全部”，等到显示“已全部下载”。面板会显示文件大小和下载进度。断网后仍能搜索图鉴、转动模型、调节参数、切换语言和查看原理。原著扫描本仍需联网。
+
+下载可暂停，网络中断后可继续补齐缺失文件。图鉴会分批下载、校验并保存资源，日常浏览仍然按需加载。在“全部机构”的筛选菜单中选择“可离线使用”，就能只看本机可打开的模型。清理下载会保留当前机构、启动文件与收藏记录。浏览器或系统清理站点数据后，请重新检查离线状态。
+
+发现新版时可点“更新并重启”，继续查看原来的机构、参数和视角。
+
+## 加载方式
+
+模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。首屏读取目录索引、查看器、当前机构族及其英文说明和可见缩略图。其他机构族在选择后加载。334 个条目分属 91 个机构模块，共享齿轮、杆件、滑动导向、带传动、流动示意等部件库。
+
+结构分解、参数接口、测试方法见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+
+## 本地开发
+
+使用 Node.js 22.12 或更新版本，以及支持 WebGL 2 的浏览器。克隆仓库、安装依赖后启动 Vite。
+
+```sh
+git clone https://github.com/xinde/motion-atlas.git
+cd motion-atlas
+npm ci
+npm run dev
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm run catalog` | 检查编号、预设和参数，更新目录索引与图号对照表 |
+| `npm test` | 运行静态检查、翻译覆盖检查、链接与运动学测试、装配检查、参数测试、角度连续性和连接检查 |
+| `npm run test:fit -- 92 --all --steps=120` | 对指定机构进行运动件表面相交检查 |
+| `npm run test:joins -- --precise --steps=8` | 用网格表面距离检查装配连接 |
+| `npm run thumbnails -- --missing` | 在开发服务运行时补齐 WebP 缩略图 |
+| `npm run thumbnails -- 92 507` | 重新渲染指定图号对应的卡片 |
+| `npm run test:language` | 检查语言识别与切换、双语检索、视角保持及不同屏幕下的布局 |
+| `npm run test:browser -- --all` | 在浏览器中检查交互与全部 507 个入口。加上 `--adjust` 可同时检查调参与重置 |
+| `npm run build` | 更新目录、构建 `docs/`、生成离线资源清单和 Service Worker，检查发布文件 |
+| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个离线入口、续传、升级和清理 |
+| `npm run icons` | 从现有矢量标志生成各尺寸的应用图标 |
+| `npm run screens` | 截取中英文桌面和手机界面，生成应用安装预览与两份 README 的截图 |
+| `npm run preview` | 在本机预览构建结果 |
+
+打开 Vite 输出的地址。生成缩略图或运行浏览器测试时，请保持开发服务运行。
+
+生成预览图、图标和运行浏览器测试需要 Playwright。首次运行前执行 `npx playwright install chromium`，也可用 `CHROME_BIN` 指定本机可执行文件。缩略图、截图和浏览器交互测试脚本默认连接 `http://127.0.0.1:5173/`，可用环境变量 `URL` 改为预览服务或已发布地址。
+
+离线缓存只在正式构建中启用。先执行 `npm run build`，再执行 `npm run test:pwa`。未设置 `URL` 时，PWA 测试会在本机临时启动服务器，在 `/motion-atlas/` 子路径下验证构建结果，无需另外运行开发服务。
+
+GitHub Pages 使用 `main` 分支的 `docs/` 目录。修改参数化模型后应同步更新对应缩略图、索引和构建产物。
+
+## 资料和适用范围
+
+图号和机构原理以 Brown 原著为主。本站使用的[扫描本扉页](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=7)标明版次和出版信息。点击图号旁的 PDF 页码可查阅对应图版，英文说明从下一页开始。扫描本由 Internet Archive 数字化，经 Wikimedia Commons 提供，未打包进本站或离线资源。
+
+编制期间也查阅了 507movements.com 的公开资料。三维模型、运动演示和双语说明由本项目独立制作，缩略图由模型渲染生成。未转载该站的动画、代码或扫描图。原图没有给出完整尺寸或约束时，模型会采用教学假设，例如图 125 的中点导向和图 341 的短杆铰点位置。[Three.js 的许可文本](public/three-LICENSE.txt)随站点分发。
+
+本图鉴用于观察运动原理。部分紧固、锁止、支承、柔性件和流体运动采用简化模型。个别历史构想按图示逻辑驱动，运行中的动画并不验证其能量收支。离散位置的几何检查无法证明任意连续姿态均无干涉，也不能替代公差、受力、疲劳或安全校核。

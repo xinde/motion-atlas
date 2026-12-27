@@ -1,0 +1,14 @@
+{
+  "b144": {
+    "summary": "Open one pair of crossed links and every stage opens with it. More stages give the far end greater travel.",
+    "detail": "Pins at the midpoint and ends of each pair force all stages to open equally. The input moves the first joint and the far end travels a multiple of that distance. Try increasing the stage count from two to six."
+  },
+  "b252": {
+    "summary": "Raise or lower a pair of inclined slots to move two rollers toward or away from each other in a horizontal guide.",
+    "detail": "The slopes are equal in magnitude and opposite in direction, so both rollers travel equal distances. Increase the slot angle to get more horizontal travel from the same vertical input."
+  },
+  "b273": {
+    "summary": "Push the left and right joints together and the top and bottom joints of the diamond move apart.",
+    "detail": "Four equal links form a rhombus. The diagonals bisect each other at right angles. Half the horizontal span and half the vertical span form the legs of a right triangle with one link as its hypotenuse."
+  }
+}

@@ -1,0 +1,353 @@
+.language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.language:hover {
+  color: var(--orange);
+}
+.language:focus-within {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.language i,
+.language svg {
+  width: 17px;
+  height: 17px;
+}
+.language i:last-of-type,
+.language i:last-of-type svg {
+  width: 13px;
+  height: 13px;
+}
+#language {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+:lang(en) .brand {
+  letter-spacing: -0.035em;
+}
+:lang(en) .brand span {
+  display: none;
+}
+html:lang(en) h1 {
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  line-height: 1.12;
+  font-size: clamp(26px, 2.4vw, 40px);
+}
+html:lang(en) h1.long {
+  font-size: clamp(23px, 2.08vw, 34px);
+}
+html:lang(en) article p {
+  line-height: 1.49;
+}
+html:lang(en) .figure {
+  font-size: 12px;
+  gap: 8px;
+}
+html:lang(en) .figure b {
+  width: 12px;
+  flex-shrink: 0;
+}
+html:lang(en) #type {
+  text-wrap: balance;
+}
+html:lang(en) #viewMenu button {
+  width: 82px;
+}
+html:lang(en) #principle,
+html:lang(en) #adjust {
+  padding: 0 8px;
+  gap: 5px;
+  white-space: nowrap;
+}
+html:lang(en) #filters button {
+  min-height: 27px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+html:lang(en) #knobs .field {
+  line-height: 1.25;
+}
+html:lang(en) #knobs .field:has(select) {
+  grid-template-columns: minmax(33%, auto) minmax(0, 1fr);
+}
+html:lang(en) #knobs .field:has(select) select {
+  max-width: 100%;
+  padding-left: 4px;
+}
+html:lang(en) #content {
+  line-height: 1.57;
+}
+html:lang(en) #content p {
+  text-wrap: pretty;
+}
+html:lang(en) .appInfo {
+  line-height: 1.43;
+}
+html:lang(en) .appIdentity strong {
+  font-size: 16px;
+}
+html:lang(en) .appInfo .appPrimary,
+html:lang(en) .appInfo .appSecondary {
+  padding-inline: 10px;
+}
+html:lang(en) .needs-network::after {
+  content: 'Online only';
+}
+html:lang(en) .hint {
+  gap: 5px;
+  font-size: 11px;
+}
+@media (max-width: 1140px) {
+  .brand span {
+    display: none;
+  }
+  header {
+    gap: 15px;
+  }
+  html:lang(en) #principle i,
+  html:lang(en) #adjust i {
+    display: none;
+  }
+}
+@media (max-width: 975px) {
+  .language {
+    padding: 0 4px;
+    border: 0;
+  }
+  .language #languageName,
+  .language i:last-of-type {
+    display: none;
+  }
+  .language i,
+  .language svg {
+    width: 19px;
+    height: 19px;
+  }
+  html:lang(en) h1,
+  html:lang(en) h1.long {
+    font-size: 23px;
+  }
+  html:lang(en) .figure {
+    gap: 5px;
+  }
+  html:lang(en) .figure b {
+    display: none;
+  }
+  html:lang(en) #variants {
+    margin-left: 0;
+  }
+  html:lang(en) .figure strong {
+    font-size: 11px;
+  }
+  html:lang(en) #parameters {
+    padding: 9px;
+  }
+  html:lang(en) #knobs .field:has(select) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  html:lang(en) #knobs select {
+    flex: 1;
+    min-width: 106px;
+  }
+}
+@media (max-width: 720px) {
+  header {
+    gap: 6px;
+  }
+  header .divider {
+    display: none;
+  }
+  html:lang(en) .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  html:lang(en) .lib-head {
+    gap: 6px;
+  }
+  html:lang(en) .lib-head h2 {
+    font-size: 15px;
+  }
+  html:lang(en) #all {
+    font-size: 12px;
+    gap: 4px;
+  }
+  html:lang(en) #knobs .field {
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+  }
+  html:lang(en) #knobs .field:has(select) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 2px;
+  }
+  html:lang(en) #knobs .field:has(select) select {
+    width: 100%;
+    min-width: 0;
+  }
+  html:lang(en) .list span {
+    font-size: 11px;
+  }
+  html:lang(en) #result {
+    font-size: 11px;
+  }
+  html:lang(en) #order {
+    font-size: 12px;
+  }
+  html:lang(en) .appVersion {
+    gap: 4px;
+  }
+  html:lang(en) .appInfo button {
+    font-size: 12px;
+  }
+  html:lang(en) .offlineStats strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) and (min-height: 541px) {
+  html:lang(en) .stage article {
+    top: 13px;
+  }
+  html:lang(en) h1,
+  html:lang(en) h1.long {
+    font-size: 22px;
+    margin: 7px 0;
+    max-width: 100%;
+  }
+  html:lang(en) .actions {
+    position: static;
+    margin-top: 8px;
+    gap: 6px;
+  }
+  html:lang(en) #principle,
+  html:lang(en) #adjust {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  html:lang(en) .figure #type {
+    white-space: normal;
+  }
+  html:lang(en) article p {
+    line-height: 1.4;
+  }
+  html:lang(en) #parameters {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 410px) {
+  html:lang(en) header {
+    padding: 0 11px;
+    gap: 4px;
+  }
+  html:lang(en) .brand {
+    font-size: 16px;
+  }
+  .language {
+    padding: 0 3px;
+  }
+  html:lang(en) .brand img {
+    width: 23px;
+  }
+  html:lang(en) #app,
+  html:lang(en) #copy,
+  html:lang(en) #help,
+  html:lang(en) #save,
+  html:lang(en) #full {
+    width: 26px;
+  }
+  html:lang(en) #all i {
+    display: none;
+  }
+  html:lang(en) #sources {
+    font-size: 11px;
+  }
+  html:lang(en) .appInfo .appPrimary,
+  html:lang(en) .appInfo .appSecondary {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    gap: 2px;
+  }
+  html:lang(en) header {
+    gap: 2px;
+  }
+  html:lang(en) .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+  html:lang(en) #total {
+    display: none;
+  }
+  html:lang(en) #search {
+    font-size: 14px;
+  }
+  html:lang(en) .brand img {
+    width: 20px;
+  }
+}
+@media (min-width: 540px) and (max-height: 540px) {
+  html:lang(en) h1,
+  html:lang(en) h1.long {
+    font-size: 18px;
+  }
+  html:lang(en) .figure {
+    font-size: 10px;
+  }
+  html:lang(en) #adjust,
+  html:lang(en) #principle {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  html:lang(en) #parameters {
+    padding: 4px 7px;
+  }
+}
+
+@media (min-width: 976px) and (max-width: 1060px) {
+  .stage .player {
+    left: calc(50% + 28px);
+  }
+}
+@media (min-width: 976px) and (max-height: 665px) {
+  .editing article p {
+    display: none;
+  }
+}
+@media (max-width: 720px) and (min-height: 541px) and (max-height: 630px) {
+  html:lang(en) h1,
+  html:lang(en) h1.long {
+    font-size: 18px;
+    margin: 4px 0;
+  }
+  html:lang(en) .actions {
+    margin-top: 4px;
+  }
+  html:lang(en) article p {
+    font-size: 12px;
+  }
+  html:lang(en) #parameters {
+    max-height: 29dvh;
+  }
+}
+html:lang(en) :is(.gallery, .list) span {
+  overflow-wrap: anywhere;
+}

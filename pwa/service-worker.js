@@ -232,7 +232,7 @@ async function serve(file) {
     }
     if (file === 'index.html') {
       return new Response(
-        '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>机械图鉴</title><h1>机械图鉴</h1><p>离线文件暂不可用。请联网后重新打开图鉴。</p><a href="./">重新载入</a></html>',
+        '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Mechanism Atlas · 机械图鉴</title><h1>Mechanism Atlas · 机械图鉴</h1><p lang="en">Offline files unavailable. Reconnect and reload the atlas.</p><p>离线文件暂不可用。请联网后重新打开图鉴。</p><a href="./">Reload · 重新载入</a></html>',
         { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       )
     }

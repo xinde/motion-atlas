@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 import { $, icon } from '../ui/dom.js'
 import { catalog } from '../lib/routes.js'
 
@@ -61,60 +62,61 @@ export function application(browser, beforeUpdate) {
   function render() {
     const online = navigator.onLine,
       waiting = Boolean(registration?.waiting && controller)
-    const label = waiting ? '更新应用' : !online ? '离线模式' : installed ? '离线管理' : '安装应用'
+    const label = waiting ? t('更新应用') : !online ? t('离线模式') : installed ? t('离线管理') : t('安装应用')
     const state = waiting ? 'update' : !online ? 'offline' : installed ? 'device' : 'download'
-    if (button.dataset.state !== state) {
+    if (button.dataset.state !== state || button.querySelector('span').textContent !== label) {
       button.dataset.state = state
       button.querySelector('span').textContent = label
       button.querySelector('i').innerHTML = icon(state)
     }
-    button.title = waiting ? '更新应用' : installed ? '管理离线图鉴' : '安装与离线'
+    button.title = waiting ? t('更新应用') : installed ? t('管理离线图鉴') : t('安装与离线')
+    button.setAttribute('aria-label', button.title)
     if (!$('#offlineBox')) return
     $('#installApp').hidden = installed || !prompt
     $('#installGuide').hidden = installed
-    $('#installGuide').textContent = prompt ? '安装到桌面后，可以在独立窗口中打开图鉴。' : guide()
-    $('#runMode').textContent = installed ? '已安装 · 机械图鉴' : '三维机械互动图鉴'
-    $('#connectivity').textContent = online ? '已联网' : '离线'
+    $('#installGuide').textContent = prompt ? t('安装到桌面后，可以在独立窗口中打开图鉴。') : t(guide())
+    $('#runMode').textContent = installed ? t('已安装 · 机械图鉴') : t('三维机械互动图鉴')
+    $('#connectivity').textContent = online ? t('已联网') : t('离线')
     $('#connectivity').classList.toggle('disconnected', !online)
     const count = status?.ready ? catalog.filter(m => status.available.includes(m.file)).length : 0
     const running = status?.running
     const download = $('#downloadAll')
     const complete = status?.complete
     $('#localCount').textContent = failure
-      ? '暂不可用'
+      ? t('暂不可用')
       : status
-        ? count + ' / ' + catalog.length + ' 项可离线使用'
-        : '正在准备离线资源…'
+        ? count + ' / ' + catalog.length + t(' 项可离线使用')
+        : t('正在准备离线资源…')
     $('#localSize').textContent = status ? size(status.cachedBytes) + ' / ' + size(status.totalBytes) : ''
     const progress = $('#localProgress')
     progress.value = status ? (100 * status.cachedBytes) / status.totalBytes : 0
     progress.hidden = Boolean(failure)
     const help = $('#offlineMessage')
     help.textContent =
-      failure ||
+      t(failure) ||
       (running === 'DOWNLOAD'
-        ? '正在下载 ' + status.files + ' / ' + status.total + ' 个文件，可关闭面板继续浏览。'
+        ? t('正在下载 ') + status.files + ' / ' + status.total + t(' 个文件，可关闭面板继续浏览。')
         : running === 'CLEAR'
-          ? '正在清理…'
-          : message ||
+          ? t('正在清理…')
+          : t(message) ||
             (complete
-              ? '已保存全部模型和缩略图，原著扫描本仍需联网。'
+              ? t('已保存全部模型和缩略图，原著扫描本仍需联网。')
               : !online
-                ? '联网后可以补充离线资源。'
+                ? t('联网后可以补充离线资源。')
                 : ''))
     download.textContent =
       running === 'DOWNLOAD'
-        ? '暂停下载'
+        ? t('暂停下载')
         : complete
-          ? '已全部下载'
+          ? t('已全部下载')
           : message && status?.removable && message !== feedback.cleared
-            ? '继续下载'
-            : '下载全部'
+            ? t('继续下载')
+            : t('下载全部')
     download.hidden = Boolean(failure)
     download.disabled = !status || complete || running === 'CLEAR' || (!online && !running)
     $('#localItems').disabled = count === 0
     $('#clearLocal').hidden = !status?.removable || Boolean(running) || !$('#confirmClear').hidden
-    $('#updateApp').textContent = waiting ? '更新并重启' : '检查更新'
+    $('#updateApp').textContent = waiting ? t('更新并重启') : t('检查更新')
     $('#updateApp').disabled =
       !registration ||
       updating ||
@@ -122,8 +124,8 @@ export function application(browser, beforeUpdate) {
       Boolean(running) ||
       (!waiting && !online)
     $('#versionStatus').textContent = waiting
-      ? '发现新版，更新会保留当前视角。'
-      : updateNote || (status ? '版本 ' + status.version.slice(0, 8) : '应用更新')
+      ? t('发现新版，更新会保留当前视角。')
+      : t(updateNote) || (status ? t('版本 ') + status.version.slice(0, 8) : t('应用更新'))
   }
   async function install() {
     const pending = prompt
@@ -172,7 +174,7 @@ export function application(browser, beforeUpdate) {
     }
   }
   function open() {
-    browser.show('安装与离线', $('#appCenter').innerHTML)
+    browser.show('安装与离线', $('#appCenter').innerHTML, open)
     $('#installApp').onclick = install
     $('#downloadAll').onclick = () => {
       message = ''
@@ -307,6 +309,7 @@ export function application(browser, beforeUpdate) {
   render()
   return {
     open,
+    translate: render,
     visit(item) {
       start()
       visit(item)

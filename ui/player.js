@@ -1,3 +1,4 @@
+import { t } from '../lib/i18n.js'
 import { $, icon } from './dom.js'
 import { round } from '../lib/model.js'
 
@@ -11,7 +12,8 @@ function menu(trigger, panel, options, action) {
   button.onclick = () => open(el.hidden)
   for (const value of options) {
     const row = document.createElement('button')
-    row.textContent = value
+    row.dataset.label = value
+    row.textContent = t(value)
     row.onclick = () => {
       action(value)
       open(false)
@@ -71,7 +73,7 @@ export function player(dialog) {
   function setPlaying(on) {
     playing = on
     play.innerHTML = icon(on ? 'pause' : 'play')
-    play.title = on ? '暂停' : '播放'
+    play.title = t(on ? '暂停' : '播放')
     play.setAttribute('aria-label', play.title)
     last = 0
     invalidate()
@@ -132,6 +134,13 @@ export function player(dialog) {
   return {
     invalidate,
     update,
+    translate() {
+      setPlaying(playing)
+      for (const row of document.querySelectorAll('#viewMenu button')) row.textContent = t(row.dataset.label)
+      const full = $('#full')
+      full.title = t(document.body.classList.contains('fullscreen') ? '退出全屏' : '全屏')
+      full.setAttribute('aria-label', full.title)
+    },
     snapshot: () => [round(degrees(), 3), ...view.cameraState()],
     load(renderer, initial, pose) {
       view = renderer
@@ -153,7 +162,7 @@ export function fullscreen() {
   function reflect(on) {
     const b = $('#full')
     b.innerHTML = icon(on ? 'small' : 'full')
-    b.title = on ? '退出全屏' : '全屏'
+    b.title = t(on ? '退出全屏' : '全屏')
     b.setAttribute('aria-label', b.title)
     document.body.classList.toggle('fullscreen', on)
   }

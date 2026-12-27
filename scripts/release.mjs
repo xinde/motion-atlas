@@ -56,12 +56,28 @@ for (const icon of [...app.icons, { src: 'icons/apple-touch-icon.png', sizes: '1
   assert.equal(png.subarray(1, 4).toString(), 'PNG')
   assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes)
 }
-for (const screen of app.screenshots) assert(fs.statSync('docs/' + screen.src).size > 1000)
+const english = JSON.parse(fs.readFileSync('docs/manifest.en.webmanifest', 'utf8'))
+assert.equal(english.lang, 'en')
+assert.equal(english.name, 'Mechanism Atlas')
+for (const k of ['id', 'start_url', 'scope', 'display', 'icons']) assert.deepEqual(english[k], app[k])
+assert.deepEqual(
+  english.shortcuts.map(s => s.url),
+  app.shortcuts.map(s => s.url)
+)
+for (const screen of [...app.screenshots, ...english.screenshots])
+  assert(fs.statSync('docs/' + screen.src).size > 1000)
+for (const file of ['README.md', 'README.zh-CN.md']) {
+  const markdown = fs.readFileSync(file, 'utf8')
+  assert(markdown.split('\n')[0].includes(file === 'README.md' ? '(README.zh-CN.md)' : '(README.md)'))
+  for (const [, path] of markdown.matchAll(/\]\((?!https?:\/\/)([^)#]+)\)/g))
+    assert(fs.existsSync(path), file + ' missing ' + path)
+}
 assert(html.includes('rel="manifest"') && html.includes('rel="apple-touch-icon"'))
 const sw = fs.readFileSync('docs/sw.js', 'utf8')
 const data = JSON.parse(sw.match(/const config = (\{[^\n]+\})/)[1])
 assert.equal(Object.keys(data.groups).length, families.length)
 assert(data.shell.includes(data.entry))
+for (const name of ['manifest.webmanifest', 'manifest.en.webmanifest']) assert(data.shell.includes(name))
 assert(data.shell.length < 22, 'PWA 启动资源过多')
 assert(data.shell.filter(f => f.startsWith('thumb/')).length === 1)
 assert(data.shell.every(path => path in data.sizes))

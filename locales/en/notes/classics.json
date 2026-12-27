@@ -1,0 +1,14 @@
+{
+  "m5": {
+    "summary": "An off-center disc turns under a roller, raising and lowering the follower inside its guide sleeve.",
+    "detail": "The geometric center of the cam travels in a circle around the fixed shaft. The roller center stays on its vertical guide line at a fixed distance from the cam center. Compare the two extreme positions. The lift equals twice the eccentricity."
+  },
+  "m6": {
+    "summary": "The short crank turns through full circles while the connecting rod swings the rocker back and forth.",
+    "detail": "The frame and three moving links form a four-bar linkage. The two fixed pivots stay the same distance apart. Turn the crank until it lines up with the connecting rod to find each limit of the rocker’s swing."
+  },
+  "m10": {
+    "summary": "Two connecting rods share a crankpin and move their pistons back and forth along separate cylinder axes.",
+    "detail": "The side view shows how the rods sit side by side along the crankpin. Change the angle between the cylinders and compare when the pistons reach top dead center. Cutaway guides expose the joints inside the cylinders and pistons."
+  }
+}

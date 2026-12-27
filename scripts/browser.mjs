@@ -8,7 +8,12 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   args: ['--enable-unsafe-swiftshader'],
 })
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+const english = args.includes('--en')
+const page = await browser.newPage({
+  locale: english ? 'en-US' : 'zh-CN',
+  viewport: { width: 1440, height: 900 },
+  reducedMotion: 'reduce',
+})
 const errors = [],
   requests = []
 page.on('pageerror', e => {
@@ -54,8 +59,9 @@ try {
       await page.waitForFunction(() =>
         [...document.querySelectorAll('#list img[src]')].every(img => img.naturalWidth > 0)
       )
-      await page.screenshot({ path: 'public/screens/' + name + '.jpg', quality: 88 })
-      if (name === 'desktop') await page.screenshot({ path: 'media/overview.png' })
+      await page.screenshot({ path: 'public/screens/' + name + (english ? '-en' : '') + '.jpg', quality: 88 })
+      if (name === 'desktop')
+        await page.screenshot({ path: english ? 'media/overview-en.png' : 'media/overview.png' })
     }
   } else if (args.includes('--sheet')) {
     const list = selected(args)

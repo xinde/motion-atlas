@@ -1,0 +1,18 @@
+{
+  "b315": {
+    "summary": "The rod stays tilted while the bob traces a horizontal circle. Look down from above to see the full path.",
+    "detail": "With a fixed pendulum length, a greater tilt gives a larger circle. The arm below guides the bob. This example shows only how length and tilt determine the geometry of the path."
+  },
+  "b316": {
+    "summary": "Heat lengthens the pendulum rod. A rising liquid column or a pair of rising weights offsets the change.",
+    "detail": "Adjust the temperature and compare the rod tip with the liquid level or weights. Figure 316 shows mercury in silver. In figure 317, bending composite strips raise the weights. The model magnifies these small shifts to show how they stabilize the effective length."
+  },
+  "b318": {
+    "summary": "The inner end of the hairspring turns with the balance staff. Moving the regulator changes the active length.",
+    "detail": "Move the regulator and watch how long the spring takes to wind and unwind. The model uses a flat spiral and compares frequencies using the inverse square root of relative length. The readings do not calibrate a particular watch movement."
+  },
+  "b319": {
+    "summary": "Two curved bimetallic strips each carry a weight. As the temperature rises, the weights move toward the axis.",
+    "detail": "The distance of each weight from the axis strongly affects the moment of inertia. The model exaggerates the bending so you can compare the weight positions. It ignores thermal changes in the hairspring and the rest of the movement."
+  }
+}

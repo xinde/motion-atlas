@@ -1,95 +1,102 @@
-# 机械图鉴 · Mechanism Atlas
+**English** · [简体中文](README.zh-CN.md)
 
-[打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
+# Mechanism Atlas
 
-用 Three.js 观察机械运动的中文互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另外保留 4 个拓展示例，图鉴中共 334 项。
+[Open the 3D atlas](https://xinde.github.io/motion-atlas/) · [Figure index (Chinese)](CATALOG.md) · [Architecture (Chinese)](ARCHITECTURE.md)
 
-**独立制作与非官方声明**
+Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-机械图鉴是独立制作的非官方教学项目，与 507movements.com 及其运营者无隶属或合作关系，未获其官方授权或背书。[查看站内声明](https://xinde.github.io/motion-atlas/?open=sources)
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four additional examples bring the total to **334 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
-同一机构有多张图时，目录只放一张卡片。不同图号可以对应不同装配、参数、视角或驱动相位。卡片上的 `+3` 表示还有三幅关联原图。原书编号与模型的逐项对应关系见 [CATALOG.md](CATALOG.md)。
+Mechanism Atlas is an **independent, unofficial educational project**. The operators of 507movements.com have no affiliation or partnership with this project and have neither authorized nor endorsed it. [Sources and project statement](https://xinde.github.io/motion-atlas/?open=sources)
 
-[![曲柄滑块示例，可调整曲柄半径和连杆长度](media/overview.png)](https://xinde.github.io/motion-atlas/#b92)
+[![Slider-crank with adjustable crank radius and connecting rod length](media/overview-en.png)](https://xinde.github.io/motion-atlas/#b92)
 
-## 安装与离线浏览
+## Choose a language
 
-[打开安装与离线](https://xinde.github.io/motion-atlas/?open=offline) · [查看收藏](https://xinde.github.io/motion-atlas/?open=saved)
+The language menu at the top offers **System** (default), **简体中文**, and **English**. System follows your browser’s language, using Simplified Chinese for Chinese locales and English otherwise. The app remembers your selection on this device. Switching languages keeps your model, parameters, and camera view, even offline. Search accepts both English and Chinese names.
 
-- 在电脑或 Android 手机上，点顶部下载图标。浏览器提供安装弹窗时，点“安装”并确认。如果面板只显示提示，请在浏览器菜单里选择安装。[Chrome 安装说明](https://support.google.com/chrome/answer/9658361)
-- 在 iPhone 上，用 Safari 打开图鉴，点“共享” → “添加到主屏幕”。如有“作为网页 App 打开”，开启后点“添加”。[Apple 安装说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
-- 在 Mac 的 Safari 中，可以通过“文件” → “添加到程序坞”安装。[Apple 网页 App 说明](https://support.apple.com/zh-cn/104996)
+## Try the slider-crank
 
-**初次打开请保持联网。** 浏览过的模型会按机构族自动缓存，其他模型继续按需加载。如果准备在无网络环境中使用，建议在安装后的应用内打开“安装与离线”，点“下载全部”，等到显示“已全部下载”。整套站点文件和缩略图约 4.8 MB。断网后仍能搜索图鉴、转动模型、调节参数和查看原理。原著扫描本仍需联网。
+Open the [slider-crank](https://xinde.github.io/motion-atlas/#b92), pause playback, and choose the front view from the cube menu. Drag the phase from 0° to 180° to move the slider between the two ends of its stroke. Set the crank radius to 1. The stroke is now 2 model units. Keep the radius fixed and lengthen the connecting rod. Both endpoints shift by the same amount, so the stroke stays the same.
 
-下载可暂停，网络中断后可继续补齐缺失文件。图鉴会分批下载、校验并保存资源，日常浏览仍然按需加载。在“全部机构”的筛选菜单中选择“可离线使用”，就能只看本机可打开的模型。清理下载会保留当前机构、启动文件与收藏记录。浏览器或系统清理站点数据后，请重新检查离线状态。
-
-发现新版时可点“更新并重启”，继续查看原来的机构、参数和视角。
-
-## 先试一个问题
-
-打开[曲柄滑块](https://xinde.github.io/motion-atlas/#b92)，暂停播放，切到正面。把相位从 0° 拖到 180°，滑块就从一个行程端点到达另一个端点。把曲柄半径设成 1，往复行程会变成 2。保持半径不变，再加长连杆，看看两个端点如何一起平移。
-
-| 想观察的现象 | 演示 | 可以尝试的操作 |
+| What to explore | Model | Try this |
 | --- | --- | --- |
-| 圆周运动变成直线往复 | [苏格兰轭](https://xinde.github.io/motion-atlas/#b93) | 切换滚销和衬块，观察长槽中的相对运动 |
-| 同样转一圈，为什么只走一格 | [槽轮](https://xinde.github.io/motion-atlas/#b68) | 改变槽数，逐帧看拨销进入和退出 |
-| 两轴在空间交错 | [蜗杆与蜗轮](https://xinde.github.io/motion-atlas/#b31) | 对比单头和双头蜗杆，转到侧面检查啮合 |
-| 一根轴为什么能保持方向 | [三环陀螺仪](https://xinde.github.io/motion-atlas/#b356) | 改变转轴偏角，沿不同方向观察三层环架 |
-| 水从哪里进入转轮 | [立式水轮](https://xinde.github.io/motion-atlas/#b430) | 在上射、下射、胸射和明轮之间切换 |
-| 齿数仅差一齿会发生什么 | [弗格森机械悖论](https://xinde.github.io/motion-atlas/#b504) | 增大轴向间距，比较三个标记的方向 |
-| 25,000 圈如何换来一圈 | [微差行星减速器](https://xinde.github.io/motion-atlas/#b507) | 把 E 从 61 齿改到 60 或 62 齿，观察速比和转向 |
+| Rotation into straight-line motion | [Scotch yoke](https://xinde.github.io/motion-atlas/#b93) | Switch between the roller and the sliding block. Watch which motion the slot absorbs. |
+| One step per revolution | [Geneva drive](https://xinde.github.io/motion-atlas/#b68) | Change the slot count and step through the pin’s entry and exit. |
+| Power between skew shafts | [Worm and wheel](https://xinde.github.io/motion-atlas/#b31) | Compare single-start and double-start worms from the side. |
+| A steady spin axis | [Gimbaled gyroscope](https://xinde.github.io/motion-atlas/#b356) | Change the tilt and watch how the three rings move around the rotor. |
+| Water entering a wheel | [Water wheels](https://xinde.github.io/motion-atlas/#b430) | Compare overshot, undershot, and breastshot wheels, then switch to a paddle wheel. |
+| The effect of one tooth | [Ferguson’s paradox](https://xinde.github.io/motion-atlas/#b504) | Increase the axial spacing and compare the three markers. |
+| 25,000 input turns per output turn | [Planetary reduction drive](https://xinde.github.io/motion-atlas/#b507) | Change the tooth count of gear E from 61 to 60 or 62 and check the ratio and direction. |
 
-## 操作
+## Controls and sharing
 
-- 点击“全部机构”或按 `/` 搜索名称、用途、图号或运动转换，例如 `092`、`旋转变直线`。点图号旁的 `+` 或“工作原理”可以切换原图及相关装配。
-- 在模型上拖动旋转，滚轮缩放，右键拖动平移。双击某个零件可将它移到画面中间并放大。触屏上单指旋转，双指捏合缩放或平移。
-- 立方体菜单提供立体、正面、背面、两侧、俯视和仰视。转到下方时自动隐藏底座。点击取景框复位，点击标签图标切换零件标注。
-- 拖动进度条会暂停播放。方向键每次调 1°，按住 Shift 每次调 10°。空格播放或暂停。可反转方向，也可选择 0.25 到 2 倍速度。部分从动件需要多个输入周期才能回到原位。
-- “调节参数”支持滑杆、直接输入数值、选择装配。输入值会按有效范围和步长调整。重置恢复所选原图的预设。未注明长度单位时使用模型单位。
-- “复制视角”会生成带参数、累计相位、相机朝向、缩放和平移的链接。打开该链接会暂停在分享的位置。收藏保存在当前浏览器中。
-- 首版 `#m1` 至 `#m12` 链接仍可使用。原图直达链接使用 `#b1` 至 `#b507`，也接受带前导零的编号。
+- To **find a model**, open **All mechanisms** or press `/`. Search by name, application, motion, or figure number, such as `slider-crank`, `曲柄滑块`, `rotary to linear`, or `092`. Use the `+` beside the figure number or **How it works** to switch between figures and their presets.
+- To **inspect a part**, drag to orbit, scroll to zoom, and right-drag to pan. Double-click a part to center and enlarge it. On a touchscreen, drag with one finger to orbit and use two fingers to pan or pinch to zoom.
+- The **cube menu** offers an angled 3D view and six views along the coordinate axes. The base hides when viewed from below. Use the frame icon to reset the camera and the tag icon to toggle part labels.
+- Dragging the **phase slider** pauses playback. Press `←` or `→` for 1° steps, hold `Shift` for 10° steps, and press `Space` to play or pause. Reverse the drive or choose a speed from 0.25× to 2×. Some parts take several input cycles to return to their starting position.
+- Open **Parameters** to drag sliders, enter values, or choose an assembly. Values snap to valid bounds and increments. Reset restores the selected figure’s preset. Lengths use model units unless specified.
+- **Copy view** creates a link with the parameters, cumulative phase, camera direction, zoom, and pan. It opens paused at that position. [Saved models](https://xinde.github.io/motion-atlas/?open=saved) stay in the current browser.
+- To **link to a figure**, use `#b1` through `#b507`. Leading zeros also work. The original links `#m1` through `#m12` remain valid.
 
-## 加载方式
+## Install and use offline
 
-模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。首屏读取目录索引、查看器、当前机构族和可见缩略图。其他机构族在选择后加载。334 个条目分属 91 个机构模块，共享齿轮、杆件、滑动导向、带传动、流动示意等部件库。
+[Open the install and offline panel](https://xinde.github.io/motion-atlas/?open=offline)
 
-结构分解、参数接口、测试方法见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+- On a **computer or Android device**, select **Install app** or the download icon at the top and confirm the browser prompt. If you only see instructions, use the install option in your browser menu. [Chrome installation guide](https://support.google.com/chrome/answer/9658361?hl=en)
+- On an **iPhone**, open the atlas in Safari and choose **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. [Apple’s iPhone guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
+- In **Safari on Mac**, choose **File → Add to Dock**. [Apple’s Mac guide](https://support.apple.com/en-us/104996)
 
-## 本地开发
+**Open the app online the first time** so it can cache the families you visit. For the whole collection, open the panel in the installed app, select **Download all**, and wait for completion. The panel shows the size and download progress. You can pause and resume downloads. The app verifies each batch and keeps completed files if the connection drops.
 
-使用 Node.js 22.12 或更新版本，以及支持 WebGL 2 的浏览器。
+Offline, you can search, rotate models, adjust parameters, switch languages, and read the explanations. The scanned book requires an internet connection. Use the offline filter in **All mechanisms** to see what’s available on this device. Clearing downloads keeps the current model, startup files, and saved items. Check availability again if your browser or operating system clears site data.
+
+When an update is ready, you can restart the app to use the new version while keeping the current model, parameters, and view.
+
+## How it loads
+
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Startup loads the index, viewer, selected mechanism family, its English notes, and visible thumbnails. The atlas divides the collection into 91 modules that share components for gears, linkages, guides, belts, and flow illustrations. Other families load on demand.
+
+See the [architecture notes](ARCHITECTURE.md) for the model interface, loading strategy, and validation methods.
+
+## Local development
+
+Use Node.js 22.12 or later and a browser with WebGL 2. Clone the repository, install its dependencies, and start Vite.
 
 ```sh
+git clone https://github.com/xinde/motion-atlas.git
+cd motion-atlas
 npm ci
 npm run dev
 ```
 
-| 命令 | 作用 |
+Open the address printed by Vite. Keep the development server running for thumbnail generation and browser tests. The Playwright scripts for previews, icons, and browser tests use Chromium. Install it once with `npx playwright install chromium` or set `CHROME_BIN` to a compatible executable.
+
+| Command | Purpose |
 | --- | --- |
-| `npm run catalog` | 检查编号、预设和参数，更新目录索引与图号对照表 |
-| `npm test` | 运行静态检查、链接与运动学测试、装配检查、参数测试、角度连续性和连接检查 |
-| `npm run test:fit -- 92 --all --steps=120` | 对指定机构进行运动件表面相交检查 |
-| `npm run test:joins -- --precise --steps=8` | 用网格表面距离检查装配连接 |
-| `npm run thumbnails -- --missing` | 在开发服务运行时补齐 WebP 缩略图 |
-| `npm run thumbnails -- 92 507` | 重新渲染指定图号对应的卡片 |
-| `npm run test:browser -- --all` | 在浏览器中检查交互与全部 507 个入口 |
-| `npm run build` | 更新目录、构建 `docs/`、生成离线资源清单和 Service Worker，检查发布文件 |
-| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个离线入口、续传、升级和清理 |
-| `npm run icons` | 从现有矢量标志生成各尺寸的应用图标 |
-| `npm run screens` | 从桌面和手机实拍页面生成应用安装预览与 README 截图 |
-| `npm run preview` | 在本机预览构建结果 |
+| `npm run catalog` | Validate numbers, presets, and parameters. Regenerate the site index and figure table. |
+| `npm test` | Check code, translations, routes, kinematics, model geometry, controls, continuity, and connections. |
+| `npm run test:fit -- 92 --all --steps=120` | Sample moving surfaces for intersections in figure 92. |
+| `npm run test:joins -- --precise --steps=8` | Check assembly connections using mesh surface distances. |
+| `npm run thumbnails -- --missing` | Render missing WebP thumbnails. |
+| `npm run thumbnails -- 92 507` | Regenerate the cards for the specified figures. |
+| `npm run test:language` | Check browser language detection, switching, bilingual search, saved views, and responsive layouts. |
+| `npm run test:browser -- --all` | Check interactions and open all 507 figures. Add `--adjust` to test parameter changes and resets. |
+| `npm run build` | Regenerate the index, build the site in `docs/`, create the service worker and offline batches, and check the release. |
+| `npm run test:pwa -- --all` | Test installability, offline startup, every figure, download recovery, updates, and cache cleanup. |
+| `npm run icons` | Generate launcher icons from the project’s vector mark. |
+| `npm run screens` | Capture both languages on desktop and mobile for the install previews and READMEs. |
+| `npm run preview` | Serve the production build locally. |
 
-缩略图、图标和浏览器检查使用 Playwright。首次运行前执行 `npx playwright install chromium`，也可用 `CHROME_BIN` 指定本机可执行文件。脚本默认连接 `http://127.0.0.1:5173/`，可用环境变量 `URL` 改为预览服务或已发布地址。加上 `--all --adjust` 会在遍历图号的同时测试调参与重置。
+The thumbnail, screenshot, and browser test scripts default to `http://127.0.0.1:5173/`. Set `URL` to target a preview server or deployed site. Offline caching is active only in production builds. Run `npm run build` before `npm run test:pwa`. With `URL` unset, the PWA test starts its own temporary server under `/motion-atlas/`.
 
-离线缓存只在正式构建中启用。先执行 `npm run build`，再执行 `npm run test:pwa`。PWA 检查会在本机临时启动隔离的项目子路径服务器，无需另外运行开发服务。
+GitHub Pages publishes `docs/` on the `main` branch. After editing a model, regenerate its thumbnail and catalog, rebuild, and commit the source and updated release together.
 
-GitHub Pages 使用 `main` 分支的 `docs/` 目录。修改参数化模型后应同步更新对应缩略图、索引和构建产物。
+## Sources and limitations
 
-## 资料和适用范围
+The primary reference for figure numbers and mechanical principles is Brown’s 20th edition, published by Brown & Seward in New York in 1903. See the [title page of the scan](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=7). Each figure’s PDF link points to its plate, with the English explanation starting on the next page. Internet Archive digitized the book. Wikimedia Commons hosts the scan, which is excluded from the site and offline downloads.
 
-图号和机构原理以 Brown 原著为主。本站使用的[扫描本扉页](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=7)标明版次和出版信息。点击图号旁的 PDF 页码可查阅对应图版，下一页为英文说明。扫描本由 Internet Archive 数字化，经 Wikimedia Commons 提供，未打包进本站或离线资源。
+The project also consulted public material on 507movements.com. The 3D models, motion demonstrations, and bilingual explanations were developed independently for this atlas. The thumbnails are rendered from its models. The project does not redistribute that website’s animations, code, or scanned illustrations. Where the book omits dimensions or constraints, the models use stated teaching assumptions, such as the midpoint guides in figure 125 and the short-link pivot in figure 341. The site includes the [Three.js license](public/three-LICENSE.txt).
 
-编制期间也查阅了 507movements.com 的公开资料。三维模型、运动演示和中文说明由本项目独立制作，缩略图由模型渲染生成。未转载该站的动画、代码或扫描图。原图没有给出完整尺寸或约束时，模型会采用教学假设，例如图 125 的中点导向和图 341 的短杆铰点位置。Three.js 的许可文本随站点分发。
-
-本图鉴用于观察运动原理。部分紧固、锁止、支承、柔性件和流体运动采用简化模型。个别历史构想按图示逻辑驱动，运行中的动画并不验证其能量收支。离散位置的几何检查无法证明任意连续姿态均无干涉，也不能替代公差、受力、疲劳或安全校核。
+These models illustrate motion. They simplify some fasteners, stops, supports, flexible elements, and fluid behavior. Animating a historical proposal does not establish that it could sustain itself. Sampled geometry checks cannot rule out interference at every position or replace engineering analysis of tolerances, loads, fatigue, or safety.

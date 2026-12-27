@@ -1,5 +1,6 @@
 export const $ = s => document.querySelector(s)
 const icons = {
+  globe: '<circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   offline:
     '<path d="m3 3 18 18M9 5a17 17 0 0 1 13 3M2 8a16 16 0 0 1 3-1.7M5 12a11 11 0 0 1 4.2-2.3M14 9.5a10 10 0 0 1 5 2.5M8.5 15.5a5 5 0 0 1 6 0M12 19h.01"/>',

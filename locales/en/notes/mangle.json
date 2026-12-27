@@ -1,0 +1,10 @@
+{
+  "b36": {
+    "summary": "The pinion follows an open ring of pins. It rounds each end pin and switches sides to reverse the drive.",
+    "detail": "Fig. 192 offsets the pin row, 193 uses separate inner and outer tooth sectors, and 194 uses a shared row. Pins represent all three layouts here. From the front, watch the pinion shaft slide vertically as the pinion rounds each end pin. The wheel reverses as contact changes sides. One cycle covers a round trip."
+  },
+  "b119": {
+    "summary": "The pinion rounds each end to switch rows of teeth. Change layouts to see which part rises and falls.",
+    "detail": "The pinion’s upper and lower contact points move in opposite directions. In Figs. 119 and 197 the pinion shifts vertically. In Figs. 139 and 198 the internal rack frame shifts instead. Fig. 394 uses guide flanges of different diameters. The model uses pins for the shared teeth and omits external linkages."
+  }
+}

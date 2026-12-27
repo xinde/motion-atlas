@@ -1,0 +1,14 @@
+{
+  "b203": {
+    "summary": "A roller follows an arc in a rocking arm. It can drive a second rocker or slide along a vertical guide.",
+    "detail": "The direction of a straight slot is constant, while the tangent to a curved slot varies along its length. The pin lies where the slot circle meets the arc traced by the rocker tip. In linear mode the guide line replaces that arc."
+  },
+  "b220": {
+    "summary": "The shafts are parallel but offset. A pin on the driving arm slides along the other arm’s slot as the shafts turn.",
+    "detail": "Both arms complete a revolution in the same time. Their instantaneous speeds match throughout the turn only when their axes coincide. Increase the offset to see the output swing faster as the pin passes close to the output axis."
+  },
+  "b224": {
+    "summary": "Turn the adjusting pinion and six curved slots push the spokes outward together. Each rim segment slides radially.",
+    "detail": "From the front, locate the straight guides fixed to the hub. A small turn of the orange disc moves the spokes along them through the spiral slots. The model shows how to change the working diameter with the pulley at rest."
+  }
+}

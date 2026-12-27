@@ -8,6 +8,7 @@ import { extname } from 'node:path'
 import { strict as assert } from 'node:assert'
 import { catalog, resolve, refName, configFor } from '../lib/routes.js'
 import { entries } from './common.mjs'
+import { englishName } from '../lib/i18n.js'
 
 const worker = readFileSync('docs/sw.js', 'utf8')
 const manifest = JSON.parse(readFileSync('docs/manifest.webmanifest', 'utf8'))
@@ -92,7 +93,11 @@ const browser = await chromium.launch({
 })
 const errors = []
 const batches = new Set()
-const context = await browser.newContext({ viewport: { width: 1320, height: 842 }, reducedMotion: 'reduce' })
+const context = await browser.newContext({
+  locale: 'zh-CN',
+  viewport: { width: 1320, height: 842 },
+  reducedMotion: 'reduce',
+})
 context.on('response', response => {
   if (response.url().includes('/offline/')) batches.add(response.url())
   if (remote && response.status() >= 400) console.log('HTTP error', response.url(), response.status())
@@ -112,7 +117,7 @@ const text = s => page.locator(s).textContent()
 const waitText = (s, t) =>
   page.waitForFunction(([s, t]) => document.querySelector(s)?.textContent.includes(t), [s, t])
 const waitWorker = () => page.waitForFunction(() => navigator.serviceWorker.controller)
-async function ready(n) {
+async function ready(n, english = false) {
   const m = resolve('#b' + n)
   await page.waitForFunction(
     title =>
@@ -121,7 +126,12 @@ async function ready(n) {
     refName(m.item, n)
   )
   const heading = await text('h1')
-  assert.equal(heading, m.item.aliases[n] || m.item.title)
+  const name = m.item.aliases[n] || m.item.title
+  assert.equal(heading, english ? englishName(name) : name)
+  if (english) {
+    const visible = await page.locator('article,#labels').allTextContents()
+    assert.doesNotMatch(visible.join(' '), /\p{Script=Han}|undefined/u, 'Figure ' + n)
+  }
 }
 async function inventory() {
   return await page.evaluate(async () => {
@@ -205,6 +215,7 @@ async function installUI() {
   await waitText('#runMode', '已安装')
   await click('#close')
   const ios = await browser.newContext({
+    locale: 'zh-CN',
     userAgent:
       'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
     isMobile: true,
@@ -284,7 +295,7 @@ async function download() {
     allowNetwork = true
     corruptOnce = build.packs.at(-2).file
     failOnce = build.packs.at(-3).file
-    blockPack = build.packs[3].file
+    blockPack = build.packs.find(pack => !pack.gzip).file
     console.log('Pause and interrupted download recovery passed')
   }
   const start = network.length
@@ -336,12 +347,25 @@ async function checkOfflineCollection() {
   assert.equal(await page.locator('.gallery button').count(), 1)
   await click('.gallery button')
   await ready(507)
+  await page.selectOption('#language', 'en')
+  await ready(507, true)
+  await click('#principle')
+  assert.match(await text('#content'), /25,000/)
+  assert.doesNotMatch(await text('#content'), /\p{Script=Han}/u)
+  await click('#close')
+  await reloadOffline('#b507')
+  await ready(507, true)
+  assert.equal(await page.locator('#language').inputValue(), 'en')
+  await click('#app')
+  await waitText('#downloadAll', 'Downloaded')
+  assert.doesNotMatch(await text('#content'), /\p{Script=Han}/u)
+  await click('#close')
   const numbers = process.argv.includes('--all')
     ? Array.from({ length: 507 }, (_, i) => i + 1)
     : [1, 26, 31, 68, 92, 131, 241, 282, 301, 356, 415, 446, 456, 482, 490, 499, 505, 507]
   for (const n of numbers) {
     await page.evaluate(n => (location.hash = 'b' + n), n)
-    await ready(n)
+    await ready(n, true)
     const m = entries[resolve('#b' + n).item.index]
     assert.deepEqual(
       await page
@@ -351,6 +375,7 @@ async function checkOfflineCollection() {
     )
     if (n % 100 === 0) console.log('Offline render', n)
   }
+  await page.selectOption('#language', 'system')
   await page.evaluate(() => (location.hash = 'b241'))
   await ready(241)
   await click('#all')
@@ -363,7 +388,7 @@ async function checkOfflineCollection() {
       [],
       '断网运行时请求了服务器'
     )
-  console.log('Offline rendering passed for', numbers.length, 'original figures')
+  console.log('Offline language switching and English rendering passed for', numbers.length, 'original figures')
   await online(true)
 }
 async function upgrade() {

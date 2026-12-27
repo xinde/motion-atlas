@@ -1,0 +1,18 @@
+{
+  "b95": {
+    "summary": "The follower rests against an inclined disc. Each revolution of the disc raises and lowers it once.",
+    "detail": "Increase the tilt or move the contact point farther from the center to lengthen the axial stroke. Fig. 272 places the follower along the sloping side. Tilting the support assembly reveals the spatial relationship between the disc and rod."
+  },
+  "b106": {
+    "summary": "A pin rides in a closed groove around the barrel. As the barrel turns, the groove shifts the rod along the shaft.",
+    "detail": "Change the number of waves per turn and compare how often the rod reverses at the same input speed. Fig. 167 drives the barrel from the reciprocating rod using the same geometry. The groove gives nearly uniform travel at midstroke, with rounded transitions at the ends."
+  },
+  "b108": {
+    "summary": "A pin follows one of two opposite-handed grooves along the shaft, then switches grooves at the end to travel back.",
+    "detail": "In a real traverse, an elongated guide tongue keeps the follower on course where the grooves cross. The model uses a pin that continues straight through each crossing and reverses only at the ends. One cycle includes both strokes."
+  },
+  "b165": {
+    "summary": "A wave-shaped face lifts one end of a lever. The other end moves a valve stem in a straight line.",
+    "detail": "The pivot lies between the two ends of the rocker. Change the number of crests and count the lifts per revolution. Switch to side view to see how the roller follows the wave profile."
+  }
+}

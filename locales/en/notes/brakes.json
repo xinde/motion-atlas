@@ -1,0 +1,18 @@
+{
+  "b233": {
+    "summary": "Two stops catch the pins or teeth to hold the wheel. They lift to let it advance to the next position.",
+    "detail": "Compare the cylindrical pins of a lantern wheel, the gaps in a spur gear and the steep faces of a ratchet. For each type, the stops lift vertically and drop back after the wheel advances one tooth pitch. Look from the front to see both pin heads."
+  },
+  "b242": {
+    "summary": "Press the lever down to draw the free end of the band toward its fixed end and tighten it around the drum.",
+    "detail": "As you increase braking, the working length of the band draws closer to the rim. The model varies drum speed with the selected brake setting. It does not calculate frictional heating or stopping distance."
+  },
+  "b244": {
+    "summary": "A brake grips the rotating drum. When the lever balances, the hanging weight’s moment equals the braking torque.",
+    "detail": "Torque equals force times the perpendicular moment arm. Increase the hanging force or the arm length to compare the torque needed for balance. The model holds the beam horizontal and shows equilibrium only, omitting load and temperature calculations."
+  },
+  "b253": {
+    "summary": "The hook stays inside the drum at normal speed. At overspeed it swings out to catch a fixed pin and stop the drum.",
+    "detail": "Pause just before the hook reaches the pin and compare the two speed settings. The model uses a preset hook angle and stopping phase to illustrate the lock. It omits impact, spring cushioning and actual loads."
+  }
+}

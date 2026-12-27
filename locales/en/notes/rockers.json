@@ -1,0 +1,14 @@
+{
+  "b145": {
+    "summary": "A link joins a crank to a sliding support. A joint between the two ends transmits motion to the upper beam.",
+    "detail": "From the right, compare the two pivots. The lower one slides horizontally as the crank turns. The upper one stays fixed to the frame. A connecting rod transmits the curved motion of the intermediate joint to the beam."
+  },
+  "b148": {
+    "summary": "A pinion turns a large disc. A groove guides the roller on the handle, rocking it through a limited arc.",
+    "detail": "Viewed from the front, the roller must follow an arc about the fixed right pivot while staying in the rotating groove. The model derives the groove from the desired swing of the handle. The gears retain a fixed tooth ratio."
+  },
+  "b196": {
+    "summary": "As the noncircular wheel turns, its changing contact radius swings a shaft back and forth on a rocking frame.",
+    "detail": "The frame carries the noncircular gear in Fig. 196 and a pinion with a belt drive in Fig. 201. Figs. 221 and 222 add output gears at the pivot and use elliptical and eccentric circular profiles, respectively. The model uses smooth approximations to the drawings. As the fixed-length arm swings, the center distance varies and the pitch curves stay tangent."
+  }
+}

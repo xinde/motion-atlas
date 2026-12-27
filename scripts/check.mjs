@@ -1,11 +1,13 @@
 import { selected, settings } from './common.mjs'
 import { Group, Box3, Vector3 } from 'three'
+import { setLanguage, part, readout } from '../lib/i18n.js'
 
 import { existsSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 const args = process.argv.slice(2),
   models = selected(args)
 assert(models.length > 0)
+setLanguage('en')
 let total = 0,
   poses = 0
 const signatures = new Map(),
@@ -33,7 +35,12 @@ function verify(m, p, strict) {
     }
   })
   assert.ok(meshes.length > 0 && rig.labels?.length, '缺少模型或标注')
+  const metric = readout(rig.metric || '')
+  assert.doesNotMatch(metric, /\p{Script=Han}|undefined/u, m.key + ' ' + metric)
+  const numbers = s => s.match(/-?\d+(?:[.,]\d+)*/g) || []
+  assert.deepEqual(numbers(metric), numbers(rig.metric || ''), m.key + ' ' + metric)
   for (const [name, o] of rig.labels) {
+    assert.doesNotMatch(part(name), /\p{Script=Han}/u, m.key + ' ' + name)
     let root = o
     while (root.parent) root = root.parent
     assert.ok(name && root === g, '标注未绑定到本模型')

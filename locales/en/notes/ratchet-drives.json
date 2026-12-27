@@ -1,0 +1,18 @@
+{
+  "b80": {
+    "summary": "Crossed hooks hang from opposite ends of a beam. They take turns lifting the central rack one tooth per swing.",
+    "detail": "One hook lifts against a tooth shoulder while the other slides down a tooth back to catch the next one. Look from the side to see the clearance where the hooks cross. Select the horizontal layout for Fig. 271. At the travel limit the demonstration retraces its path."
+  },
+  "b82": {
+    "summary": "A cord links the two treadles over a pulley. Press one down to raise the other as the rods take turns driving.",
+    "detail": "Use the side view to follow the front and rear linkages. The rising side returns freely while the other advances the ratchet. The wheel keeps turning in the same direction as the treadles exchange roles."
+  },
+  "b83": {
+    "summary": "A pawl bears on the top face of a horizontal wheel. It advances one tooth, then climbs the slope on return.",
+    "detail": "Look from the side to see the ring of ramps on the wheel face. In Fig. 83 two opposed arcs of ratchet teeth drive alternately. Fig. 237 uses one rocking arm. A lifting pawl represents the working end of each arc."
+  },
+  "b84": {
+    "summary": "A rotating finger runs between two rows of teeth. Raise or lower the frame to engage either row or neither.",
+    "detail": "A governor can use this arrangement to trim a valve setting. In neutral the finger keeps turning while the frame stays still. One demonstration cycle combines several feed steps in one direction with a return to the starting position."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "b88": {
+    "summary": "An eccentric driver engages two opposite pins in turn. The driven disc pauses after each push until the next turn.",
+    "detail": "In front view, locate the two offset centers. The driver profile follows a motion law with half a turn of advance and half a turn of dwell. The model shows alternating contact and neglects overshoot from inertia."
+  },
+  "b94": {
+    "summary": "A pin follows a spiral groove while a straight slot limits its direction. Each turn advances it one pitch.",
+    "detail": "The radial slot in Fig. 94 sets the effective crank radius. In Fig. 99 the spiral feeds a drill. Two adjacent spiral ribs form the guide groove here. The input reverses at the end of travel to bring the pin back along the same path."
+  },
+  "b96": {
+    "summary": "The roller moves outward as the heart cam’s radius grows. Past the high point, it returns along the other flank.",
+    "detail": "A uniform change in radius per degree keeps the speed nearly constant through much of each stroke. The corners are rounded for a smooth transition. A groove confines the roller on both sides. An external cam needs a separate force to maintain contact."
+  },
+  "b98": {
+    "summary": "A roller pin travels in a closed groove. Compare a groove on the rotating disc with one on the rocking arm.",
+    "detail": "First specify the rocker angle at each input phase. Then express each pin position in the coordinates of the grooved part. The resulting path defines the closed groove. Switching layouts swaps which part carries the pin and which carries the groove."
+  }
+}

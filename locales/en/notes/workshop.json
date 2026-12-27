@@ -1,0 +1,18 @@
+{
+  "b358": {
+    "summary": "For the same angle of rotation, the wide end of the cone winds in more rope and pulls the carriage farther.",
+    "detail": "Change the winding position and compare rope speed and carriage travel. The model selects one cross section along the drum to set the working radius. This isolates the effect of radius from the rope’s sideways travel during winding."
+  },
+  "b360": {
+    "summary": "The beam alternately takes up and pays out cord, rocking the drum. A pawl drives the wheel on the working stroke.",
+    "detail": "Figure 360 uses one cord and ratchet to drive on one stroke. In figure 390 a crossed belt and a second one-way drive keep the output turning on the return stroke as well. Look along the shaft to compare the two paths."
+  },
+  "b361": {
+    "summary": "Slide the lower pulley until its pin meets the pin on the shaft. Contact between them transmits torque.",
+    "detail": "Use the top view to compare the axial positions of the pins. The belt runs continuously. With the pins apart, the lower pulley spins freely and the output arm stands still. The model omits the impact when the pins reengage."
+  },
+  "b365": {
+    "summary": "Two rollers grip opposite sides of a rod. Skewing their axes gives the surface motion an axial component.",
+    "detail": "Reduce the skew angle and watch how far the orange mark travels along the rod. Reverse the skew and the feed reverses too. The rollers tilt symmetrically so you can compare the two contact velocities."
+  }
+}

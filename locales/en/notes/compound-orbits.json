@@ -1,0 +1,10 @@
+{
+  "b502": {
+    "summary": "Two gears share a planet shaft. The rear gear meshes with the sun and the front one drives the output wheel.",
+    "detail": "Choose an output wheel that orbits with the carrier or sits on the main axis. Hold the rear sun gear still, then vary its speed. Two external meshes make the first and last gears turn the same way relative to the carrier. The second pair keeps a constant tooth sum to preserve center distance."
+  },
+  "b504": {
+    "summary": "Three coaxial gears differ by one tooth each. The center mark keeps its direction while its neighbors drift apart.",
+    "detail": "The fixed sun has N teeth. In one carrier turn the N-tooth output keeps its orientation relative to the ground. The other two turn +1/(N+1) and −1/(N−1) revolutions. The model divides the wide idler into three rigidly joined sections with different gear modules to preserve center distance."
+  }
+}

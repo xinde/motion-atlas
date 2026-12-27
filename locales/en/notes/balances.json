@@ -1,0 +1,10 @@
+{
+  "b122": {
+    "summary": "Counterrotating gears drive opposite ends of a balance bar. A guided joint in the middle combines their motions.",
+    "detail": "Move one crankpin and compare the swing of the two ends. The lengths of the connecting rods constrain the midpoint, so its travel need not equal the average horizontal motion of the two crankpins. The side view separates the three planes of the joints."
+  },
+  "b125": {
+    "summary": "Three crankpins supply the motion. The lower bar combines two inputs and passes the result to the upper bar.",
+    "detail": "Fig. 125 shows only the links and three gears. To define a unique motion, the model constrains the midpoint of each balance bar to a vertical line. Change the offset of the center pin and compare the travel of the two stages."
+  }
+}

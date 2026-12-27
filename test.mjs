@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { checkLayout } from './scripts/layout.mjs'
 import assert from 'node:assert/strict'
 import { resolve, refName, configFor, sources } from './lib/routes.js'
 import { original } from './lib/book.js'
@@ -14,6 +15,7 @@ const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader'],
 })
 const context = await browser.newContext({
+  locale: 'zh-CN',
   viewport: { width: 1440, height: 900 },
   reducedMotion: 'reduce',
   permissions: ['clipboard-read', 'clipboard-write'],
@@ -84,28 +86,7 @@ async function checkCurrent(target) {
   assert.ok(state.labels > 0 && state.description.length > 5)
   noErrors()
 }
-async function dimensions(width, height) {
-  await page.setViewportSize({ width, height })
-  await waitLayout()
-  const fields = await page.evaluate(() => {
-    const rect = q => document.querySelector(q).getBoundingClientRect()
-    const hit = (a, b) =>
-      a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1
-    const problems = []
-    if (document.documentElement.scrollWidth > innerWidth + 1) problems.push('页面横向溢出')
-    if (hit(rect('h1'), rect('.actions'))) problems.push('标题与按钮重叠')
-    if (hit(rect('.player'), rect('#parameters'))) problems.push('控制器遮挡参数')
-    if (hit(rect('.player'), rect('.tools'))) problems.push('控制器遮挡工具')
-    if (rect('#canvas').height < 90) problems.push('画布过小')
-    const tags = [...document.querySelectorAll('.tag:not([hidden]) b')].map(t => t.getBoundingClientRect())
-    const blockers = ['.tools', '#parameters', '.actions', 'h1', '#description', '.player'].map(rect)
-    tags.forEach((r, i) => {
-      if ([...blockers, ...tags.slice(0, i)].some(b => b.width && hit(b, r))) problems.push('标注被遮挡')
-    })
-    return problems
-  })
-  assert.deepEqual(fields, [], width + '×' + height + ' ' + (await content('h1')) + ' ' + fields.join(','))
-}
+const dimensions = (width, height) => checkLayout(page, width, height)
 async function initial() {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   await ready()

@@ -1,0 +1,14 @@
+{
+  "b322": {
+    "summary": "One set square slides along the sloping edge of a fixed one. Its outer edge stays parallel to its starting line.",
+    "detail": "Scrub the phase to bring the moving edge across each teal guide line. Change the angle of the slope and compare the vertical spacing produced by the same horizontal shift."
+  },
+  "b323": {
+    "summary": "Two equal rollers share a shaft. As the ruler rolls across the drawing board, both ends travel equally far.",
+    "detail": "Reduce the roller radius and the shaft must turn more times to cover the same distance. The rollers guide the ruler without a second straightedge. The model assumes rolling without slip."
+  },
+  "b324": {
+    "summary": "Each crossed link has one pivot and one sliding end. The rulers stay parallel and their ends stay aligned.",
+    "detail": "The center pivot bisects both links. The two sliding pins line up vertically, so the pivots on the right stay directly above one another. Compare the path with an ordinary parallel ruler to see how the crossed links eliminate sideways drift."
+  }
+}

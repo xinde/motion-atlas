@@ -1,3 +1,4 @@
+import { t, control, local } from '../lib/i18n.js'
 import { $ } from './dom.js'
 import { format, normalize } from '../lib/model.js'
 import { configFor, unchanged } from '../lib/routes.js'
@@ -68,8 +69,8 @@ export function parameterPanel(changed) {
       num = document.createElement('input')
       num.type = 'number'
       num.inputMode = 'decimal'
-      num.title = '直接输入数值，按回车确认'
-      num.setAttribute('aria-label', c.name + '数值')
+      num.title = t('直接输入数值，按回车确认')
+      num.setAttribute('aria-label', c.name + local('数值', ' value'))
       num.onfocus = () => num.select()
       num.onchange = () => edit(i, num.valueAsNumber)
       num.onkeydown = e => {
@@ -96,7 +97,7 @@ export function parameterPanel(changed) {
     area.append(row)
     return () => {
       const reason = spec.disabled?.[i]?.(values) || ''
-      row.title = reason
+      row.title = t(reason)
       row.classList.toggle('inactive', Boolean(reason))
       field.disabled = Boolean(reason)
       if (c.choices) {
@@ -123,7 +124,7 @@ export function parameterPanel(changed) {
       source = num
       values = current
       area.replaceChildren()
-      rows = spec.controls.map(build)
+      rows = spec.controls.map(control).map(build)
       $('#parameters').scrollTop = 0
       refresh()
       measure()

@@ -1,0 +1,18 @@
+{
+  "b81": {
+    "summary": "A toothed sector raises the rack. When the gap arrives, a spring or the rack’s own weight returns it quickly.",
+    "detail": "Compare the spring return with the falling hammer. While the teeth mesh, rack travel follows the rolling distance at the pitch circle. A prescribed curve governs the return after release. The model omits deformation on impact."
+  },
+  "b114": {
+    "summary": "Two racks form a rigid frame. Drive them alternately with one toothed sector or together with two meshing gears.",
+    "detail": "The two equal gears turn in opposite directions, moving both racks at the same speed in the same direction. The single gear carries teeth over at most half a turn. In Fig. 199 a lantern pinion uses cylindrical pins as teeth, with clearance for the handoff."
+  },
+  "b118": {
+    "summary": "A pinion rolls on a fixed rack and pushes a rack above it. The upper rack travels twice as far as the axle.",
+    "detail": "Watch the two contact points. The bottom point is momentarily at rest relative to the frame. The top point moves at twice the speed of the gear center. Changing the tooth count leaves this doubling effect intact."
+  },
+  "b127": {
+    "summary": "Two racks mesh with opposite sides of one pinion. Turning it raises one piston as it lowers the other.",
+    "detail": "Watch the piston rods from the front. Both racks travel at equal speeds in opposite directions. Changing the handle swing changes both strokes together. The model shows the drive and pistons, with the valves omitted."
+  }
+}
