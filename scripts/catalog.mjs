@@ -46,6 +46,7 @@ const items = entries.map(m => {
   assert(!ids.has(m.key) && !titles.has(m.title), '重复机构 ' + m.title)
   ids.add(m.key)
   titles.add(m.title)
+  if (m.modern) assert(m.legacy && !m.refs.length, 'Modern examples cannot use book numbers')
   if (m.legacy) {
     assert(!legacy.has(m.legacy), '旧链接冲突 ' + m.legacy)
     legacy.add(m.legacy)
@@ -100,10 +101,11 @@ const items = entries.map(m => {
     english.keywords || '',
     m.facets,
     fs.existsSync(path) ? revision(fs.readFileSync(path)) : '',
+    ...(m.modern ? ['modern'] : []),
   ]
 })
 const missing = Array.from({ length: 507 }, (_, i) => i + 1).filter(n => !refs.has(n))
-console.log(entries.length + ' 个机构 / ' + refs.size + ' 个图号 / ' + legacy.size + ' 个旧链接')
+console.log(entries.length + ' 个机构 / ' + refs.size + ' 个图号 / ' + legacy.size + ' 个 #m 入口')
 if (missing.length) {
   console.log('缺少 ' + missing.length + ' 个图号，前 20 个为 ' + missing.slice(0, 20))
   if (!process.argv.includes('--partial')) process.exit(1)
@@ -194,11 +196,36 @@ if (!missing.length) {
     lines.push('')
   }
   lines.push(
-    '## 拓展示例',
+    '## 现代生活',
     '',
-    ...extra.map(
-      m => '- [' + m.title + '](' + site + '#' + m.key + ') · [' + m.file + '](models/' + m.file + '.js)'
-    ),
+    '[打开现代生活合集](' + site + '?open=modern) · [更多选题](MODERN.md)',
+    '',
+    ...extra
+      .filter(m => m.modern)
+      .map(
+        m =>
+          '- [E' +
+          m.legacy +
+          ' ' +
+          m.title +
+          '](' +
+          site +
+          '#' +
+          m.key +
+          ') · ' +
+          m.type +
+          ' · [' +
+          m.file +
+          '](models/' +
+          m.file +
+          '.js)'
+      ),
+    '',
+    '## 早期拓展示例',
+    '',
+    ...extra
+      .filter(m => !m.modern)
+      .map(m => '- [' + m.title + '](' + site + '#' + m.key + ') · [' + m.file + '](models/' + m.file + '.js)'),
     ''
   )
   emit('CATALOG.md', lines.join('\n'))

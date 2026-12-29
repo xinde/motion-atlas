@@ -17,7 +17,8 @@
     "流体 → 机械运动": "Fluid → mechanical",
     "机械运动 → 流体": "Mechanical → fluid",
     "流体 → 流体": "Fluid → fluid",
-    "状态变化 → 位移": "Sensing → displacement"
+    "状态变化 → 位移": "Sensing → displacement",
+    "电磁 → 直线": "Electromagnetic → linear"
   },
   "purpose": {
     "动力传递": "Power transmission",
@@ -50,7 +51,9 @@
     "切削与成形": "Cutting & forming",
     "研磨与抛光": "Grinding & polishing",
     "推进与操舵": "Propulsion & steering",
-    "连接与紧固": "Joining & fastening"
+    "连接与紧固": "Joining & fastening",
+    "通光调节": "Light control",
+    "压缩": "Compression"
   },
   "scene": {
     "汽车": "Automotive",
@@ -75,6 +78,11 @@
     "管道系统": "Piping systems",
     "日用器具": "Household devices",
     "教学演示": "Demonstrations",
-    "输送设备": "Conveyors"
+    "输送设备": "Conveyors",
+    "摄影与影像": "Photography",
+    "音响与电子": "Audio & electronics",
+    "家用电器": "Home appliances",
+    "增材制造": "3D printing",
+    "机器人": "Robotics"
   }
 }

@@ -5,7 +5,7 @@
 
 本项目独立制作了三维模型、运动演示和中英文说明。缩略图由模型渲染生成。
 
-原书 507 个图号合并为 330 项机构，另有 4 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
+原书 507 个图号合并为 330 项机构，另有 14 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
 
 每个机构独立成一个按需加载的模块。同一机构的多个图号共用源码。以下给出默认演示状态，长度采用模型单位。
 
@@ -571,7 +571,22 @@
 | [506 · 第 126 页](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=126) | [双端驱动锥齿轮系](https://xinde.github.io/motion-atlas/#b506) | 轮系 | 外侧主动轮 28 齿、内侧主动轮 22 齿、小行星轮 16 齿 | [dual-input-bevel-train](models/dual-input-bevel-train.js) |
 | [507 · 第 126 页](https://upload.wikimedia.org/wikipedia/commons/0/0e/Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf#page=126) | [微差行星减速器](https://xinde.github.io/motion-atlas/#b507) | 轮系 | 中心轮 E 61 齿、行星轮 G 41 齿、输出轮 C 100 齿 | [planetary-reduction-drive](models/planetary-reduction-drive.js) |
 
-## 拓展示例
+## 现代生活
+
+[打开现代生活合集](https://xinde.github.io/motion-atlas/?open=modern) · [更多选题](MODERN.md)
+
+- [E13 镜头虹膜光圈](https://xinde.github.io/motion-atlas/#m13) · 拨环旋转 → 孔径变化 · [camera-iris](models/camera-iris.js)
+- [E14 雨伞滑套撑骨](https://xinde.github.io/motion-atlas/#m14) · 滑套上移 → 伞骨张开 · [umbrella-runner](models/umbrella-runner.js)
+- [E15 按动笔交替锁止](https://xinde.github.io/motion-atlas/#m15) · 两次按压 → 伸出与收回 · [retractable-pen](models/retractable-pen.js)
+- [E16 动圈扬声器](https://xinde.github.io/motion-atlas/#m16) · 电流换向 → 振膜往复 · [voice-coil-speaker](models/voice-coil-speaker.js)
+- [E17 浮动钳盘式制动器](https://xinde.github.io/motion-atlas/#m17) · 单侧推压 → 双面制动 · [floating-disc-brake](models/floating-disc-brake.js)
+- [E18 空调涡旋压缩机](https://xinde.github.io/motion-atlas/#m18) · 偏心公转 → 气腔收缩 · [scroll-compressor](models/scroll-compressor.js)
+- [E19 摆线针轮减速器](https://xinde.github.io/motion-atlas/#m19) · 偏心回转 → 反向减速 · [cycloidal-pin-drive](models/cycloidal-pin-drive.js)
+- [E20 CoreXY 打印平台](https://xinde.github.io/motion-atlas/#m20) · 双电机回转 → 平面定位 · [corexy-stage](models/corexy-stage.js)
+- [E21 Delta 分拣机器人](https://xinde.github.io/motion-atlas/#m21) · 三臂摆动 → 空间平移 · [delta-picker](models/delta-picker.js)
+- [E22 麦克纳姆轮底盘](https://xinde.github.io/motion-atlas/#m22) · 四轮配速 → 全向平移 · [mecanum-rover](models/mecanum-rover.js)
+
+## 早期拓展示例
 
 - [偏心凸轮机构](https://xinde.github.io/motion-atlas/#m5) · [eccentric-cam](models/eccentric-cam.js)
 - [曲柄摇杆机构](https://xinde.github.io/motion-atlas/#m6) · [crank-rocker](models/crank-rocker.js)

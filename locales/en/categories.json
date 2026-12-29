@@ -29,5 +29,9 @@
   "起重": "Hoisting",
   "水力": "Hydraulics",
   "气动": "Pneumatics",
-  "风轮": "Wind rotors"
+  "风轮": "Wind rotors",
+  "光学": "Optics",
+  "电磁": "Electromagnetic",
+  "容积机械": "Displacement machines",
+  "并联机构": "Parallel mechanisms"
 }

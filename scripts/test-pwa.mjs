@@ -543,6 +543,26 @@ async function checkOfflineCollection() {
     )
     if (n % 100 === 0) console.log('Offline render', n)
   }
+  const added = catalog.filter(m => m.modern)
+  for (const m of added) {
+    await page.evaluate(key => (location.hash = key), m.key)
+    await page.waitForFunction(
+      id => document.querySelector('.stage[aria-busy=false] #number')?.textContent === id,
+      refName(m)
+    )
+    assert.equal(await text('h1'), englishName(m.title))
+  }
+  await click('#all')
+  await click('#modern')
+  assert.equal(await page.locator('.gallery button').count(), added.length)
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('.gallery img')].every(
+      img => img.naturalWidth > 0 && !img.classList.contains('placeholder')
+    )
+  )
+  await click('#modern')
+  await click('#close')
+  console.log('Offline modern collection and previews passed for', added.length, 'models')
   await page.selectOption('#language', 'system')
   await page.evaluate(() => (location.hash = 'b241'))
   await ready(241)

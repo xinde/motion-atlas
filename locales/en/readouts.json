@@ -238,5 +238,12 @@
   "每圈自转 +#/#、#、−#/# 圈": "Spin per turn +#/#, #, −#/# rev",
   "行星架转速 #×": "Carrier speed #×",
   "减速比 # ∶ # · 正向": "Reduction # ∶ # · Forward",
-  "减速比 # ∶ # · 反向": "Reduction # ∶ # · Reverse"
+  "减速比 # ∶ # · 反向": "Reduction # ∶ # · Reverse",
+  "最小孔径 #": "Minimum aperture #",
+  "展开直径 #": "Open diameter #",
+  "峰峰行程 #": "Peak-to-peak travel #",
+  "活塞相对行程 #": "Piston travel #",
+  "公转半径 #": "Orbit radius #",
+  "最大横移 # · 最大纵移 #": "X travel # · Y travel #",
+  "滚子倾角 #° · 每轮 # 个": "Roller angle #° · # per wheel"
 }

@@ -256,11 +256,11 @@ if (thumb) {
   window.onhashchange()
   const shortcut = new URL(location.href)
   const open = shortcut.searchParams.get('open')
-  if (['library', 'saved', 'offline', 'sources'].includes(open)) {
+  if (['library', 'modern', 'saved', 'offline', 'sources'].includes(open)) {
     shortcut.searchParams.delete('open')
     history.replaceState(null, '', shortcut)
     if (open === 'offline') offline.open()
     else if (open === 'sources') browser.sources()
-    else browser.open(open === 'library' ? 'default' : 'saved')
+    else browser.open(open === 'library' ? 'default' : open)
   }
 }

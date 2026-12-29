@@ -21,6 +21,7 @@ export function library(dialog, select) {
   let item,
     source,
     spec,
+    modernOnly = false,
     filterState = { selected: selection(), axis: null },
     sortBy = 'default',
     query = '',
@@ -106,6 +107,13 @@ export function library(dialog, select) {
     el.replaceChildren(frag)
   }
 
+  const compactQuery = matchMedia('(max-width: 450px)')
+  function updatePlaceholder() {
+    const search = $('#search')
+    if (search)
+      search.placeholder = compactQuery.matches ? local('搜索机构', 'Search') : t('搜索名称、图号或用途')
+  }
+  compactQuery.addEventListener('change', updatePlaceholder)
   function openCatalog() {
     if (!online && sortBy === 'default') {
       sortBy = 'offline'
@@ -115,7 +123,14 @@ export function library(dialog, select) {
     const search = $('#search'),
       order = $('#order'),
       filters = filterControls(filterState, () => results())
+    const modern = $('#modern')
+    modern.querySelector('b').textContent = catalog.filter(m => m.modern).length
+    modern.onclick = () => {
+      modernOnly = !modernOnly
+      results()
+    }
     $('.query i').innerHTML = icon('search')
+    updatePlaceholder()
     search.value = query
     order.value = sortBy
     dialog.oncancel = e => {
@@ -126,8 +141,10 @@ export function library(dialog, select) {
     }
     const scroll = $('.gridScroll')
     function results(top = 0) {
+      modern.setAttribute('aria-pressed', modernOnly)
       const candidates = catalog.filter(
         m =>
+          (!modernOnly || m.modern) &&
           match(m, query) &&
           (sortBy !== 'saved' || saved.has(m.key)) &&
           (sortBy !== 'offline' || available.has(m.key))
@@ -157,8 +174,11 @@ export function library(dialog, select) {
       query = search.value
       // A direct figure lookup remains a shortcut across the entire atlas.
       // Numbers inside a keyword should never clear the current filters.
-      const direct = sources.get(queryId(query))
+      const direct =
+        sources.get(queryId(query)) ||
+        (/^#?(m|e|ext\.?)0*\d+$/i.test(query.trim()) && catalog.find(m => match(m, query)))
       if (direct) {
+        if (!direct.modern) modernOnly = false
         if (!fits(direct, filterState.selected)) for (const axis of axes) filterState.selected[axis].clear()
         if (sortBy === 'saved' && !saved.has(direct.key)) order.value = sortBy = 'default'
       }
@@ -186,6 +206,7 @@ export function library(dialog, select) {
     }
   }
   all.onclick = openCatalog
+  $('#openModern').onclick = () => open('modern')
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !dialog.open && !e.target.closest('input,select') && !e.metaKey && !e.ctrlKey) {
       e.preventDefault()
@@ -284,7 +305,13 @@ export function library(dialog, select) {
       (refsOnly ? '<p class="note">' + t('点选图号，载入对应的装配、视角或相位。') + '</p>' : body) +
         (refs
           ? (refsOnly ? '' : '<h3>' + t('原书图号') + '</h3>') + refs + credit()
-          : '<h3>' + t('拓展示例') + '</h3><p>' + t('图鉴补充的运动示例，未占用原书图号。') + '</p>'),
+          : item.modern
+            ? '<h3>' +
+              t('现代生活实例') +
+              '</h3><p>' +
+              t('现代产品的机构原理演示，尺寸和间隙为观察运动而设。') +
+              '</p>'
+            : '<h3>' + t('拓展示例') + '</h3><p>' + t('图鉴补充的运动示例，未占用原书图号。') + '</p>'),
       () => info(refsOnly)
     )
     document.querySelectorAll('[data-ref]').forEach(
@@ -301,7 +328,7 @@ export function library(dialog, select) {
     show(
       '操作指南',
       en()
-        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. The + count next to a figure opens its other configurations.</p>
+        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. Choose Everyday to explore current products, or type an extension code such as E13. The + count next to a figure opens its other configurations.</p>
       <h3>Combine filters</h3><p>Choose a mechanism type, motion conversion, function or application. Selecting multiple options within a group includes any of them. Different groups narrow the results together. Counts include your search and the other groups. Applications are examples of where the principle can be used.</p>
       <h3>Control the motion</h3><p>Drag the slider to pause and scrub. Press Space to play or pause, use ← or → to step 1°, or hold Shift for 10° steps. The double arrows reverse playback.</p>
       <h3>Look closer</h3><p>Drag to rotate, scroll to zoom and right-drag to pan. On touchscreens, use one finger to rotate and two fingers to zoom or pan. Double-click a part to focus on it. Use the cube to choose a view and the frame to reset it. The base hides when seen from below.</p>
@@ -309,7 +336,7 @@ export function library(dialog, select) {
       <h3>Language and offline use</h3><p>Use the globe to choose System, English or Simplified Chinese. System follows the browser language and defaults to English for other languages. Open the download menu to install the app or save the collection. Both languages are included. The scanned book requires an internet connection.</p>
       <p>Lengths use model units unless stated. Supports, seals, contact surfaces and fluid motion have been simplified.</p>
       <h3>About the atlas</h3><p>This independent educational project draws on ${book.author}’s <cite>${book.title}</cite> (20th edition, 1903).</p><p><a href="?open=sources" target="_blank" rel="noopener noreferrer">View sources ↗</a></p>`
-        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
+        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。点“现代生活”可单独浏览现代产品，也能输入 E13 等拓展编号直达。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
             book.author +
             '《' +
             book.title +
@@ -361,6 +388,15 @@ export function library(dialog, select) {
   $('#total').textContent = catalog.length
   cards(page, catalog)
 
+  function open(mode) {
+    query = ''
+    modernOnly = mode === 'modern'
+    filterState = { selected: selection(), axis: null }
+    autoOffline = false
+    sortBy = modernOnly ? 'default' : mode
+    lastTop = 0
+    openCatalog()
+  }
   return {
     show,
     sources: showSources,
@@ -386,14 +422,7 @@ export function library(dialog, select) {
         dialog.scrollTop = top
       }
     },
-    open(mode) {
-      query = ''
-      filterState = { selected: selection(), axis: null }
-      autoOffline = false
-      sortBy = mode
-      lastTop = 0
-      openCatalog()
-    },
+    open,
     availability(keys) {
       const wasOnline = online
       online = navigator.onLine

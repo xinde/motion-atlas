@@ -6,11 +6,32 @@
 
 Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four additional examples bring the total to **334 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four earlier extensions and ten everyday mechanisms bring the total to **344 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
 Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
 [![Slider-crank with adjustable crank radius and connecting rod length](media/overview-en.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## Everyday mechanisms
+
+[Open all 10 models](https://xinde.github.io/motion-atlas/?open=modern) · [200 ideas, including 190 proposals with bilingual names](MODERN.md)
+
+In **All mechanisms**, select **Everyday** next to the search field. It works with the four filters, saved models and offline browsing. Search `E13` for the camera iris or `013` for figure 13 in the book.
+
+| Everyday mechanism | Try this |
+| --- | --- |
+| [E13 Camera iris](https://xinde.github.io/motion-atlas/#m13) | Look straight on and compare the aperture at different blade counts. |
+| [E14 Umbrella frame](https://xinde.github.io/motion-atlas/#m14) | Look down the shaft to see how the runner drives all the ribs. |
+| [E15 Click pen latch](https://xinde.github.io/motion-atlas/#m15) | Compare the pen tip at 0°, 180° and 360°. |
+| [E16 Moving-coil speaker](https://xinde.github.io/motion-atlas/#m16) | Inspect the moving coil and elastic suspension from the side. |
+| [E17 Floating disc brake](https://xinde.github.io/motion-atlas/#m17) | Watch the two pads approach in sequence from above. |
+| [E18 Scroll compressor](https://xinde.github.io/motion-atlas/#m18) | Follow the cyan markers toward the center. |
+| [E19 Cycloidal reducer](https://xinde.github.io/motion-atlas/#m19) | Select 11 pins and watch the output turn back 36° per input turn. |
+| [E20 CoreXY print stage](https://xinde.github.io/motion-atlas/#m20) | Try horizontal, vertical, elliptical and figure-eight paths. |
+| [E21 Delta pick-and-place robot](https://xinde.github.io/motion-atlas/#m21) | Check how the suction cup stays level during a transfer. |
+| [E22 Mecanum rover](https://xinde.github.io/motion-atlas/#m22) | Select diagonal travel and find the two stationary hubs. |
+
+These educational cutaways simplify materials, clearances and loads. The [collection notes](MODERN.md) link to technical references for each model.
 
 ## Choose a language
 
@@ -66,7 +87,7 @@ If a model takes longer than ten seconds to load, you can continue waiting, chec
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **334 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **344 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
 
 For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
@@ -88,6 +109,8 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | Command | Purpose |
 | --- | --- |
 | `npm run new:model -- my-mechanism` | Create a supplementary module from the [working template](templates/mechanism.js) with an unused ID. |
+| `npm run test:modern` | Check the new mechanisms’ kinematics and links. |
+| `npm run test:everyday` | Open the collection in Chromium and verify bilingual notes, manual adjustment, saved items and mobile layouts. |
 | `npm run test:pilot` | Check the model interface, controls, motion and tags of ten sample mechanisms and the starter template. |
 | `npm run test:filters` | Test combination filters, counts, keyboard input, language changes and mobile layouts in Chromium. |
 | `npm run catalog` | Validate numbers, presets, and parameters. Regenerate the site index and figure table. |

@@ -4,13 +4,34 @@
 
 [打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
 
-用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另外保留 4 个拓展示例，图鉴中共 334 项。
+用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另有 4 个早期拓展示例和 10 个现代生活实例，图鉴中共 **344 项**。
 
 机械图鉴是一个教学项目。我们**独立制作**了三维模型、运动演示和中英文说明。[查看资料来源](https://xinde.github.io/motion-atlas/?open=sources)
 
 同一机构有多张图时，目录只放一张卡片。不同图号可以对应不同装配、参数、视角或驱动相位。卡片上的 `+3` 表示还有三幅关联原图。原书编号与模型的逐项对应关系见 [CATALOG.md](CATALOG.md)。
 
 [![曲柄滑块示例，可调整曲柄半径和连杆长度](media/overview.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## 现代生活里的机械结构
+
+[打开 10 个互动模型](https://xinde.github.io/motion-atlas/?open=modern) · [查看全部 200 个选题和原理参考](MODERN.md)
+
+在“全部机构”中点搜索框旁的“现代生活”，可以继续按四个维度筛选，也能配合收藏和离线浏览。搜索 `E13` 可打开镜头光圈，`013` 仍对应原书第 13 图。
+
+| 现代生活实例 | 建议操作 |
+| --- | --- |
+| [E13 镜头虹膜光圈](https://xinde.github.io/motion-atlas/#m13) | 切到正面，比较不同叶片数形成的光孔。 |
+| [E14 雨伞滑套撑骨](https://xinde.github.io/motion-atlas/#m14) | 俯视展开，观察共用滑套如何驱动每根撑杆。 |
+| [E15 按动笔交替锁止](https://xinde.github.io/motion-atlas/#m15) | 对比 0°、180° 和 360° 的笔尖位置。 |
+| [E16 动圈扬声器](https://xinde.github.io/motion-atlas/#m16) | 侧看振膜、音圈与弹性悬挂的位移。 |
+| [E17 浮动钳盘式制动器](https://xinde.github.io/motion-atlas/#m17) | 俯视内片和外片先后靠近的过程。 |
+| [E18 空调涡旋压缩机](https://xinde.github.io/motion-atlas/#m18) | 跟踪青色气腔标记，看它向中心移动。 |
+| [E19 摆线针轮减速器](https://xinde.github.io/motion-atlas/#m19) | 选 11 针，比较输入一圈和输出反转 36°。 |
+| [E20 CoreXY 打印平台](https://xinde.github.io/motion-atlas/#m20) | 切换横移、纵移、椭圆和八字轨迹。 |
+| [E21 Delta 分拣机器人](https://xinde.github.io/motion-atlas/#m21) | 侧看吸盘在两个工位间如何保持水平。 |
+| [E22 麦克纳姆轮底盘](https://xinde.github.io/motion-atlas/#m22) | 选斜行，找出停转的那对轮毂。 |
+
+这些教学模型为观察方便做了剖切、间隙放大和运动简化。[选题清单](MODERN.md)另列 190 个候选方向，各有建议调节的参数和建模难度。
 
 ## 选择语言
 
@@ -66,7 +87,7 @@
 
 ## 加载方式
 
-模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**334 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
+模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**344 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
 
 例如，[曲柄滑块](models/slider-crank.js)和[苏格兰轭](models/scotch-yoke.js)共用[飞轮组件](lib/assemblies/flywheel.js)，两套机构可分别加载。原著第 93、279 图属于苏格兰轭的两种装配，切换时只需更换预设。
 
@@ -86,6 +107,8 @@ npm run dev
 | 命令 | 作用 |
 | --- | --- |
 | `npm run new:model -- my-mechanism` | 根据[可运行的模板](templates/mechanism.js)新建拓展示例，自动分配编号 |
+| `npm run test:modern` | 检查新增机构的运动学约束和链接 |
+| `npm run test:everyday` | 在浏览器中验证现代生活合集、双语说明、手动调节、收藏和手机布局 |
 | `npm run test:pilot` | 验证 10 个代表机构和模板的接口、控件、运动与分类 |
 | `npm run test:filters` | 用浏览器检查组合筛选、数量、键盘操作、语言切换和手机布局 |
 | `npm run catalog` | 检查编号、预设和参数，更新目录索引与图号对照表 |

@@ -146,5 +146,9 @@
   "开发预览不启用缓存，请打开已发布的 HTTPS 站点。": "Offline caching is disabled in development. Use the published HTTPS site.",
   "此浏览器或连接不支持离线存储。": "This browser or connection does not support offline storage.",
   "离线资源准备失败，请联网后刷新重试。": "Could not prepare offline files. Reconnect and reload the page.",
-  "浏览器无法建立离线缓存，请检查网站权限后刷新。": "Could not create the offline cache. Check site permissions and reload."
+  "浏览器无法建立离线缓存，请检查网站权限后刷新。": "Could not create the offline cache. Check site permissions and reload.",
+  "现代生活": "Everyday",
+  "只看现代生活机构": "Show everyday mechanisms only",
+  "现代生活实例": "Everyday mechanism",
+  "现代产品的机构原理演示，尺寸和间隙为观察运动而设。": "An example from a modern product. Dimensions and clearances are chosen for visibility."
 }
