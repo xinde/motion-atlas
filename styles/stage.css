@@ -107,7 +107,7 @@ header {
   width: 30px;
 }
 main {
-  height: calc(100dvh - var(--head));
+  height: calc(100dvh - var(--head) - var(--update-height, 0px));
   min-height: 655px;
   display: grid;
   grid-template-rows: 1fr var(--lib);

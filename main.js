@@ -26,7 +26,7 @@ let panel,
   source,
   scheduled = 0,
   generation = 0
-let copyTimeout, pendingLink
+let copyTimeout, pendingLink, slowTimer
 function renderer() {
   // The library UI is usable while WebGL and the selected model download
   // in parallel. The renderer and its lighting are constructed just once.
@@ -63,6 +63,7 @@ function redraw() {
 
 function showUnavailable(item) {
   blocked = true
+  notice.classList.remove('recovery')
   notice.classList.add('offline-notice')
   notice.hidden = false
   notice.innerHTML = local(
@@ -80,13 +81,26 @@ function showUnavailable(item) {
 function showError(message) {
   loadError = message
   notice.hidden = false
+  notice.classList.add('recovery')
   notice.textContent = t(message)
+  const actions = document.createElement('div')
+  if (offline.canUpdate) {
+    const updates = document.createElement('button')
+    updates.textContent = t('检查更新')
+    updates.onclick = () => {
+      offline.open()
+      offline.recover()
+    }
+    actions.append(updates)
+  }
   const retry = document.createElement('button')
   retry.textContent = t('重新载入')
   retry.onclick = () => location.reload()
-  notice.append(retry)
+  actions.append(retry)
+  notice.append(actions)
 }
 async function choose(target) {
+  clearTimeout(slowTimer)
   const id = ++generation
   const { item, num, params, camera } = target
   cancelAnimationFrame(scheduled)
@@ -96,7 +110,7 @@ async function choose(target) {
     blocked = false
     loadError = null
     busy(true)
-    notice.classList.remove('offline-notice')
+    notice.classList.remove('offline-notice', 'recovery')
     notice.hidden = false
     notice.textContent = t('正在组装模型…')
     if (!view) {
@@ -109,6 +123,12 @@ async function choose(target) {
     $('#type').textContent = motion(item.type)
     $('#description').textContent = ''
     $('#parameters').classList.add('pending')
+    // Leave the pending import alive. A late success can still finish normally.
+    slowTimer = setTimeout(() => {
+      if (id !== generation) return
+      showError('加载时间较长，可以继续等待或重试。')
+      offline.recover()
+    }, 10000)
   }
   try {
     if (!thumb && !(await offline.canOpen(item))) {
@@ -136,6 +156,8 @@ async function choose(target) {
     browser.describe(spec, referenceFor(spec, source, values))
     cachedRoutes.set(spec.key, modelLink(spec, source, values))
     drive.load(app, angle, camera)
+    loadError = null
+    notice.classList.remove('recovery')
     notice.hidden = true
     notice.textContent = ''
     cover.hidden = true
@@ -147,11 +169,11 @@ async function choose(target) {
     if (thumb) throw err
     if (!navigator.onLine) return showUnavailable(item)
     console.error(err)
-    showError(
-      err.message.includes('WebGL')
-        ? '浏览器无法启动 WebGL 2，请开启硬件加速后重试。'
-        : '模型加载失败，请检查网络。'
-    )
+    const webgl = err.message.includes('WebGL')
+    showError(webgl ? '浏览器无法启动 WebGL 2，请开启硬件加速后重试。' : '模型加载失败，请检查更新或重新载入。')
+    if (!webgl) offline.recover()
+  } finally {
+    if (id === generation) clearTimeout(slowTimer)
   }
 }
 function navigate(m, n) {
@@ -187,6 +209,9 @@ if (thumb) {
     return $('canvas').toDataURL('image/webp', 0.906)
   }
 } else {
+  cover.onerror = () => {
+    cover.hidden = true
+  }
   languageMenu(() => {
     clearTimeout(copyTimeout)
     $('#copy span').textContent = t('复制视角')

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import { entries } from './common.mjs'
+import { entries, thumbnail, revision } from './common.mjs'
 import { attributes, axes, vocabulary } from '../lib/facets.js'
 import { book, declaration, original, platePage } from '../lib/book.js'
 import { normalize, refId, format } from '../lib/model.js'
@@ -85,6 +85,8 @@ const items = entries.map(m => {
       '预设与参数不符 ' + m.title + ' ' + n
     )
   }
+  // A new model has no preview until its first thumbnail render.
+  const path = 'public/' + thumbnail(m)
   return [
     m.key,
     m.file,
@@ -97,6 +99,7 @@ const items = entries.map(m => {
     m.type,
     english.keywords || '',
     m.facets,
+    fs.existsSync(path) ? revision(fs.readFileSync(path)) : '',
   ]
 })
 const missing = Array.from({ length: 507 }, (_, i) => i + 1).filter(n => !refs.has(n))

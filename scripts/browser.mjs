@@ -96,6 +96,8 @@ try {
       fs.writeFileSync(target, buf)
       if (args.includes('--verbose')) console.log(m.key, m.title, buf.length)
     }
+    // Keep content-versioned URLs in sync with new or replaced previews.
+    await import('./catalog.mjs')
     console.log('thumbnails', list.length)
   } else if (args.includes('--mobile') || args.includes('--inspect')) {
     const size = args.find(k => k.startsWith('--size='))?.slice(7)

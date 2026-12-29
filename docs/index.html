@@ -17,9 +17,9 @@
     />
     <title>机械图鉴 · Mechanism Atlas</title>
     <link rel="icon" href="./nut.svg" />
-    <script type="module" crossorigin src="./assets/index-f1TD_8G9.js"></script>
+    <script type="module" crossorigin src="./assets/index-BiPNz1rq.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/model-DIyg8rMX.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Drj2CtpP.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Twwuw430.css">
   </head>
   <body>
     <header>
@@ -47,6 +47,15 @@
       <div class="divider"></div>
       <button id="full" title="全屏" aria-label="全屏"><i data-icon="full"></i></button>
     </header>
+    <aside id="updatePrompt" hidden aria-labelledby="updateTitle">
+      <i data-icon="update" aria-hidden="true"></i>
+      <div role="status">
+        <strong id="updateTitle">新版已就绪</strong>
+        <span>更新后会恢复当前视角。</span>
+      </div>
+      <button id="updateLater">稍后</button>
+      <button id="updateNow">更新并重启</button>
+    </aside>
     <main>
       <section class="stage">
         <canvas id="canvas" aria-label="可自由旋转的三维机械模型"></canvas>
@@ -207,5 +216,46 @@
         </div>
       </section>
     </template>
+    <script>
+      // Keep a recovery path even if the hashed entry module never starts.
+      setTimeout(() => {
+        if (document.querySelector('.stage[aria-busy]')) return
+        let language
+        try {
+          language = localStorage.getItem('atlas-language')
+        } catch {}
+        const zh = language === 'zh-CN' || (language !== 'en' && /^zh/i.test(navigator.language))
+        const notice = document.getElementById('notice')
+        const retry = document.createElement('button')
+        retry.id = 'retryBoot'
+        retry.textContent = zh ? '更新并重试' : 'Update and retry'
+        notice.classList.add('recovery')
+        notice.textContent = zh ? '图鉴启动时间较长。' : 'The atlas is taking longer than usual to start.'
+        notice.append(retry)
+        retry.onclick = async () => {
+          retry.disabled = true
+          const reload = () => location.reload()
+          setTimeout(reload, 15000)
+          try {
+            const sw = navigator.serviceWorker
+            const reg = await sw?.getRegistration()
+            if (!reg?.active || reg.active.scriptURL !== new URL('./sw.js', document.baseURI).href)
+              return reload()
+            if (!reg.waiting && !reg.installing) await reg.update()
+            const worker = reg.waiting || reg.installing
+            if (!worker) return reload()
+            sw.addEventListener('controllerchange', reload, { once: true })
+            const apply = () => {
+              if (worker.state === 'installed') worker.postMessage({ type: 'APPLY_VERSION' })
+              if (worker.state === 'redundant' || worker.state === 'activated') reload()
+            }
+            worker.addEventListener('statechange', apply)
+            apply()
+          } catch {
+            reload()
+          }
+        }
+      }, 10000)
+    </script>
   </body>
 </html>

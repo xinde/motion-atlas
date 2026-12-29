@@ -38,8 +38,19 @@ async function parallel(files, task, paused = () => false, concurrency = 5) {
   await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, run))
   if (error) throw error
 }
+async function digest(bytes) {
+  const hash = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
+}
+const previewQuery = file => '?v=' + config.revisions[file]
+async function matchesPreview(file, response) {
+  const bytes = await response.clone().arrayBuffer()
+  return bytes.byteLength === config.sizes[file] && (await digest(bytes)).startsWith(config.revisions[file])
+}
 async function getFile(file, fresh = false) {
-  const response = await fetch(url(file === 'index.html' ? '' : file), {
+  const preview = file.startsWith('thumb/')
+  const path = preview ? file + previewQuery(file) : file === 'index.html' ? '' : file
+  const response = await fetch(url(path), {
     cache: fresh ? 'reload' : 'force-cache',
     credentials: 'same-origin',
   })
@@ -52,8 +63,16 @@ async function getFile(file, fresh = false) {
     (file.endsWith('.css') && !type.includes('css')) ||
     (file.endsWith('.webp') && !type.startsWith('image/')) ||
     (file !== 'index.html' && type.includes('text/html'))
-  )
+  ) {
+    // Browsers may reuse an old 404 for an otherwise valid hashed module.
+    // Revalidate once without the HTTP cache before reporting a load failure.
+    if (!fresh && self.navigator.onLine !== false) return getFile(file, true)
     throw Error('Invalid asset ' + file)
+  }
+  if (preview && !(await matchesPreview(file, response))) {
+    if (!fresh) return getFile(file, true)
+    throw Error('Mismatched thumbnail ' + file)
+  }
   // Reject a partially published deployment rather than pairing a stale
   // HTML entry with a new set of dynamic imports.
   if (file === 'index.html' && !(await response.clone().text()).includes(config.entry))
@@ -70,9 +89,7 @@ async function readPack(pack) {
   const response = await fetch(url(pack.file), { cache: 'no-store', credentials: 'same-origin' })
   if (!response.ok || response.redirected) throw Error('Offline batch unavailable')
   const raw = await response.arrayBuffer()
-  const hash = await crypto.subtle.digest('SHA-256', raw)
-  const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('')
-  if (digest !== pack.sha) throw Error('Incomplete offline batch')
+  if ((await digest(raw)) !== pack.sha) throw Error('Incomplete offline batch')
   const decoded = pack.gzip
     ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     : raw
@@ -185,6 +202,9 @@ async function install() {
       let response
       if (prior && prior.meta.revisions[file] === config.revisions[file])
         response = await prior.cache.match(url(file))
+      // Older workers could store a stale HTTP response under the current
+      // revision. Trust the bytes rather than the previous inventory alone.
+      if (response && file.startsWith('thumb/') && !(await matchesPreview(file, response))) response = null
       if (!response && basics.has(file))
         response = await getFile(file, file === 'index.html' || Boolean(prior && config.revisions[file]))
       if (response) await cache.put(url(file), response)
@@ -227,13 +247,10 @@ async function serve(file) {
     } catch {}
     return response
   } catch {
-    if (file.startsWith('thumb/')) {
-      const fallback = await caches.match(url('nut.svg'), { cacheName: name }).catch(() => null)
-      if (fallback)
-        return new Response(fallback.body, {
-          headers: { 'content-type': 'image/svg+xml', 'cache-control': 'no-store' },
-        })
-    }
+    // A successful SVG response would look like a real thumbnail to <img>.
+    // An empty, non-cacheable response lets the UI handle errors and retries.
+    if (file.startsWith('thumb/'))
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
     if (file === 'index.html') {
       return new Response(
         '<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Mechanism Atlas · 机械图鉴</title><h1>Mechanism Atlas · 机械图鉴</h1><p lang="en">Offline files unavailable. Reconnect and reload the atlas.</p><p>离线文件暂不可用。请联网后重新打开图鉴。</p><a href="./">Reload · 重新载入</a></html>',
@@ -250,8 +267,9 @@ self.addEventListener('fetch', event => {
   if (file === null) return
   if (req.mode === 'navigate' && (file === '' || file === 'index.html')) {
     event.respondWith(serve('index.html'))
-  } else if (assets.has(file) && !new URL(req.url).search) {
-    event.respondWith(serve(file))
+  } else if (assets.has(file)) {
+    const query = new URL(req.url).search
+    if (!query || (file.startsWith('thumb/') && query === previewQuery(file))) event.respondWith(serve(file))
   }
 })
 

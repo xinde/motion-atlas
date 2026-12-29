@@ -14,6 +14,8 @@ function guide() {
 }
 const size = bytes =>
   bytes < 1000000 ? Math.round(bytes / 1000) + ' KB' : (bytes / 1000000).toFixed(1) + ' MB'
+// The worker inventories filenames. Only network URLs carry a revision.
+const previewPath = image => image?.split('?')[0].slice(2)
 const feedback = {
   interrupted: '部分资源未能下载，已保留进度。联网后可以继续。',
   paused: '已暂停，已下载的资源会保留。',
@@ -38,7 +40,11 @@ export function application(browser, beforeUpdate) {
     failure = '',
     message = '',
     updateNote = '',
-    updating = false
+    checking = false,
+    restarting = false,
+    dismissed = null,
+    restartError = '',
+    restartTimer
   let resolveStatus
   const firstStatus = new Promise(resolve => {
     resolveStatus = resolve
@@ -57,7 +63,7 @@ export function application(browser, beforeUpdate) {
       const x = card.offsetLeft - rail.scrollLeft
       if (x + card.offsetWidth > 0 && x < rail.clientWidth) previews.push(img.dataset.src)
     }
-    post('VISIT', { key: item.key, previews: [...new Set(previews.map(s => s?.slice(2)).filter(Boolean))] })
+    post('VISIT', { key: item.key, previews: [...new Set(previews.map(previewPath).filter(Boolean))] })
   }
   function render() {
     const online = navigator.onLine,
@@ -71,6 +77,13 @@ export function application(browser, beforeUpdate) {
     }
     button.title = waiting ? t('更新应用') : installed ? t('管理离线图鉴') : t('安装与离线')
     button.setAttribute('aria-label', button.title)
+    const busy = Boolean(status?.running || registration?.installing || checking || restarting)
+    $('#updatePrompt').hidden = !waiting || dismissed === registration.waiting || !!status?.running
+    const title = t(restartError || '新版已就绪')
+    if ($('#updateTitle').textContent !== title) $('#updateTitle').textContent = title
+    $('#updateLater').disabled = restarting
+    $('#updateNow').disabled = busy
+    $('#updateNow').textContent = t(restarting ? '正在重启…' : '更新并重启')
     if (!$('#offlineBox')) return
     $('#installApp').hidden = installed || !prompt
     $('#installGuide').hidden = installed
@@ -116,15 +129,10 @@ export function application(browser, beforeUpdate) {
     download.disabled = !status || complete || running === 'CLEAR' || (!online && !running)
     $('#localItems').disabled = count === 0
     $('#clearLocal').hidden = !status?.removable || Boolean(running) || !$('#confirmClear').hidden
-    $('#updateApp').textContent = waiting ? t('更新并重启') : t('检查更新')
-    $('#updateApp').disabled =
-      !registration ||
-      updating ||
-      Boolean(registration?.installing) ||
-      Boolean(running) ||
-      (!waiting && !online)
+    $('#updateApp').textContent = restarting ? t('正在重启…') : waiting ? t('更新并重启') : t('检查更新')
+    $('#updateApp').disabled = !registration || busy || (!waiting && !online)
     $('#versionStatus').textContent = waiting
-      ? t('发现新版，更新会保留当前视角。')
+      ? t(restartError || '发现新版，更新会保留当前视角。')
       : t(updateNote) || (status ? t('版本 ') + status.version.slice(0, 8) : t('应用更新'))
   }
   async function install() {
@@ -152,15 +160,22 @@ export function application(browser, beforeUpdate) {
     })
     render()
   }
-  async function update() {
-    if (!registration) return
-    if (registration.waiting && controller) {
-      updating = true
-      render()
-      registration.waiting.postMessage({ type: 'APPLY_VERSION' })
+  // A background check must never activate a worker or reload an open model.
+  const interval = 15 * 60 * 1000
+  let lastCheck = Date.now()
+  async function checkUpdate() {
+    if (
+      !registration ||
+      checking ||
+      restarting ||
+      !navigator.onLine ||
+      registration.installing ||
+      registration.waiting ||
+      status?.running
+    )
       return
-    }
-    updating = true
+    lastCheck = Date.now()
+    checking = true
     updateNote = '正在检查更新…'
     render()
     try {
@@ -169,10 +184,34 @@ export function application(browser, beforeUpdate) {
     } catch {
       updateNote = '无法连接更新服务，稍后再试。'
     } finally {
-      updating = false
+      checking = false
       render()
     }
   }
+  function applyUpdate() {
+    const next = registration?.waiting
+    if (!next || !controller || restarting || status?.running) return
+    restarting = true
+    restartError = ''
+    render()
+    function failed(message) {
+      restarting = false
+      restartError = message
+      render()
+    }
+    try {
+      next.postMessage({ type: 'APPLY_VERSION' })
+      restartTimer = setTimeout(() => failed('重启超时，请重试。'), 12000)
+    } catch {
+      failed('更新未能启动，请重试。')
+    }
+  }
+  $('#updateLater').onclick = () => {
+    dismissed = registration?.waiting
+    render()
+    button.focus({ preventScroll: true })
+  }
+  $('#updateNow').onclick = applyUpdate
   function open() {
     browser.show('安装与离线', $('#appCenter').innerHTML, open)
     $('#installApp').onclick = install
@@ -193,9 +232,9 @@ export function application(browser, beforeUpdate) {
     }
     $('#doClear').onclick = () => {
       $('#confirmClear').hidden = true
-      post('CLEAR', { key: current?.key, previews: current ? [current.image.slice(2)] : [] })
+      post('CLEAR', { key: current?.key, previews: current ? [previewPath(current.image)] : [] })
     }
-    $('#updateApp').onclick = update
+    $('#updateApp').onclick = () => (registration?.waiting && controller ? applyUpdate() : checkUpdate())
     post('STATUS')
     render()
   }
@@ -218,28 +257,22 @@ export function application(browser, beforeUpdate) {
     browser.availability(status?.ready ? status.available : [])
     render()
   }
-  // Keep long-running standalone windows current without an update timer.
-  let lastCheck = Date.now()
+  function checkWhileVisible() {
+    if (document.hidden || !registration) return
+    if (Date.now() - lastCheck >= interval) checkUpdate()
+  }
+  if (hasWorker) setInterval(checkWhileVisible, interval)
   document.addEventListener('visibilitychange', () => {
-    if (
-      document.hidden ||
-      !navigator.onLine ||
-      !registration ||
-      registration.waiting ||
-      registration.installing ||
-      status?.running
-    )
-      return
+    if (document.hidden) return
     post('STATUS')
-    if (Date.now() - lastCheck > 3600000) {
-      lastCheck = Date.now()
-      registration.update().catch(() => {})
-    }
+    checkWhileVisible()
+    render()
   })
   window.addEventListener('offline', sync)
   window.addEventListener('online', () => {
     sync()
     visit(current)
+    checkUpdate()
   })
   async function register() {
     if (!hasWorker) {
@@ -264,6 +297,7 @@ export function application(browser, beforeUpdate) {
       controller = thisController()
       if (!controller) return
       if (old && old !== controller) {
+        clearTimeout(restartTimer)
         beforeUpdate()
         location.reload()
       } else {
@@ -298,18 +332,22 @@ export function application(browser, beforeUpdate) {
   }
   // Defer the first installation until the initial 3D view is built. An
   // existing controller can return the offline index immediately on relaunch.
-  let started = false
-  const start = () => {
-    if (!started) {
-      started = true
-      register()
-    }
-  }
+  let started
+  const start = () => (started ??= register())
   if (controller || !hasWorker) start()
   render()
   return {
     open,
     translate: render,
+    canUpdate: hasWorker,
+    async recover() {
+      // Even the initial model can fail before visit() registers the worker.
+      dismissed = null
+      render()
+      await start()
+      render()
+      if (controller) await checkUpdate()
+    },
     visit(item) {
       start()
       visit(item)

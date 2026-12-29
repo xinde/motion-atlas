@@ -1,6 +1,11 @@
 import { readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { normalize } from '../lib/model.js'
 import legacyFamilies from './legacy-families.json' with { type: 'json' }
+
+export const thumbnail = m => 'thumb/' + (m.legacy || m.key) + '.webp'
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex')
+export const revision = bytes => digest(bytes).slice(0, 16)
 
 // Discovery runs only in Node. The browser uses the generated catalog and
 // Vite's lazy imports, so reading the catalog never constructs a model.

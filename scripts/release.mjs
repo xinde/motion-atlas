@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
-import { entries } from './common.mjs'
+import { entries, thumbnail } from './common.mjs'
+import { catalog } from '../lib/routes.js'
 
 const previews = entries.map(m => (m.legacy || m.key) + '.webp').sort()
 assert.equal(new Set(previews).size, previews.length)
@@ -118,7 +119,11 @@ for (const [path, bytes] of Object.entries(data.sizes)) {
   assert(!path.startsWith('/') && !path.includes('..'))
   assert.equal(fs.statSync('docs/' + path).size, bytes)
 }
-for (const path of previews) assert('thumb/' + path in data.sizes)
+for (const item of catalog) {
+  const file = thumbnail(item)
+  assert(file in data.sizes)
+  assert.equal(item.image, './' + file + '?v=' + data.revisions[file], 'Stale thumbnail URL for ' + item.key)
+}
 console.log('PWA', data.version, Object.keys(data.sizes).length, 'offline resources')
 
 const extras = Object.keys(data.sizes).filter(p => !data.shell.includes(p))

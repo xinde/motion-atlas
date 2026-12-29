@@ -30,6 +30,7 @@ let server,
   allowNetwork = true,
   artificialUpdate = false,
   failOnce = '',
+  cachedMiss = '',
   corruptOnce = '',
   blockPack = '',
   backlog = 0
@@ -49,6 +50,11 @@ if (!remote) {
     }
     if (file === blockPack) {
       res.writeHead(404).end('Batch blocked')
+      return
+    }
+    if (file === cachedMiss) {
+      cachedMiss = ''
+      res.writeHead(404, { 'Cache-Control': 'public, max-age=600' }).end('Temporarily missing')
       return
     }
     if (file === failOnce) {
@@ -163,6 +169,127 @@ async function status() {
   await click('#app')
   await waitText('#localCount', '可离线使用')
 }
+// Verify the real success and error paths independently of the PWA cache.
+async function previewStyles() {
+  const tab = await browser.newPage({
+    locale: 'zh-CN',
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+    viewport: { width: 1440, height: 900 },
+  })
+  try {
+    const webp = Buffer.from(
+      await tab.evaluate(() => {
+        const canvas = document.createElement('canvas')
+        canvas.width = 420
+        canvas.height = 244
+        canvas.getContext('2d').fillRect(0, 0, 420, 244)
+        return canvas.toDataURL('image/webp').split(',')[1]
+      }),
+      'base64'
+    )
+    let fail = true
+    await tab.route(/\/thumb\/(1|2)\.webp(?:\?.*)?$/, route => {
+      const first = new URL(route.request().url()).pathname.endsWith('/1.webp')
+      if (first) return route.fulfill({ contentType: 'image/webp', body: webp })
+      if (fail) return route.abort()
+      return route.continue()
+    })
+    await tab.goto(address)
+    await tab.waitForSelector('.stage[aria-busy=false]')
+    await tab.click('#all')
+    for (const scope of ['#list', '.gallery']) {
+      await tab.waitForFunction(s => document.querySelector(s + ' img')?.naturalWidth > 0, scope)
+      const info = await tab
+        .locator(scope + ' img')
+        .first()
+        .evaluate(img => [
+          img.naturalWidth,
+          getComputedStyle(img).opacity,
+          img.classList.contains('placeholder'),
+          img.clientWidth > img.parentElement.clientWidth * 0.8,
+        ])
+      assert.deepEqual(
+        info,
+        [420, '1', false, true],
+        scope + ' rejected a valid thumbnail: ' + JSON.stringify(info)
+      )
+      await tab.waitForFunction(s => document.querySelectorAll(s + ' img')[1].src.endsWith('/nut.svg'), scope)
+      assert.equal(
+        await tab
+          .locator(scope + ' img')
+          .nth(1)
+          .getAttribute('class'),
+        'placeholder'
+      )
+    }
+    fail = false
+    await tab.context().setOffline(true)
+    await tab.waitForFunction(() => !navigator.onLine)
+    await tab.context().setOffline(false)
+    await tab.waitForFunction(
+      () =>
+        navigator.onLine &&
+        ['#list', '.gallery'].every(s => {
+          const img = document.querySelectorAll(s + ' img')[1]
+          return (
+            img.complete &&
+            img.naturalWidth > 0 &&
+            !img.classList.contains('placeholder') &&
+            img.getAttribute('src') === img.dataset.src
+          )
+        })
+    )
+    console.log('Nonstandard previews, failures and reconnection passed on both surfaces')
+  } finally {
+    await tab.close()
+  }
+}
+// The fallback must work even before main.js, and a slow import must
+// remain usable if its response finally arrives after the timeout.
+async function loadRecovery() {
+  const tab = await browser.newPage({
+    locale: 'en-US',
+    reducedMotion: 'reduce',
+    viewport: { width: 375, height: 812 },
+  })
+  let release
+  const barrier = new Promise(resolve => {
+    release = resolve
+  })
+  try {
+    await tab.route(address + build.entry, route => route.abort(), { times: 1 })
+    const target = build.shell.find(path => path.startsWith('assets/' + catalog[0].file + '-'))
+    assert(target)
+    await tab.route(
+      address + target,
+      async route => {
+        await barrier
+        await route.continue()
+      },
+      { times: 1 }
+    )
+    await tab.goto(address + '#b92')
+    await tab.waitForSelector('#retryBoot')
+    assert.equal(await tab.locator('#retryBoot').innerText(), 'Update and retry')
+    await tab.click('#retryBoot')
+    await tab.waitForSelector('.stage[aria-busy=true] #notice.recovery')
+    assert.match(await tab.locator('#notice').textContent(), /taking longer/)
+    await tab.selectOption('#language', 'zh-CN')
+    await tab.locator('#notice').getByRole('button', { name: '检查更新' }).click()
+    await tab.waitForSelector('#updateApp')
+    await tab.click('#close')
+    release()
+    await tab.waitForSelector('.stage[aria-busy=false]')
+    assert(await tab.locator('#notice').isHidden())
+    assert.equal(await tab.locator('h1').textContent(), catalog[0].title)
+    assert.equal(new URL(tab.url()).hash, '#b92')
+    console.log('Boot failure, slow model, language switch and late recovery passed')
+  } finally {
+    release()
+    await tab.close()
+  }
+}
 async function launch() {
   await page.goto(address + '#b507')
   await ready(507)
@@ -188,6 +315,7 @@ async function launch() {
   )
   const info = await inventory()
   assert.equal(info.length, 1)
+  assert(await page.locator('#updatePrompt').isHidden(), 'First installation must not look like an update')
   assert(info[0].name.endsWith(build.version))
   assert(info[0].paths.length < 35, '首屏下载了过多文件')
   const installed = Object.keys(build.groups).filter(key =>
@@ -285,9 +413,27 @@ async function checkPartial() {
   await page.fill('#search', '092')
   await click('.gallery button:first-child')
   await ready(92)
+  await click('#all')
+  await page.selectOption('#order', 'default')
+  await page.fill('#search', '356')
+  await page.waitForSelector('.gallery img.placeholder')
   await online(true)
-  await page.evaluate(() => (location.hash = 'b356'))
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.gallery img')
+    return (
+      img?.naturalWidth > 0 &&
+      !img.classList.contains('placeholder') &&
+      img.getAttribute('src') === img.dataset.src
+    )
+  })
+  const module = build.groups.b356.find(p => p.startsWith('assets/' + resolve('#b356').item.file + '-'))
+  if (!remote) {
+    assert(module)
+    cachedMiss = module
+  }
+  await click('.gallery button')
   await ready(356)
+  if (!remote) assert.equal(network.filter(file => file === module).length, 2, 'Did not retry cached 404')
   console.log('Cold offline launch, controls, favourites, missing model and reconnection passed')
 }
 async function download() {
@@ -402,7 +548,14 @@ async function checkOfflineCollection() {
   await ready(241)
   await click('#all')
   await page.fill('#search', '微差行星减速器')
-  await page.waitForFunction(() => document.querySelector('.gallery img')?.naturalWidth === 360)
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.gallery img')
+    return (
+      img?.naturalWidth > 0 &&
+      !img.classList.contains('placeholder') &&
+      img.getAttribute('src') === img.dataset.src
+    )
+  })
   await click('#close')
   if (!remote)
     assert.deepEqual(
@@ -418,6 +571,16 @@ async function upgrade() {
     await caches.open('user-other-app')
     await caches.open('motion-atlas:/different-app/:other')
   })
+  // Legacy workers could cache the wrong bytes even when their inventory
+  // advertised the right revision. Cover both the startup and lazy paths.
+  const original = (await inventory())[0].name
+  await page.evaluate(async name => {
+    const cache = await caches.open(name)
+    const bytes = await (await cache.match('./thumb/1.webp')).arrayBuffer()
+    new Uint8Array(bytes)[bytes.byteLength - 1] ^= 1
+    await cache.put('./thumb/1.webp', new Response(bytes, { headers: { 'Content-Type': 'image/webp' } }))
+    await cache.put('./thumb/2.webp', await cache.match('./thumb/3.webp'))
+  }, original)
   artificialUpdate = true
   await page.locator('#knobs input[type=range]').first().press('Home')
   await page.waitForFunction(() => location.hash.includes('~'))
@@ -430,16 +593,73 @@ async function upgrade() {
   const [previous] = await inventory()
   assert(previous.name.endsWith(build.version))
   assert.equal(previous.paths.length, Object.keys(build.sizes).length + 1)
-  await click('#updateApp')
-  await waitText('#updateApp', '更新并重启')
+  assert(await page.locator('#updatePrompt').isHidden())
+  await click('#close')
+  const start = network.length
+  await page.evaluate(() => dispatchEvent(new Event('online')))
+  await page.waitForSelector('#updatePrompt:not([hidden])')
   assert(!(await page.locator('html').getAttribute('data-updated')))
-  await Promise.all([page.waitForEvent('load'), click('#updateApp')])
+  assert.deepEqual(
+    network
+      .slice(start)
+      .filter(f => f.startsWith('thumb/'))
+      .sort(),
+    ['thumb/1.webp', 'thumb/2.webp']
+  )
+  for (const locale of ['en', 'zh-CN']) {
+    await page.selectOption('#language', locale)
+    assert.equal(await text('#updateTitle'), locale === 'en' ? 'Update ready' : '新版已就绪')
+    for (const [width, height] of [
+      [320, 568],
+      [375, 812],
+      [844, 390],
+      [1320, 842],
+    ]) {
+      await page.setViewportSize({ width, height })
+      assert(
+        await page.evaluate(() => {
+          const banner = document.querySelector('#updatePrompt')
+          return (
+            banner.scrollWidth <= innerWidth &&
+            banner.scrollHeight <= banner.clientHeight + 1 &&
+            banner.getBoundingClientRect().bottom <=
+              document.querySelector('main').getBoundingClientRect().top + 1
+          )
+        }),
+        'Update prompt overflow ' + locale + ' ' + width
+      )
+    }
+  }
+  await click('#updateLater')
+  assert(await page.locator('#updatePrompt').isHidden())
+  assert.equal(await page.locator('#app').getAttribute('data-state'), 'update')
+  await status()
+  await waitText('#updateApp', '更新并重启')
+  await click('#close')
+  // Start another window. It should also discover an already waiting worker.
+  const tab = await newTab()
+  await tab.goto(address)
+  await tab.waitForSelector('#updateNow')
+  await Promise.all([page.waitForEvent('load'), tab.waitForEvent('load'), tab.click('#updateNow')])
+  await tab.close()
   await ready(241)
   assert.equal(await page.locator('html').getAttribute('data-updated'), 'true')
   assert(new URL(page.url()).hash.startsWith(prior + '@'))
   const result = await inventory()
   assert.equal(result.length, 1)
   assert(result[0].name.endsWith('updated-release'))
+  assert(await page.locator('#updatePrompt').isHidden())
+  for (const file of ['thumb/1.webp', 'thumb/2.webp']) {
+    const actual = await page.evaluate(
+      async ([name, file]) => {
+        const response = await (await caches.open(name)).match('./' + file)
+        return Array.from(new Uint8Array(await response.arrayBuffer()))
+      },
+      [result[0].name, file]
+    )
+    assert(Buffer.from(actual).equals(readFileSync('docs/' + file)), file + ' still has stale bytes')
+  }
+  console.log('Stale thumbnail repair, bilingual prompt, postponement and explicit restart passed')
   const names = await page.evaluate(() => caches.keys())
   for (const key of ['user-other-app', 'motion-atlas:/different-app/:other']) assert(names.includes(key))
   await status()
@@ -467,6 +687,10 @@ async function clear() {
 }
 try {
   page = await newTab()
+  if (!remote) {
+    await previewStyles()
+    await loadRecovery()
+  }
   await launch()
   if (!remote) await installUI()
   await checkPartial()

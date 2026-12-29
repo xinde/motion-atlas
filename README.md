@@ -60,7 +60,9 @@ Selections in the same group include either option. Different groups must all ma
 
 Offline, you can search, rotate models, adjust parameters, switch languages, and read the explanations. The scanned book requires an internet connection. Use the offline filter in **All mechanisms** to see what’s available on this device. Clearing downloads keeps the current model, startup files, and saved items. Check availability again if your browser or operating system clears site data.
 
-When an update is ready, you can restart the app to use the new version while keeping the current model, parameters, and view.
+When **Update ready** appears, choose **Update and restart** to keep the current mechanism, parameters, phase and view, or choose **Later** to keep browsing. You can return to the update from the download icon. The app checks for updates while open and after reconnecting. During an upgrade it checks cached thumbnails against the new release and replaces outdated images automatically.
+
+If a model takes longer than ten seconds to load, you can continue waiting, check for updates or reload. If the main application cannot start, use **Update and retry**. There’s no need to clear saved models or site data.
 
 ## How it loads
 

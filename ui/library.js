@@ -86,9 +86,15 @@ export function library(dialog, select) {
       if (!ref && m.refs.length > 1) b.firstChild.textContent += ' +' + (m.refs.length - 1)
       const img = b.querySelector('img')
       img.dataset.src = m.image
-      img.onload = () => img.classList.toggle('placeholder', img.naturalWidth !== 360)
+      // Old previews have different dimensions. Only a failed request or
+      // decode should switch to the fallback; its own load must not clear it.
+      img.onload = () => {
+        if (img.getAttribute('src') === img.dataset.src) img.classList.remove('placeholder')
+      }
       img.onerror = () => {
-        if (!img.src.endsWith('/nut.svg')) img.src = './nut.svg'
+        if (img.getAttribute('src') !== img.dataset.src) return
+        img.classList.add('placeholder')
+        img.src = './nut.svg'
       }
       observe.observe(img)
       b.onclick = () => {
