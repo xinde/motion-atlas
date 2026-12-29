@@ -1,5 +1,5 @@
 import { languageMenu } from './ui/language.js'
-import { local, t, title, motion } from './lib/i18n.js'
+import { local, t, title, motion, part, readout } from './lib/i18n.js'
 import { $, icon } from './ui/dom.js'
 import { library } from './ui/library.js'
 import { parameterPanel } from './ui/parameters.js'
@@ -28,10 +28,10 @@ let panel,
   generation = 0
 let copyTimeout, pendingLink
 function renderer() {
-  // The library UI is usable while WebGL and the selected family download
+  // The library UI is usable while WebGL and the selected model download
   // in parallel. The renderer and its lighting are constructed just once.
   return (viewerTask ??= import('./viewer.js')
-    .then(({ viewer }) => viewer($('canvas'), $('#labels'), drive?.invalidate))
+    .then(({ viewer }) => viewer($('canvas'), $('#labels'), { part, readout, invalidate: drive?.invalidate }))
     .catch(err => {
       viewerTask = null
       throw err

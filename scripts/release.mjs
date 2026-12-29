@@ -1,10 +1,10 @@
 // Check the built GitHub Pages tree, not the dev server. It must have one
-// preview per catalogue card, and independently loadable mechanism families.
+// preview per catalogue card, and one lazy module per mechanism.
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
-import { entries, families } from './common.mjs'
+import { entries } from './common.mjs'
 
 const previews = entries.map(m => (m.legacy || m.key) + '.webp').sort()
 assert.equal(new Set(previews).size, previews.length)
@@ -34,13 +34,29 @@ for (const [file, s] of code) {
     '发布文件包含开发环境内容 ' + file
   )
 }
-for (const file of families) {
-  const base = file.slice(0, -3)
-  const names = entries.filter(m => m.file === base).map(m => m.title)
-  const chunks = dist.filter(f => f.startsWith(base + '-') && names.every(title => code.get(f).includes(title)))
-  assert.equal(chunks.length, 1, '找不到独立的机构模块 ' + file)
+const manifest = JSON.parse(fs.readFileSync('docs/.vite/manifest.json', 'utf8'))
+// Walk static imports from each lazy entry. None may pull in another
+// mechanism or the app bootstrap (that would tie all their cache lifetimes).
+function checkImports(id, visited = new Set()) {
+  if (visited.has(id)) return
+  visited.add(id)
+  for (const dep of manifest[id].imports || []) {
+    assert(!dep.startsWith('models/') && dep !== 'index.html', id + ' imports ' + dep)
+    checkImports(dep, visited)
+  }
 }
-console.log({ families: families.length, previewCount: previews.length, previewBytes: bytes })
+checkImports('index.html')
+checkImports('viewer.js')
+const models = new Map()
+for (const m of entries) {
+  const src = 'models/' + m.file + '.js'
+  const chunk = manifest[src]
+  assert(chunk?.isDynamicEntry, src + ' must be a dynamic import')
+  assert(!models.has(chunk.file), 'Shared mechanism entry: ' + src)
+  checkImports(src)
+  models.set(chunk.file, m.key)
+}
+console.log({ models: models.size, previewCount: previews.length, previewBytes: bytes })
 
 // The web manifest and worker are part of the same release as the bundles.
 // Paths must also work if this project is mounted at /motion-atlas/.
@@ -81,7 +97,17 @@ assert.doesNotMatch(fs.readFileSync('CATALOG.md', 'utf8'), /507movements\.com/)
 assert(html.includes('rel="manifest"') && html.includes('rel="apple-touch-icon"'))
 const sw = fs.readFileSync('docs/sw.js', 'utf8')
 const data = JSON.parse(sw.match(/const config = (\{[^\n]+\})/)[1])
-assert.equal(Object.keys(data.groups).length, families.length)
+assert.deepEqual(Object.keys(data.groups).sort(), entries.map(m => m.key).sort())
+const modelsIn = paths => paths.filter(file => models.has(file)).map(file => models.get(file))
+assert.deepEqual(modelsIn(data.shell), [entries[0].key], 'Only the initial model belongs in the offline shell')
+for (const [key, files] of Object.entries(data.groups)) {
+  assert.deepEqual(modelsIn(files), key === entries[0].key ? [] : [key], 'Cross-model dependency for ' + key)
+}
+assert.equal(
+  new Set(Object.values(data.legacyFamilies).flat()).size,
+  Object.values(data.legacyFamilies).flat().length,
+  'Duplicate legacy mapping'
+)
 assert(data.shell.includes(data.entry))
 for (const name of ['manifest.webmanifest', 'manifest.en.webmanifest']) assert(data.shell.includes(name))
 assert(data.shell.length < 22, 'PWA 启动资源过多')

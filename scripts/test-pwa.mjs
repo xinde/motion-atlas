@@ -179,17 +179,21 @@ async function launch() {
   const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
   assert.deepEqual(installabilityErrors, [])
   await page.waitForFunction(
-    async key => {
-      const cache = await caches.open(key)
-      return (await cache.keys()).some(k => k.url.includes('/epicyclic-'))
+    async ([name, paths]) => {
+      const cache = await caches.open(name)
+      const files = (await cache.keys()).map(r => r.url)
+      return paths.every(path => files.some(url => url.endsWith('/' + path)))
     },
-    'motion-atlas:' + path + ':' + build.version
+    ['motion-atlas:' + path + ':' + build.version, build.groups.b507]
   )
   const info = await inventory()
   assert.equal(info.length, 1)
   assert(info[0].name.endsWith(build.version))
   assert(info[0].paths.length < 35, '首屏下载了过多文件')
-  assert(!info[0].paths.some(f => f.includes('gyro')))
+  const installed = Object.keys(build.groups).filter(key =>
+    build.groups[key].every(f => info[0].paths.includes(f))
+  )
+  assert.deepEqual(installed.sort(), ['b507', 'b92'], 'An unvisited model was precached')
   console.log('Manifest accepted; first launch cache:', info[0].paths.length, 'files')
   await click('#save')
   await status()
@@ -268,7 +272,10 @@ async function checkPartial() {
   await page.waitForSelector('#notice.offline-notice')
   await click('#notice button')
   assert.equal(await page.locator('#order').inputValue(), 'offline')
-  assert((await page.locator('.gallery button').count()) >= 3)
+  assert.deepEqual(
+    await page.locator('.gallery button').evaluateAll(nodes => nodes.map(b => b.dataset.model).sort()),
+    ['b507', 'b92']
+  )
   await page.fill('#search', '092')
   await click('.gallery button:first-child')
   await ready(92)

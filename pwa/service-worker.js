@@ -166,11 +166,15 @@ async function install() {
   if (prior) {
     const { files, meta } = prior
     // A user who downloaded the entire collection keeps it across updates.
-    // Otherwise restore just the families and previews they had locally.
+    // Partial caches before the split used a family name. Recover every
+    // mechanism that used to be available, then track it by permanent key.
     if (meta.paths.every(path => files.has(path))) paths.forEach(p => wanted.add(p))
     else {
-      for (const [family, deps] of Object.entries(meta.groups)) {
-        if (deps.every(dep => files.has(dep))) config.groups[family]?.forEach(p => wanted.add(p))
+      for (const [id, deps] of Object.entries(meta.groups)) {
+        if (!deps.every(dep => files.has(dep))) continue
+        for (const key of config.legacyFamilies[id] ?? [id]) {
+          config.groups[key]?.forEach(path => wanted.add(path))
+        }
       }
       for (const path of files) if (path?.startsWith('thumb/') && assets.has(path)) wanted.add(path)
     }
@@ -274,7 +278,7 @@ async function notify(cache, reason = '') {
   for (const client of clients) if (localPath(client.url) !== null) client.postMessage(status)
 }
 async function warm(cache, data) {
-  const group = config.groups[data.family]
+  const group = config.groups[data.key]
   if (!Array.isArray(group)) return
   const previews = (Array.isArray(data.previews) ? data.previews : []).filter(
     file => assets.has(file) && file.startsWith('thumb/')
@@ -304,7 +308,7 @@ async function manage(cache, data) {
       )
       if (current.paused) reason = 'paused'
     } else {
-      const keep = new Set([...(config.groups[data.family] || []), ...(data.previews || [])])
+      const keep = new Set([...(config.groups[data.key] || []), ...(data.previews || [])])
       await parallel(
         extras.filter(p => existing.has(p) && !keep.has(p)),
         path => cache.delete(url(path))

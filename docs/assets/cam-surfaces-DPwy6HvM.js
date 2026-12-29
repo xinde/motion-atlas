@@ -1,0 +1,1 @@
+import{Q as e,at as t,ht as n}from"./solid-y0F3NXkW.js";import{a as r}from"./helix-C2C3a_hf.js";function i(i,a,o,s=0,c=e,l=180){return r(i,a,e=>{let r=s+(c-s)*e,i=t(r),a=n(r);return o(r).map(([e,t])=>[e*i,e*a,t])},l)}export{i as t};

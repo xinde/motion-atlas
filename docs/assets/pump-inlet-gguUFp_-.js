@@ -1,0 +1,1 @@
+import{I as e,b as t,ft as n,l as r,nt as i}from"./solid-y0F3NXkW.js";import{a,n as o}from"./flow-BLxA8ikr.js";function s(e,t,a=5.011){r(e,t,a,3.274),i(e,n,0,t+.073,0,a-.419,.149,1.697)}function c(n,r,i,s){return e(n,t,r,(i+s)/2,0,.191,i-s),a(n,r,s+.217,0,.199),o(n,[[r,s+.159,0],[r,i-.14,0],[r,i+.334,0]],{count:8,r:.051})}export{c as n,s as t};

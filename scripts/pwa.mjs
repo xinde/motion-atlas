@@ -1,10 +1,11 @@
-// Derive dependencies from Vite's actual chunk graph. A family is offline
+// Derive dependencies from Vite's actual chunk graph. A model is offline
 // only if every transitive import (including shared geometry) is available.
 import fs from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { entries, families } from './common.mjs'
+import { entries } from './common.mjs'
+import legacyFamilies from './legacy-families.json' with { type: 'json' }
 
 const dir = 'docs/'
 const manifest = JSON.parse(fs.readFileSync(dir + '.vite/manifest.json', 'utf8'))
@@ -32,20 +33,13 @@ const shell = [
   'manifest.webmanifest',
   'manifest.en.webmanifest',
   ...icons,
-  ...dependencies(
-    'index.html',
-    'viewer.js',
-    'models/' + entries[0].file + '.js',
-    'locales/en/notes/' + entries[0].file + '.json'
-  ),
+  ...dependencies('index.html', 'viewer.js', 'models/' + entries[0].file + '.js'),
   image(entries[0]),
 ]
 const groups = Object.fromEntries(
-  families.map(file => [
-    file.slice(0, -3),
-    dependencies('models/' + file, 'locales/en/notes/' + file.slice(0, -3) + '.json').filter(
-      s => !shell.includes(s)
-    ),
+  entries.map(({ key, file }) => [
+    key,
+    dependencies('models/' + file + '.js').filter(path => !shell.includes(path)),
   ])
 )
 const paths = [...new Set([...shell, ...Object.values(groups).flat(), ...entries.map(image)])]
@@ -83,7 +77,7 @@ for (let start = 0; start < extras.length;) {
   packs.push({ start, count, file, sha, gzip })
   start += count
 }
-const data = { entry: manifest['index.html'].file, shell, groups, sizes, revisions, packs }
+const data = { entry: manifest['index.html'].file, shell, groups, legacyFamilies, sizes, revisions, packs }
 const template = fs.readFileSync('pwa/service-worker.js', 'utf8')
 const version = hash(template + JSON.stringify(data))
 const compiled = template.replace('self.__ATLAS_CONFIG__', () => JSON.stringify({ ...data, version }))

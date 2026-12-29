@@ -9,7 +9,7 @@ models/*.js ── scripts/catalog.mjs ── catalog.js
 index.html + main.js
   ├── lib/routes.js 读取索引，解析链接、检索与预设
   ├── ui/ 组织目录、参数输入、播放和标注
-  ├── lib/catalog.js 并行加载选中的 models/<family>.js 和 locales/en/notes/<family>.json
+  ├── lib/catalog.js 按需加载选中的 models/<name>.js 及其共享依赖
   └── viewer.js 建立 Three.js 场景，运行当前装配
 ```
 
@@ -18,9 +18,9 @@ index.html + main.js
 | 可检索的标题、别名、分类、图号、运动类型与模块路径 | `catalog.js` | 页面启动 |
 | 播放、手动控制、参数表单、收藏与图库 | `ui/`、`main.js` | 页面启动 |
 | 相机、光照、渲染器、轨道控制和标签投影 | `viewer.js`、`ui/annotations.js` | 与首个机构并行加载 |
-| 模型说明、控件、装配、运动方程 | `models/*.js` | 选择对应机构族时 |
-| 英文目录、术语和检索词 | `locales/en/*.json` | 页面启动 |
-| 英文简述和原理说明 | `locales/en/notes/*.json` | 与对应机构族并行加载 |
+| 中英文简述、原理、控件、装配、运动方程 | `models/*.js` | 选择对应机构时 |
+| 分类、运动、零件、读数和界面术语 | `locales/en/*.json` | 页面启动 |
+| 共用装配，如飞轮、泵入口和凸轮升降组件 | `lib/assemblies/` | 首次打开依赖该装配的机构时 |
 | 公用几何与计算 | `parts.js`、`lib/` | 由当前模型依赖决定 |
 | 每个条目一张 WebP 预览图 | `public/thumb/` | 卡片接近可见区域时 |
 | 构建工具、碰撞采样、自动化测试 | `scripts/`、`test.mjs` | 仅本地开发 |
@@ -28,18 +28,24 @@ index.html + main.js
 ## 懒加载和交互
 
 1. 浏览器先解析网址并定位目录行。目录只依赖精简索引，筛选时无需解析所有几何函数。预览图由 `IntersectionObserver` 分配 URL。
-2. `lib/catalog.js` 用 Vite 的 `import.meta.glob` 生成分组加载函数。各机构模块仅依赖共享库，彼此不直接导入。分组加载后只调用所选机构的 `build`。
+2. `lib/catalog.js` 用 Vite 的 `import.meta.glob` 为每个机构生成独立的加载函数。路由根据索引里的文件名选择入口，校验条目键后调用 `build`。多个图号可以复用同一模块。机构之间不互相导入。
 3. 每次选中模型都会增加请求序号。旧请求即使更晚完成也无法覆盖新选择。调参期间把同一帧内的多次变化合并，重新装配后保留视角和累计相位。
 4. 全站只创建一个渲染器。切换装配时移除旧对象、释放几何缓冲并复用公共材质。用多姿态采样预估运动包络，让相机取景随视角改变，避免播放时反复放大缩小。
 5. 暂停后只在视角、尺寸、相位或参数改变时请求绘制。页面隐藏、打开对话框时不推进运动。轨迹和可变绳索直接更新已有顶点缓冲。
+
+### 公共逻辑与缓存
+
+[曲柄滑块](models/slider-crank.js)和[苏格兰轭](models/scotch-yoke.js)共用 [`balancedWheel`](lib/assemblies/flywheel.js)。滑座 `carriage` 只在曲柄滑块中使用，留在该文件内。抽取公共代码时，优先复用 `parts.js`、`lib/solid.js` 的基础几何，以及 [齿轮](lib/gears.js)、[连杆](lib/linkage.js)、[凸轮](lib/cam.js) 等已有函数。多个机构复用的完整装配放在 `lib/assemblies/`，通用相位计算放在 `lib/motion.js`。
+
+`vite.config.js` 将 `lib/model.js` 的公共接口单独打包。查看器从入口接收标注和读数的翻译函数。这样模型和查看器都无需反向依赖包含全部动态文件名的应用入口，单个机构变化时其他机构可以复用缓存。`scripts/release.mjs` 读取实际构建清单，检查每个入口是否能独立加载、是否间接依赖其他模型，以及离线下载需要的共享依赖是否齐全。
 
 ## 语言切换与双语搜索
 
 `ui/language.js` 读取本机的 `atlas-language` 偏好，默认值 `system` 跟随浏览器语言。中文语言环境使用简体中文，其他语言环境使用英文。手动指定 `zh-CN` 或 `en` 后，浏览器语言变化不会覆盖选择。页面监听同一站点其他标签页的设置变化。分享链接只保存模型、参数和相机状态。
 
-中文标题和说明保留在机构定义中。`lib/i18n.js` 负责界面、名称、运动类型、零件标注和读数的翻译。读数模板用 `#` 表示由模型计算的数值，保留顺序、符号和精度。切换语言时，界面更新文本、表单和标签，继续使用同一个三维场景、相机与累计相位。
+中英文标题、别名、检索词和说明均保留在机构定义中。`lib/i18n.js` 负责界面、名称、运动类型、零件标注和读数的翻译。读数模板用 `#` 表示由模型计算的数值，保留顺序、符号和精度。切换语言时，界面更新文本、表单和标签，继续使用同一个三维场景、相机与累计相位。
 
-`lib/routes.js` 在索引中合并两种语言的标题、别名、关键词与运动类型。两种界面可用同一组词检索，输入图号或精确的变体名可定位到对应预设。添加机构时，在同名的 `locales/en/notes/<family>.json` 中用条目键填写 `summary` 和 `detail`，并将新术语补进对应词表。目录筛选只使用索引，不下载原理说明。
+`lib/routes.js` 在索引中合并两种语言的标题、别名、关键词与运动类型。两种界面可用同一组词检索，输入图号或精确的变体名可定位到对应预设。构建时从各个机构提取短标题、别名与检索词，长说明保留在独立模块中。目录筛选只使用索引，不下载原理说明。
 
 ## 安装、缓存与版本切换
 
@@ -48,15 +54,15 @@ index.html + main.js
 | 文件 | 职责 |
 | --- | --- |
 | `pwa/client.js` | 记录浏览器安装事件、提供系统安装指引、显示可离线条目和下载进度、提示版本更新 |
-| `scripts/pwa.mjs` | 读取 Vite 构建清单，递归收集每个机构族的静态依赖，计算文件大小和版本，生成 `docs/sw.js` |
+| `scripts/pwa.mjs` | 读取 Vite 构建清单，递归收集每个独立机构的静态依赖，计算文件大小和版本，生成 `docs/sw.js` |
 | `pwa/service-worker.js` | 处理项目内资源、按需缓存、断点续传、离线启动和旧版迁移 |
 | `scripts/test-pwa.mjs` | 使用独立 Chromium 配置测试子路径、断网、更新、缓存隔离和原图入口 |
 
-**首次使用**时优先加载并绘制三维模型。随后注册 Service Worker，只保存启动页面、样式、查看器、公共代码、首个机构族、基础图标和默认预览。用户直接进入其他图号时，会补存当前模型的代码及依赖。切换模型和浏览卡片时按需保存资源。只有一个机构族的装配代码、英文说明和共享依赖都存在，才会列入“可离线使用”。
+**首次使用**时优先加载并绘制三维模型。随后注册 Service Worker，只保存启动页面、样式、查看器、公共代码、默认机构（图 092）、基础图标和默认预览。用户直接进入其他图号时，会补存当前模型的代码及依赖。切换模型和浏览卡片时按需保存资源。只有一个机构的双语模块和共享依赖都存在，才会列入“可离线使用”。
 
 **整库下载**需由用户主动启动。下载器从 Cache Storage 中读取已有文件，支持暂停和重试。构建脚本将尚未纳入启动缓存的模块与缩略图另外分批写入 `docs/offline/`。整库下载最多同时获取两个分包，使用 SHA-256 校验内容，解压并按原始长度拆分后，仍以各自的 URL 写入缓存。已保存的分包内容可跳过，只有零星文件缺失或分包不可用时按文件补取。断网浏览和日常懒加载都不依赖分包。面板显示文件内容的字节数，实际网络传输量会因压缩和 HTTP 缓存而不同。外部原书、安装宣传截图和同域其他项目不进入离线下载。
 
-**升级**先在单独的缓存里准备新版本。若用户已下载全部内容，新版本会补齐整库。部分下载只迁移已保存的机构族与预览。安装过程复用未改变的资源，并确认入口 HTML 和构建脚本一致。失败时保留可用的旧版。新版就绪后由用户选择重启，或等原有窗口关闭。激活时仅清理当前项目路径的旧版本缓存。
+**升级**先在单独的缓存里准备新版本。若用户已下载全部内容，新版本会补齐整库。部分下载按条目键（如 `b92`、`m5`）迁移已保存的机构与预览。旧版本按机构族缓存，升级时通过 [历史分组表](scripts/legacy-families.json) 将旧组名展开为当时的条目键。例如旧版的 `cranks` 对应 `b92`、`b93` 和 `b100`。新建机构不需要修改该表。安装过程复用未改变的资源，并确认入口 HTML 和构建脚本一致。失败时保留可用的旧版。新版就绪后由用户选择重启，或等原有窗口关闭。激活时仅清理当前项目路径的旧版本缓存。
 
 ## 原著与图版定位
 
@@ -76,20 +82,20 @@ index.html + main.js
 
 ## 模型接口
 
-每个 `models/*.js` 文件默认导出一个数组。可从 [曲柄滑块](models/cranks.js)、[水轮机](models/waterwheels.js) 和 [复合轮系](models/epicyclic.js) 入手。
-
-```js
-model(refs, category, title, motion, summary, detail, controls, build, options)
-```
+[models/](models/) 平铺所有机构，文件名使用小写英文和连字符。每个文件默认导出一个 `model({...})` 对象。可参考[曲柄滑块](models/slider-crank.js)、[水轮机](models/radial-flow-turbine.js)和[微差行星减速器](models/planetary-reduction-drive.js)。机构分类由 `cat` 字段决定。
 
 | 参数 | 约定 |
 | --- | --- |
-| `refs` | 单个原图号或图号数组，首个图号用于生成稳定的条目键 |
+| `refs` | 图号数组。首个图号决定稳定的条目键。拓展示例用空数组及唯一的 `legacy` 编号 |
+| `cat`、`title`、`type` | 分类、中文名、运动转换 |
+| `desc`、`detail`、`keywords` | 中文简述、原理和可选检索词 |
+| `english` | 英文 `title`、`summary`、`detail`，以及需要时的 `aliases` 和 `keywords` |
 | `controls` | `range(名称, 最小值, 最大值, 步长, 默认值, 单位)` 或 `pick(名称, 选项, 默认序号)` |
 | `build(root, values)` | 在独立分组中构造装配，返回 `move(t)`、`labels` 和可选的 `metric` |
 | `move(t)` | 参数为累计输入相位，单位是弧度，支持负数、倒放和直接跳转 |
 | `labels` | 使用 `tag` 将名称、局部坐标和首选引线方向绑定到真实对象 |
-| `options` | 可含 `aliases`、`presets`、`views`、`angles`、`keywords`、`legacy` 等元数据 |
+| `aliases`、`presets`、`views`、`angles` | 分别按图号设置名称、参数、视角和初始角度。中英文别名使用相同图号 |
+| `angle`、`legacy`、`use` | 可选的默认角度、旧链接编号和应用说明 |
 
 ### 几何约定
 
@@ -105,14 +111,17 @@ X 向右，Y 向上，Z 指向观察者。角度控件使用有单位的读数�
 
 ## 修改与验证
 
-修改示例可以只测相关模型。大部分脚本可接受单个图号、图号段、条目键或机构族文件名。
+1. 从 [CATALOG.md](CATALOG.md) 的模块链接打开源码。同一原理的变体追加预设。新增独立机构时，在 `models/` 直接创建文件并默认导出一个对象。已收录原图的首个图号、已有控件顺序和选项序号须保持稳定，以便恢复分享链接。
+2. 将新增术语补进 `locales/en/` 对应的共享词表。启动 `npm run dev` 时会自动生成目录。开发期间修改索引字段或增删文件后运行 `npm run catalog`，无需手写注册表或修改加载器。
+3. 用下列命令验证几何、参数、连接以及缩略图。测试脚本支持文件名（省略 `.js`）、单个图号、图号段、条目键，兼容历史分组名。缩略图命令需要开发服务器运行。
+4. 提交前运行 `npm test`、`npm run build` 和浏览器测试，将生成的索引、缩略图和 `docs/` 一起提交。
 
 ```sh
 npm run catalog
 npm run test:models -- 92 93
-npm run test:fit -- cranks --all --steps=120
-npm run test:joins -- cranks --precise --steps=12
-npm run thumbnails -- cranks
+npm run test:fit -- slider-crank --all --steps=120
+npm run test:joins -- slider-crank scotch-yoke --precise --steps=12
+npm run thumbnails -- slider-crank scotch-yoke
 ```
 
 完整测试与构建命令见 [中文说明](README.zh-CN.md) 或 [English README](README.md)。开发服务器的 `?thumb` 接口只在开发模式启用。构建时将相对路径写入 `docs/`，兼容 GitHub Pages 项目子目录。

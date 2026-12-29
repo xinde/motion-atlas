@@ -48,7 +48,7 @@ Open the [slider-crank](https://xinde.github.io/motion-atlas/#b92), pause playba
 - On an **iPhone**, open the atlas in Safari and choose **Share → Add to Home Screen**. Turn on **Open as Web App** if shown, then tap **Add**. [Apple’s iPhone guide](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 - In **Safari on Mac**, choose **File → Add to Dock**. [Apple’s Mac guide](https://support.apple.com/en-us/104996)
 
-**Open the app online the first time** so it can cache the families you visit. For the whole collection, open the panel in the installed app, select **Download all**, and wait for completion. The panel shows the size and download progress. You can pause and resume downloads. The app verifies each batch and keeps completed files if the connection drops.
+**Open the app online the first time** so it can cache the mechanisms you visit and their shared parts. For the whole collection, open the panel in the installed app, select **Download all**, and wait for completion. The panel shows the size and download progress. You can pause and resume downloads. The app verifies each batch and keeps completed files if the connection drops.
 
 Offline, you can search, rotate models, adjust parameters, switch languages, and read the explanations. The scanned book requires an internet connection. Use the offline filter in **All mechanisms** to see what’s available on this device. Clearing downloads keeps the current model, startup files, and saved items. Check availability again if your browser or operating system clears site data.
 
@@ -56,7 +56,9 @@ When an update is ready, you can restart the app to use the new version while ke
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Startup loads the index, viewer, selected mechanism family, its English notes, and visible thumbnails. The atlas divides the collection into 91 modules that share components for gears, linkages, guides, belts, and flow illustrations. Other families load on demand.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **334 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+
+For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
 See the [architecture notes](ARCHITECTURE.md) for the model interface, loading strategy, and validation methods.
 
@@ -92,6 +94,12 @@ Open the address printed by Vite. Keep the development server running for thumbn
 The thumbnail, screenshot, and browser test scripts default to `http://127.0.0.1:5173/`. Set `URL` to target a preview server or deployed site. Offline caching is active only in production builds. Run `npm run build` before `npm run test:pwa`. With `URL` unset, the PWA test starts its own temporary server under `/motion-atlas/`.
 
 GitHub Pages publishes `docs/` on the `main` branch. After editing a model, regenerate its thumbnail and catalog, rebuild, and commit the source and updated release together.
+
+### Add or edit a mechanism
+
+Use the source link in the [figure index](CATALOG.md) to find an existing model. Each file exports one `model({...})` definition with the reference numbers, bilingual notes, parameters, presets and motion. Put reusable subassemblies in [lib/assemblies/](lib/assemblies/). Keep the first reference number and parameter order stable so saved views continue to work.
+
+For a new mechanism, add a lowercase, hyphenated `.js` file directly in `models/`. Set its category in `cat`. For another view or configuration of an existing mechanism, add a preset to that file instead. Run `npm run catalog` to regenerate both indexes. You can target a single module by filename, for example `npm run test:fit -- slider-crank --all --steps=120`.
 
 ## Sources
 

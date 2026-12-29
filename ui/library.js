@@ -70,8 +70,8 @@ export function library(dialog, select) {
     clearImages(el)
     for (const m of items) {
       const b = document.createElement('button')
-      b.dataset.family = m.file
-      b.classList.toggle('needs-network', !online && !available.has(m.file))
+      b.dataset.model = m.key
+      b.classList.toggle('needs-network', !online && !available.has(m.key))
       if (m === item) b.setAttribute('aria-current', 'true')
       const ref = matchingRef(m, term),
         n = ref || m.refs[0]
@@ -118,7 +118,7 @@ export function library(dialog, select) {
           (!filter || m.cat === filter) &&
           match(m, query) &&
           (sortBy !== 'saved' || saved.has(m.key)) &&
-          (sortBy !== 'offline' || available.has(m.file))
+          (sortBy !== 'offline' || available.has(m.key))
       )
       if (sortBy === 'number') list.sort((a, b) => (a.refs[0] || Infinity) - (b.refs[0] || Infinity))
       $('#result').textContent =
@@ -374,15 +374,15 @@ export function library(dialog, select) {
       lastTop = 0
       openCatalog()
     },
-    availability(families) {
+    availability(keys) {
       const wasOnline = online
       online = navigator.onLine
-      const same = available.size === families.length && families.every(f => available.has(f))
+      const same = available.size === keys.length && keys.every(key => available.has(key))
       if (same && wasOnline === online) return
-      available = new Set(families)
+      available = new Set(keys)
       if (!online || !wasOnline) {
-        for (const b of document.querySelectorAll('button[data-family]'))
-          b.classList.toggle('needs-network', !online && !available.has(b.dataset.family))
+        for (const b of document.querySelectorAll('button[data-model]'))
+          b.classList.toggle('needs-network', !online && !available.has(b.dataset.model))
       }
       if (!wasOnline && online) {
         for (const img of document.querySelectorAll('img.placeholder')) {

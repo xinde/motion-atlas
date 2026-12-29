@@ -57,7 +57,7 @@ export function application(browser, beforeUpdate) {
       const x = card.offsetLeft - rail.scrollLeft
       if (x + card.offsetWidth > 0 && x < rail.clientWidth) previews.push(img.dataset.src)
     }
-    post('VISIT', { family: item.file, previews: [...new Set(previews.map(s => s?.slice(2)).filter(Boolean))] })
+    post('VISIT', { key: item.key, previews: [...new Set(previews.map(s => s?.slice(2)).filter(Boolean))] })
   }
   function render() {
     const online = navigator.onLine,
@@ -78,7 +78,7 @@ export function application(browser, beforeUpdate) {
     $('#runMode').textContent = installed ? t('已安装 · 机械图鉴') : t('三维机械互动图鉴')
     $('#connectivity').textContent = online ? t('已联网') : t('离线')
     $('#connectivity').classList.toggle('disconnected', !online)
-    const count = status?.ready ? catalog.filter(m => status.available.includes(m.file)).length : 0
+    const count = status?.ready ? status.available.length : 0
     const running = status?.running
     const download = $('#downloadAll')
     const complete = status?.complete
@@ -193,7 +193,7 @@ export function application(browser, beforeUpdate) {
     }
     $('#doClear').onclick = () => {
       $('#confirmClear').hidden = true
-      post('CLEAR', { family: current?.file, previews: current ? [current.image.slice(2)] : [] })
+      post('CLEAR', { key: current?.key, previews: current ? [current.image.slice(2)] : [] })
     }
     $('#updateApp').onclick = update
     post('STATUS')
@@ -317,7 +317,7 @@ export function application(browser, beforeUpdate) {
     async canOpen(item) {
       if (navigator.onLine || !controller) return true
       if (!status) await Promise.race([firstStatus, new Promise(r => setTimeout(r, 1500))])
-      return !status || status.available.includes(item.file)
+      return !status || status.available.includes(item.key)
     },
   }
 }

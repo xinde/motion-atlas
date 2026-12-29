@@ -1,13 +1,19 @@
 import { readdirSync } from 'node:fs'
 import { normalize } from '../lib/model.js'
-export const families = readdirSync(new URL('../models/', import.meta.url))
+import legacyFamilies from './legacy-families.json' with { type: 'json' }
+
+// Discovery runs only in Node. The browser uses the generated catalog and
+// Vite's lazy imports, so reading the catalog never constructs a model.
+const files = readdirSync(new URL('../models/', import.meta.url))
   .filter(f => f.endsWith('.js'))
   .sort()
 export const entries = []
-for (const file of families)
-  for (const m of (await import('../models/' + file)).default) {
-    entries.push({ ...m, file: file.slice(0, -3) })
-  }
+for (const file of files) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.js$/.test(file)) throw Error('Invalid mechanism filename: ' + file)
+  const { default: spec } = await import('../models/' + file)
+  if (!spec?.key || typeof spec.build !== 'function') throw Error('Expected one model in ' + file)
+  entries.push({ ...spec, file: file.slice(0, -3) })
+}
 entries.sort((a, b) => (a.legacy || 1000) - (b.legacy || 1000) || a.refs[0] - b.refs[0])
 export function selected(args) {
   const targets = args.filter(x => !x.startsWith('-'))
@@ -16,10 +22,11 @@ export function selected(args) {
         targets.some(
           a =>
             m.file === a ||
+            (Object.hasOwn(legacyFamilies, a) && legacyFamilies[a].includes(m.key)) ||
             m.key === a ||
             m.refs.includes(+a) ||
             a === 'm' + m.legacy ||
-            (a.includes('-') && m.refs.some(n => n >= +a.split('-')[0] && n <= +a.split('-')[1]))
+            (/^\d+-\d+$/.test(a) && m.refs.some(n => n >= +a.split('-')[0] && n <= +a.split('-')[1]))
         )
       )
     : entries

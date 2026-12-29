@@ -14,7 +14,14 @@ export async function checkLayout(page, width, height) {
     if (hit(rect('h1'), rect('.actions'))) problems.push('标题与按钮重叠')
     if (hit(rect('.player'), rect('#parameters'))) problems.push('控制器遮挡参数')
     if (hit(rect('.player'), rect('.tools'))) problems.push('控制器遮挡工具')
+    const canvas = document.querySelector('#canvas')
+    const scale = Math.min(2, devicePixelRatio)
     if (rect('#canvas').height < 90) problems.push('画布过小')
+    if (
+      canvas.width !== Math.floor(canvas.clientWidth * scale) ||
+      canvas.height !== Math.floor(canvas.clientHeight * scale)
+    )
+      problems.push('画布缓冲区与展示尺寸不一致')
     const tags = [...document.querySelectorAll('.tag:not([hidden]) b')].map(t => t.getBoundingClientRect())
     const blockers = ['.tools', '#parameters', '.actions', 'h1', '#description', '.player'].map(rect)
     tags.forEach((r, i) => {

@@ -20,6 +20,13 @@ const context = await browser.newContext({
   reducedMotion: 'reduce',
   permissions: ['clipboard-read', 'clipboard-write'],
 })
+// Chromium reports skipped ResizeObserver notifications as window errors,
+// which are not always surfaced as Playwright page errors.
+await context.addInitScript(() => {
+  window.addEventListener('error', event => {
+    if (event.message?.includes('ResizeObserver')) console.error(event.message)
+  })
+})
 const page = await context.newPage()
 page.setDefaultTimeout(30000)
 page.on('request', r => requests.push(r.url()))
@@ -87,6 +94,10 @@ async function checkCurrent(target) {
   noErrors()
 }
 const dimensions = (width, height) => checkLayout(page, width, height)
+function modelPath(m) {
+  // Dev server, or a production filename with Vite's content hash.
+  return new RegExp('/(?:models/' + m.file + '|assets/' + m.file + '-[\\w-]{8})\\.js(?:[?#]|$)')
+}
 async function initial() {
   await page.goto(url, { waitUntil: 'domcontentloaded' })
   await ready()
@@ -105,10 +116,8 @@ async function initial() {
   assert.equal(+(await content('#total')), entries.length)
   const images = new Set(requests.filter(u => u.includes('.webp')))
   assert(images.size > 0 && images.size < 12, '首屏加载了太多缩略图 ' + images.size)
-  assert(net.scripts.some(s => s.startsWith('cranks')))
-  assert(
-    !net.scripts.some(s => /^(epicyclic|geneva|classics|waterwheels|spur|sewing|bevel|gas-meters)[-.]/.test(s))
-  )
+  const loadedModels = () => entries.filter(m => requests.some(url => modelPath(m).test(url))).map(m => m.key)
+  assert.deepEqual(loadedModels(), ['b92'], 'Only the selected mechanism should be requested at startup')
   const before = new Set(requests.filter(s => /\.js(\?|$)/.test(s)))
   await click('#all')
   await waitLayout()
@@ -120,6 +129,16 @@ async function initial() {
     '打开目录不应加载其他机构的代码'
   )
   await click('#close')
+  // These three entries shared a single family before the split. Selecting
+  // a second figure of the same entry must reuse its existing module.
+  await go('b93')
+  assert.deepEqual(loadedModels(), ['b92', 'b93'])
+  const scripts = () => requests.filter(url => /\.js(\?|$)/.test(url))
+  const fetched = scripts()
+  await go('b279')
+  await go('b92')
+  assert.deepEqual(scripts(), fetched)
+  console.log('Lazy loading verified for startup, browsing, siblings and variants.')
 }
 async function playback() {
   assert(!(await playing()))
@@ -293,9 +312,9 @@ async function catalogTest() {
 }
 async function delayedResponse() {
   if (!url.includes('127.0.0.1')) return
-  // Delay an unvisited family, switch before the import resolves, then
+  // Delay an unvisited mechanism, switch before the import resolves, then
   // check that the late response cannot overwrite the newer assembly.
-  const pattern = /\/(?:models|assets)\/treadles(?:-[\w-]+)?\.js/
+  const pattern = modelPath(sources.get(159))
   let release
   const barrier = new Promise(r => {
     release = r

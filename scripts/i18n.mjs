@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
-import { entries, families, settings } from './common.mjs'
+import { entries, settings } from './common.mjs'
 import { catalog, match, matchingRef, sources } from '../lib/routes.js'
 import { control, motion, resolveLanguage, setLanguage, t, title } from '../lib/i18n.js'
 import readouts from '../locales/en/readouts.json' with { type: 'json' }
-import searches from '../locales/en/search.json' with { type: 'json' }
 
 for (const system of ['zh', 'zh-Hans-CN', 'zh-Hant', 'zh_TW', 'zh-HK', 'ZH-cn']) {
   assert.equal(resolveLanguage('system', system), 'zh-CN')
@@ -17,11 +15,6 @@ for (const system of ['en-GB', 'fr', 'ja-JP', 'ar', 'zhx', '', undefined]) {
 for (const [pattern, translation] of Object.entries(readouts)) {
   assert.equal(pattern.split('#').length, translation.split('#').length, pattern)
 }
-for (const key of Object.keys(searches))
-  assert(
-    catalog.some(item => item.key === key),
-    key
-  )
 for (const [n, q] of [
   [92, 'rotary to linear motion'],
   [92, 'Rotation → linear stroke'],
@@ -36,27 +29,6 @@ for (const [n, q] of [
 ])
   assert(match(sources.get(n), q), q)
 
-const dir = new URL('../locales/en/notes/', import.meta.url)
-assert.deepEqual(
-  readdirSync(dir)
-    .filter(f => f.endsWith('.json'))
-    .sort(),
-  families.map(f => f.replace('.js', '.json'))
-)
-const en = new Map()
-for (const name of families) {
-  const file = name.slice(0, -3)
-  const notes = JSON.parse(readFileSync(new URL(file + '.json', dir), 'utf8'))
-  assert.deepEqual(
-    Object.keys(notes).sort(),
-    entries
-      .filter(m => m.file === file)
-      .map(m => m.key)
-      .sort(),
-    file
-  )
-  for (const [key, note] of Object.entries(notes)) en.set(key, note)
-}
 const numbers = s => (s.replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/g) || []).sort()
 const english = (s, key) => {
   assert.equal(typeof s, 'string', key)
@@ -68,7 +40,9 @@ let figures = 0,
 setLanguage('en')
 for (const [i, m] of entries.entries()) {
   const item = catalog[i]
-  const note = en.get(m.key)
+  const note = m.english
+  assert.equal(title(item.title), note.title)
+  if (note.keywords) for (const term of note.keywords.split('|')) assert(match(item, term), m.key + ' ' + term)
   for (const s of [title(item.title), t(item.cat), motion(item.type), note.summary, note.detail])
     english(s, m.key)
   if (m.use) english(t(m.use), m.key)
@@ -78,7 +52,10 @@ for (const [i, m] of entries.entries()) {
     const label = title(item.aliases[n] || item.title)
     english(label, m.key)
     assert(match(item, label), label)
-    if (item.aliases[n]) assert.equal(matchingRef(item, label), n, label)
+    if (item.aliases[n]) {
+      assert.equal(label, note.aliases[n])
+      assert.equal(matchingRef(item, label), n, label)
+    }
     assert.equal(matchingRef(item, 'Fig. ' + n), n)
     figures++
   }
@@ -104,4 +81,4 @@ for (const m of entries) {
   assert.equal(motion(m.type), m.type)
   for (const c of m.controls) assert.equal(control(c), c)
 }
-console.log('Bilingual catalog checked', { entries: en.size, figures, controls, families: families.length })
+console.log('Bilingual catalog checked', { entries: entries.length, figures, controls })

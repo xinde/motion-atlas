@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { Group, Vector3 } from 'three'
 import fs from 'node:fs'
-import { entries, families, settings } from './common.mjs'
+import { entries, selected, settings } from './common.mjs'
 import { book, original, platePage } from '../lib/book.js'
 import { refId, normalize } from '../lib/model.js'
 import {
@@ -14,8 +14,8 @@ import {
   referenceFor,
   modelLink,
 } from '../lib/routes.js'
-import { indexAngle } from '../models/geneva.js'
-import { slowRatio } from '../models/epicyclic.js'
+import { indexAngle } from '../models/geneva-drive.js'
+import { slowRatio } from '../models/planetary-reduction-drive.js'
 
 const tau = Math.PI * 2
 let count = 0
@@ -25,11 +25,20 @@ const equal = (v, w, eps = 1e-7) => {
 }
 assert.equal(sources.size, 507)
 assert.equal(entries.length, catalog.length)
-assert.equal(families.length, new Set(catalog.map(m => m.file)).size)
-// A family may only depend on shared helpers. Importing a sibling here
-// would also fetch all of that sibling's mechanisms on first selection.
-for (const file of families) {
-  const code = fs.readFileSync(new URL('../models/' + file, import.meta.url), 'utf8')
+assert.equal(entries.length, new Set(catalog.map(m => m.file)).size)
+assert.deepEqual(
+  selected(['slider-crank']).map(m => m.key),
+  ['b92']
+)
+assert.deepEqual(
+  selected(['cranks']).map(m => m.key),
+  ['b92', 'b93', 'b100']
+)
+// Siblings can only share code through a common dependency, never through
+// another model's entry point. The production check also covers indirect imports.
+for (const { file, key } of entries) {
+  assert.equal(catalog.find(m => m.key === key).file, file)
+  const code = fs.readFileSync(new URL('../models/' + file + '.js', import.meta.url), 'utf8')
   assert(!/from\s*['"](?:\.\/|.*\/models\/)/.test(code), '机构模块互相依赖 ' + file)
 }
 for (let i = 1; i <= 12; i++) assert.equal(resolve('#m' + i).item.legacy, i)

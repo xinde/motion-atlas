@@ -1,5 +1,4 @@
 import * as T from 'three'
-import { part, readout } from './lib/i18n.js'
 import { annotations } from './ui/annotations.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
@@ -47,7 +46,8 @@ const views = {
   俯视: [0, 1, 0.0001],
   仰视: [0, -1, 0.0001],
 }
-export function viewer(canvas, labels, invalidate = () => {}) {
+// The renderer receives text formatters so it stays independent of the catalog.
+export function viewer(canvas, labels, { part, readout, invalidate = () => {} }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false })
   renderer.toneMapping = T.NeutralToneMapping
   renderer.toneMappingExposure = 0.89
@@ -307,9 +307,11 @@ export function viewer(canvas, labels, invalidate = () => {}) {
     dirty = false
   }
   const observe = new ResizeObserver(resize)
-  observe.observe(canvas)
-  for (const el of canvas.parentElement.querySelectorAll('article,#parameters,.tools,.player'))
-    observe.observe(el)
+  // The parameter panel adjusts canvas height during layout. Observe its
+  // inputs instead so a resize never schedules a second canvas notification.
+  const stage = canvas.parentElement
+  observe.observe(stage)
+  for (const el of stage.querySelectorAll('article,#parameters,.tools,.player')) observe.observe(el)
   canvas.addEventListener('dblclick', e => {
     if (!root || thumb) return
     const rect = canvas.getBoundingClientRect()
