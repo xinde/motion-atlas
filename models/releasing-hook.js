@@ -38,6 +38,7 @@ function release(t) {
 export default model({
   refs: [492],
   cat: '船舶',
+  facets: { motion: ['直线 → 摆动', '触发 → 启停'], purpose: ['锁定与释放'], scene: ['船舶', '起重搬运'] },
   title: '脱钩舌与锁杆',
   type: '拉动锁杆 → 释放吊环',
   desc: '锁杆的套口扣住横舌，吊环挂在舌上。扳动锁杆退开套口后，横舌能绕左侧的销轴转起，让吊环滑脱。',

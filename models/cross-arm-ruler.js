@@ -22,6 +22,12 @@ import { board } from '../lib/drawing.js'
 export default model({
   refs: [324],
   cat: '绘图',
+  facets: {
+    motion: ['直线 → 直线', '摆动 → 直线'],
+    purpose: ['导向与支承', '轨迹绘制'],
+    scene: ['测绘制图'],
+    also: ['连杆'],
+  },
   title: '交叉臂平行尺',
   type: '剪叉开合 → 平行分离',
   desc: '两根交叉连杆一端固定，另一端能沿槽滑动。尺边平行的同时，两端也能保持对齐。',

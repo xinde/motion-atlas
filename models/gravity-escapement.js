@@ -29,6 +29,12 @@ import { triplet } from '../lib/assemblies/pendulum-rotors.js'
 export default model({
   refs: [309, 310, 311, 312],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '旋转 → 摆动'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '重力擒纵机构',
   type: '轮轴蓄能 → 摆臂交替释放',
   desc: '转轮轮流抬升两侧的加重臂。重力让它们落下，给摆杆补充能量。',

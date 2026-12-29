@@ -4,6 +4,7 @@ import { flow, pipe, pool, socket, vapor } from '../lib/flow.js'
 export default model({
   refs: [475, 476],
   cat: '气动',
+  facets: { motion: ['流体 → 流体'], purpose: ['泵送'], scene: ['供水与灌溉', '泵与压缩机'], also: ['水泵'] },
   title: '射流引水泵',
   type: '高速喷流 → 卷吸排水',
   desc: '喷嘴朝排出管喷气，把周围的水卷入混合流。吸水管中的流体不断补进来，泵体内部没有往复零件。',

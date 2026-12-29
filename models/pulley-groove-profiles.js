@@ -29,6 +29,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [255, 256, 257, 258, 259],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递'], scene: ['工业传动', '输送设备'] },
   title: '带轮槽型对照',
   type: '轮缘旋转 → 柔性传动',
   desc: '切换截面，再转到侧面观察。平带靠较宽的面传力，圆带则坐在弧槽或两侧斜面之间。',

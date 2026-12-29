@@ -26,6 +26,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [112],
   cat: '螺旋',
+  facets: { motion: ['直线 → 旋转'], purpose: ['换向', '切削与成形'], scene: ['手动工具', '木工'] },
   title: '推拉螺旋钻',
   type: '手部推拉 → 钻轴正反转',
   desc: '把手柄推下再提起。螺旋槽限制手柄与钻轴的相对位移，迫使钻轴交替旋转。',

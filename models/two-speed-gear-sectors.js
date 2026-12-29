@@ -21,6 +21,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [223],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['工业传动', '机床'] },
   title: '双层扇齿变速',
   type: '连续旋转 → 分段变速',
   desc: '两个不同半径的齿段分置前后平面。慢速段退出时，另一层的大齿段接替它。',

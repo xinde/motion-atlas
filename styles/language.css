@@ -74,11 +74,6 @@ html:lang(en) #adjust {
   gap: 5px;
   white-space: nowrap;
 }
-html:lang(en) #filters button {
-  min-height: 27px;
-  font-size: 12px;
-  padding: 0 8px;
-}
 html:lang(en) #knobs .field {
   line-height: 1.25;
 }

@@ -29,6 +29,12 @@ import { flow, visual, pool } from '../lib/flow.js'
 export default model({
   refs: [440],
   cat: '水泵',
+  facets: {
+    motion: ['流体 → 机械运动', '摆动 → 摆动'],
+    purpose: ['计数与测量'],
+    scene: ['供水与灌溉', '仪器仪表'],
+    also: ['量具'],
+  },
   title: '双斗翻转水表',
   type: '定量积水 → 交替倾倒',
   desc: '水先落进较高一侧的斗格。装到一定程度，重心移过支点，槽体翻向另一边，空斗随即移到进水口下。',

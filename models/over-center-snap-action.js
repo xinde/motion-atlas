@@ -42,6 +42,12 @@ function ballEnd(a) {
 export default model({
   refs: [64, 66, 67],
   cat: '间歇',
+  facets: {
+    motion: ['旋转 → 间歇'],
+    purpose: ['锁定与释放', '分度'],
+    scene: ['自动化', '钟表'],
+    also: ['齿轮'],
+  },
   title: '越心跳动机构',
   type: '蜗轮慢转 → 突跳停歇',
   desc: '蜗轮缓慢带动套筒。压簧或配重越过临界位置，套筒便向前跳转，在原地等待拨销追上。',

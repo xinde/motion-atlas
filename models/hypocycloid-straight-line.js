@@ -31,6 +31,12 @@ import { gear, annulus } from '../lib/gears.js'
 export default model({
   refs: [329],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['导向与支承', '往复驱动'],
+    scene: ['发动机', '泵与压缩机', '教学演示'],
+    also: ['齿轮', '轮系'],
+  },
   title: '内摆线直线机构',
   type: '行星滚动 → 精确直线',
   desc: '行星轮的直径正好是固定内齿圈的一半。选取节圆上的一点，它就沿着同一条直径来回移动。',

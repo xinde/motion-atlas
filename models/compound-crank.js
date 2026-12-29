@@ -26,6 +26,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [168, 169],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线', '曲线轨迹'],
+    purpose: ['行程调节', '往复驱动'],
+    scene: ['发动机', '教学演示'],
+  },
   title: '复合曲柄机构',
   type: '短曲柄回转 → 变力臂传动',
   desc: '中央定长曲柄驱动一根长杆，右端在直线上滑动，左端绕着主轴走近似椭圆的轨迹。',

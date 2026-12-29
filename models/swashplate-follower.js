@@ -30,6 +30,7 @@ import { bandFace } from '../lib/assemblies/cam-surfaces.js'
 export default model({
   refs: [95, 272],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线', '空间复合运动'], purpose: ['往复驱动'], scene: ['泵与压缩机', '发动机'] },
   title: '斜盘推杆机构',
   type: '空间旋转 → 轴向往复',
   desc: '推杆顶住倾斜的盘面。斜盘每转一圈，推杆经历一次上升和下降。',

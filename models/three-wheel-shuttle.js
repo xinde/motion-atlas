@@ -29,6 +29,7 @@ import {
 export default model({
   refs: [128],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化'] },
   title: '三拨轮往复框',
   type: '连续旋转 → 交替推移',
   desc: '三只拨轮轮流接触框架内侧的挡块，上方推向一侧，下方推回来。',

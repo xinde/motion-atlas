@@ -28,6 +28,12 @@ import { rail } from '../lib/linkage.js'
 export default model({
   refs: [417],
   cat: '空间运动',
+  facets: {
+    motion: ['旋转 → 直线', '空间复合运动'],
+    purpose: ['往复驱动'],
+    scene: ['泵与压缩机', '发动机'],
+    also: ['连杆'],
+  },
   title: '弯轴球铰滑块',
   type: '空间旋转 → 水平往复',
   desc: '上端球铰沿着空间圆周转动，下端球铰只能沿底座平移，两端之间始终保持固定距离。',

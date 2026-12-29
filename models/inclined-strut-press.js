@@ -28,6 +28,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [132],
   cat: '夹持',
+  facets: { motion: ['旋转 → 直线'], purpose: ['增力', '夹紧'], scene: ['金属加工', '机床'], also: ['连杆'] },
   title: '斜杆转盘压机',
   type: '短程回转 → 轴向压紧',
   desc: '两根斜杆夹在圆盘之间。转动上盘，斜杆逐渐立起，把下盘向下推。',

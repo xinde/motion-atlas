@@ -37,6 +37,12 @@ function clampStep(u, b) {
 export default model({
   refs: [84],
   cat: '棘轮',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 间歇'],
+    purpose: ['进给', '换向'],
+    scene: ['机床', '自动化'],
+    also: ['间歇'],
+  },
   title: '双排换向进给',
   type: '改变框高 → 左右进给',
   desc: '转动的拨头位于上下两排棘齿之间。调节齿框高度，可以让拨头接触上排、下排或完全脱开。',

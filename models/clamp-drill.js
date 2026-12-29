@@ -26,6 +26,12 @@ import { point } from '../lib/assemblies/drill-bit.js'
 export default model({
   refs: [379, 380],
   cat: '螺旋',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['进给', '夹紧', '切削与成形'],
+    scene: ['手动工具', '金属加工'],
+    also: ['夹持'],
+  },
   title: '夹架手摇钻',
   type: '手动回转 → 夹持进给',
   desc: '一套手柄转动钻轴，另一套手柄调节螺杆。切换进给端，观察由工作台上升或由钻轴下降实现的相对靠近。',

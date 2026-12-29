@@ -73,6 +73,12 @@ function compressor(g, x, h) {
 export default model({
   refs: [470, 472],
   cat: '气动',
+  facets: {
+    motion: ['流体 → 机械运动', '直线 → 直线'],
+    purpose: ['切削与成形', '往复驱动'],
+    scene: ['金属加工'],
+    also: ['活塞'],
+  },
   title: '直动锻锤',
   type: '活塞往复 → 抬锤打击',
   desc: '汽缸把锤头抬到上方，换向后锤头迅速落回砧面。切换气源，可观察独立压气泵与储气罐的布置。',

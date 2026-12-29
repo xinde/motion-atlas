@@ -21,6 +21,11 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [375],
   cat: '加工',
+  facets: {
+    motion: ['旋转 → 旋转', '空间复合运动'],
+    purpose: ['研磨与抛光', '动力传递'],
+    scene: ['农业机械', '工业传动'],
+  },
   title: '双轮辗磨机',
   type: '绕轴公转 → 辊轮自转',
   desc: '一根横轴带着两个重轮绕中心轴公转。两轮压在磨盘上，沿环形路线滚动。',

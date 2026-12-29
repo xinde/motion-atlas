@@ -27,6 +27,11 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [35],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 旋转', '旋转 → 直线'],
+    purpose: ['动力传递', '变速'],
+    scene: ['工业传动', '自动化'],
+  },
   title: '浮动小齿轮',
   type: '非圆轮旋转 → 滑移啮合',
   desc: '弹簧使小齿轮靠向非圆大轮。随着大轮半径改变，小齿轮轴沿槽左右移动。',

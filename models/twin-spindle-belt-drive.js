@@ -23,6 +23,7 @@ import { cord, routing } from '../lib/bands.js'
 export default model({
   refs: [243],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['机床'] },
   title: '一带双立轴',
   type: '水平轴 → 两根竖轴',
   desc: '同一根绳带绕过两边的立轴带轮，再经两只导轮下沉，包住中间的水平轴轮。',

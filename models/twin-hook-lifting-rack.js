@@ -35,6 +35,7 @@ import { sawrack } from '../lib/assemblies/pawl-drives.js'
 export default model({
   refs: [80, 271],
   cat: '棘轮',
+  facets: { motion: ['摆动 → 直线', '往复 → 步进'], purpose: ['升降', '单向传动'], scene: ['起重搬运'] },
   title: '双钩提拉齿条',
   type: '摆杆往复 → 逐齿上升',
   desc: '横杆两端各带一根交叉的拉钩。左右交替抬升，每次摆动将中间的齿条提升一格。',

@@ -23,6 +23,11 @@ function nudge(n) {
 export default model({
   refs: [113],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 直线', '摆动 → 直线', '直线 → 旋转'],
+    purpose: ['进给', '动力传递', '换向'],
+    scene: ['机床', '汽车', '自动化'],
+  },
   title: '齿轮齿条机构',
   type: '往复转动 → 直线往复',
   desc: '齿轮每转过一个齿，齿条就平移一个齿距。改变齿数可比较相同摆角下的行程。',

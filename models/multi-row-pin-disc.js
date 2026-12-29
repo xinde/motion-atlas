@@ -26,6 +26,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [208],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['工业传动', '机床'] },
   title: '多圈销齿变速盘',
   type: '换接销圈 → 分档变速',
   desc: '沿输出轴移动小齿轮，让它对准不同半径上的销钉。越向外，每圈经过的销钉越多。',

@@ -29,6 +29,12 @@ import { floorTurn } from '../lib/motion.js'
 export default model({
   refs: [63, 76],
   cat: '间歇',
+  facets: {
+    motion: ['旋转 → 间歇'],
+    purpose: ['计数与测量', '分度'],
+    scene: ['仪器仪表', '自动化'],
+    also: ['棘轮'],
+  },
   title: '拨钉跳齿计数器',
   type: '拨钉经过 → 棘轮步进',
   desc: '右盘上的拨钉依次抬起拨杆。拨钉离开后，回位机构使棘轮向前跳一齿。',

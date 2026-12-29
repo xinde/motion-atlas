@@ -26,6 +26,11 @@ import {
 export default model({
   refs: [393],
   cat: '加工',
+  facets: {
+    motion: ['旋转 → 旋转', '空间复合运动'],
+    purpose: ['研磨与抛光', '运动合成'],
+    scene: ['仪器仪表', '机床'],
+  },
   title: '偏心镜片抛光杯',
   type: '偏心回转 → 球面研磨',
   desc: '倾斜的抛光杯贴在球面上，既绕主轴公转，也能绕自身轴线自转。',

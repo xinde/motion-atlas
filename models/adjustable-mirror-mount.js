@@ -22,6 +22,12 @@ import {
 export default model({
   refs: [382],
   cat: '支承',
+  facets: {
+    motion: ['空间复合运动', '摆动 → 摆动'],
+    purpose: ['导向与支承'],
+    scene: ['日用器具', '仪器仪表'],
+    also: ['空间运动'],
+  },
   title: '可调镜架',
   type: '升降与转向 → 改变朝向',
   desc: '立柱可以伸缩和转动，上端的铰链还可以独立调节镜面俯仰。',

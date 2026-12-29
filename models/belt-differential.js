@@ -27,6 +27,12 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [61, 62],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['运动合成', '变速'],
+    scene: ['工业传动'],
+    also: ['齿轮', '带传动'],
+  },
   title: '差动带轮变速',
   type: '叠加转速 → 差动输出',
   desc: '一条带驱动行星架，另一条带可调节侧锥轮的转速。观察右半轴在加速和减速之间切换。',

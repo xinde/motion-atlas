@@ -26,6 +26,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [149, 150],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['配气与控流', '往复驱动'],
+    scene: ['发动机', '汽车'],
+    also: ['配气'],
+  },
   title: '多片凸轮配气',
   type: '连续旋转 → 分时升降',
   desc: '同轴的几片凸轮各有不同的相位或升程。比较两根推杆交替升降和单杆选择不同凸轮的效果。',

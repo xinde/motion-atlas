@@ -34,6 +34,11 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [47, 48, 52],
   cat: '离合',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['离合', '动力传递'],
+    scene: ['机床', '工业传动'],
+  },
   title: '滑移离合器',
   type: '轴向滑移 → 接合传动',
   desc: '转动输入轴，沿轴移动右盘，让左盘把转矩传给右盘。分离之后，输出轴停下。',

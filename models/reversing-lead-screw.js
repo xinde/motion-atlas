@@ -31,6 +31,7 @@ import { bandFace } from '../lib/assemblies/cam-surfaces.js'
 export default model({
   refs: [108],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '换向', '进给'], scene: ['纺织与缝纫', '机床'] },
   title: '交叉往复丝杠',
   type: '单向旋转 → 自动折返',
   desc: '圆柱表面有左右旋向相反的两道槽。拨销沿其中一条行走，到端部后换入另一条返回。',

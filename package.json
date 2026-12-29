@@ -4,12 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/catalog.mjs && vite",
+    "new:model": "node scripts/new-model.mjs",
+    "test:pilot": "node scripts/pilot.mjs",
+    "test:filters": "node scripts/test-filters.mjs",
     "catalog": "node scripts/catalog.mjs",
     "build": "node scripts/catalog.mjs && vite build --manifest --base=./ --outDir docs && node scripts/pwa.mjs && node scripts/release.mjs",
     "preview": "vite preview --outDir docs",
-    "lint": "oxlint lib models ui pwa scripts main.js parts.js viewer.js vite.config.js test.mjs",
-    "format": "prettier --write lib models ui pwa scripts main.js parts.js viewer.js vite.config.js test.mjs index.html styles style.css",
-    "test:catalog": "node scripts/catalog.mjs --check && node scripts/verify.mjs && node scripts/i18n.mjs",
+    "lint": "oxlint lib models templates ui pwa scripts main.js parts.js viewer.js vite.config.js test.mjs",
+    "format": "prettier --write lib models templates ui pwa scripts main.js parts.js viewer.js vite.config.js test.mjs index.html styles style.css",
+    "test:catalog": "node scripts/catalog.mjs --check && node scripts/verify.mjs && node scripts/i18n.mjs && node scripts/facets.mjs",
     "test:models": "node scripts/check.mjs --assets",
     "test:controls": "node scripts/controls.mjs --presets",
     "test:motion": "node scripts/continuity.mjs --all",
@@ -20,7 +23,7 @@
     "test:pwa": "node scripts/test-pwa.mjs",
     "test:browser": "node test.mjs",
     "test:language": "node scripts/test-language.mjs",
-    "test": "npm run lint && npm run test:catalog && npm run test:models && npm run test:controls && npm run test:motion && npm run test:joins -- --all",
+    "test": "npm run lint && npm run test:pilot && npm run test:catalog && npm run test:models && npm run test:controls && npm run test:motion && npm run test:joins -- --all",
     "thumbnails": "node scripts/browser.mjs --thumbs"
   },
   "dependencies": {

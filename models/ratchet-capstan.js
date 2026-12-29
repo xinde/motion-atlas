@@ -27,6 +27,12 @@ import { ratchet, ratchetPawl } from '../lib/ratchet.js'
 export default model({
   refs: [491],
   cat: '船舶',
+  facets: {
+    motion: ['旋转 → 旋转', '旋转 → 直线'],
+    purpose: ['单向传动', '制动与止逆', '升降'],
+    scene: ['船舶', '起重搬运'],
+    also: ['棘轮'],
+  },
   title: '止回绞盘',
   type: '水平推杆 → 绞缆',
   desc: '长杆带动立式绞盘收缆，底部棘爪在棘齿上逐齿越过。反向受力时，陡直的齿面能挡住棘爪。',

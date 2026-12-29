@@ -29,6 +29,12 @@ import { timber } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [190],
   cat: '夹持',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['增力', '夹紧'],
+    scene: ['机床', '手动工具'],
+    also: ['螺旋', '连杆'],
+  },
   title: '丝杠杠杆压板',
   type: '螺杆升降 → 反向压紧',
   desc: '拧动右侧螺杆，让它顶起压板的一端。压板绕支点摆动，另一端便压向工件。',

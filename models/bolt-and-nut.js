@@ -21,6 +21,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [102],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['连接与紧固'], scene: ['手动工具', '建筑与家具'] },
   title: '螺栓与螺母',
   type: '旋转运动 → 轴向移动',
   desc: '握住螺栓转动螺母。每旋转一圈，螺母沿轴向移动一个螺距。',

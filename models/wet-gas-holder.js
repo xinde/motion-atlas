@@ -29,6 +29,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [479, 480],
   cat: '气动',
+  facets: { motion: ['流体 → 机械运动', '状态变化 → 位移'], purpose: ['平衡与补偿'], scene: ['管道系统'] },
   title: '湿式储气柜',
   type: '进出气 → 钟罩升降',
   desc: '下面开口的钟罩浸在水槽里。进气时罩子升高，放气时下降。水面封住罩子下端，让容积可以改变。',

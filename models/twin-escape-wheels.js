@@ -25,6 +25,12 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [300, 301],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '双轮擒纵机构',
   type: '双轮相错 → 交替锁止',
   desc: '两枚擒纵轮安装在同一根轴上，轮齿错开半个齿距。下方的摆瓦交替放开前轮和后轮。',

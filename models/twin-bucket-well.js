@@ -6,6 +6,7 @@ import { pail } from '../lib/assemblies/well-bucket.js'
 export default model({
   refs: [458],
   cat: '起重',
+  facets: { motion: ['直线 → 直线'], purpose: ['升降', '换向'], scene: ['供水与灌溉'], also: ['滑轮'] },
   title: '双桶井架',
   type: '绳轮换向 → 双桶交替',
   desc: '两只吊桶各占长绳一端。提起满桶时空桶下沉，交换载荷后反向牵引。',

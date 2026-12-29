@@ -32,6 +32,7 @@ import { stud, rollerDrive } from '../lib/assemblies/mangle-gearing.js'
 export default model({
   refs: [119, 139, 394, 197, 198],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '换向'], scene: ['纺织与缝纫', '机床'] },
   title: '环形往复齿条',
   type: '连续旋转 → 往复平移',
   desc: '小轮沿上下两排齿交替行走，经过端部时绕到另一边。切换结构，观察哪个零件承担升降。',

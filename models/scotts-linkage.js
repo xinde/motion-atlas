@@ -27,6 +27,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [339],
   cat: '连杆',
+  facets: { motion: ['直线 → 直线'], purpose: ['换向', '导向与支承'], scene: ['发动机'] },
   title: '斯科特直线机构',
   type: '横向滑动 → 竖直运动',
   desc: '长杆的一端沿水平槽移动，中点由一根恰好半长的杆约束，另一端便沿竖直直线运动。',

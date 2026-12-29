@@ -24,6 +24,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [38],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['工业传动', '自动化'], also: ['连杆'] },
   title: '齿段连杆变速轮',
   type: '分段传动 → 周期变速',
   desc: '有齿区按固定速比啮合，转到无齿区后，连杆接替齿轮，改变输出角速度。',

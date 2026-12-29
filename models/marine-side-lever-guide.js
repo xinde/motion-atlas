@@ -23,6 +23,12 @@ import { follower } from '../lib/assemblies/piston-follower.js'
 export default model({
   refs: [332, 336],
   cat: '连杆',
+  facets: {
+    motion: ['摆动 → 直线'],
+    purpose: ['导向与支承', '往复驱动'],
+    scene: ['船舶', '发动机'],
+    also: ['活塞'],
+  },
   title: '侧杠杆船机导向',
   type: '侧梁摆动 → 活塞杆升降',
   desc: '下方长梁和上方等长的导向杆同步摆动。竖直连杆把上下一对铰点连在一起。',

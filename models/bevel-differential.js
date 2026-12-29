@@ -20,6 +20,12 @@ import { bevelAngle } from '../lib/bevel.js'
 export default model({
   refs: [503, 495],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['运动合成', '动力传递'],
+    scene: ['汽车', '工业传动'],
+    also: ['齿轮'],
+  },
   title: '锥齿差速器',
   type: '两轴转动 → 合成旋转',
   desc: '改变两边半轴的转速差，观察行星锥齿轮何时自转、何时只跟随行星架公转。',

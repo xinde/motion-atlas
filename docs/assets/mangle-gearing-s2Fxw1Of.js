@@ -1,1 +1,0 @@
-import{A as e,ct as t,dt as n,ot as r,rt as i,st as a}from"./solid-y0F3NXkW.js";import{n as o}from"./gears-CRDc0Fkq.js";function s(r,i,a,s=0,c=0){let l=t(r,s,c,0),u=o(l,0,0,0,i,a,n,{d:.32,add:.883,width:.18,window:0});return e(l,0,0,-.443,.715,.086),{p:l,wheel:u}}function c(e,t,n,o,s=-.376){a(e,i,t,n,s+.281,o*.361,.563,18),a(e,r,t,n,s+.57,o*.269,.017,14)}export{c as n,s as t};

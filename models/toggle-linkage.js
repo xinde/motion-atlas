@@ -31,6 +31,7 @@ import { connecting, Yguide } from '../lib/linkage.js'
 export default model({
   refs: [140, 164],
   cat: '连杆',
+  facets: { motion: ['摆动 → 直线'], purpose: ['增力', '夹紧'], scene: ['金属加工', '机床'], also: ['夹持'] },
   title: '肘节增力机构',
   type: '角位移 → 压杆推移',
   desc: '两根短杆像膝盖一样弯曲。将它们推向共线，压杆接近行程末端时移动得越来越慢。',

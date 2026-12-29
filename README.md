@@ -30,6 +30,14 @@ Open the [slider-crank](https://xinde.github.io/motion-atlas/#b92), pause playba
 | The effect of one tooth | [Ferguson’s paradox](https://xinde.github.io/motion-atlas/#b504) | Increase the axial spacing and compare the three markers. |
 | 25,000 input turns per output turn | [Planetary reduction drive](https://xinde.github.io/motion-atlas/#b507) | Change the tooth count of gear E from 61 to 60 or 62 and check the ratio and direction. |
 
+## Filter the library
+
+[Open All mechanisms](https://xinde.github.io/motion-atlas/?open=library) or press `/`. Filter by **mechanism type**, **motion conversion**, **function**, and **application**. On a phone, tap **Show … mechanisms** to return to the results.
+
+Try **Linkages** and **Cams** under type, then select **Rotary → linear**, **Reciprocation**, and **Engines**. Compare the [slider-crank](https://xinde.github.io/motion-atlas/#b92) with the [cam and follower](https://xinde.github.io/motion-atlas/#b85) to see how the same output can come from different assemblies.
+
+Selections in the same group include either option. Different groups must all match. Counts include the search term, saved or offline selection, and the other filters. Remove a tag or use **Clear all** to clear the four groups. Applications illustrate possible uses of the mechanism, including modern ones.
+
 ## Controls and sharing
 
 - To **find a model**, open **All mechanisms** or press `/`. Search by name, application, motion, or figure number, such as `slider-crank`, `曲柄滑块`, `rotary to linear`, or `092`. Use the `+` beside the figure number or **How it works** to switch between figures and their presets.
@@ -77,6 +85,9 @@ Open the address printed by Vite. Keep the development server running for thumbn
 
 | Command | Purpose |
 | --- | --- |
+| `npm run new:model -- my-mechanism` | Create a supplementary module from the [working template](templates/mechanism.js) with an unused ID. |
+| `npm run test:pilot` | Check the model interface, controls, motion and tags of ten sample mechanisms and the starter template. |
+| `npm run test:filters` | Test combination filters, counts, keyboard input, language changes and mobile layouts in Chromium. |
 | `npm run catalog` | Validate numbers, presets, and parameters. Regenerate the site index and figure table. |
 | `npm test` | Check code, translations, routes, kinematics, model geometry, controls, continuity, and connections. |
 | `npm run test:fit -- 92 --all --steps=120` | Sample moving surfaces for intersections in figure 92. |
@@ -99,7 +110,9 @@ GitHub Pages publishes `docs/` on the `main` branch. After editing a model, rege
 
 Use the source link in the [figure index](CATALOG.md) to find an existing model. Each file exports one `model({...})` definition with the reference numbers, bilingual notes, parameters, presets and motion. Put reusable subassemblies in [lib/assemblies/](lib/assemblies/). Keep the first reference number and parameter order stable so saved views continue to work.
 
-For a new mechanism, add a lowercase, hyphenated `.js` file directly in `models/`. Set its category in `cat`. For another view or configuration of an existing mechanism, add a preset to that file instead. Run `npm run catalog` to regenerate both indexes. You can target a single module by filename, for example `npm run test:fit -- slider-crank --all --steps=120`.
+To add a mechanism, run `npm run new:model -- my-mechanism` and customize the generated file in `models/`. Keep a single main category in `cat`. Put additional mechanism types in `facets.also` and set `facets.motion`, `facets.purpose` and `facets.scene` using the [bilingual filter vocabulary](locales/en/filters.json). For another view of an existing assembly, add a preset to that module.
+
+Run `npm run catalog` to regenerate both indexes. With the development server running, use `npm run thumbnails -- my-mechanism` to render its card. See the [contribution guide](CONTRIBUTING.md) for the checks to run before publishing.
 
 ## Sources
 

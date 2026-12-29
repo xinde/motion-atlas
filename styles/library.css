@@ -167,31 +167,11 @@ dialog:has(.gallery) #content {
   font-size: 15px;
   cursor: text;
 }
-#filters {
-  display: flex;
-  gap: 5px 6px;
-  flex-wrap: wrap;
-  margin: 14px 0 10px;
-}
-#filters button {
-  font-size: 13px;
-  color: #4f5865;
-  font-weight: 500;
-  border-radius: 7px;
-  padding: 0 10px;
-  min-height: 31px;
-  background: #f4f6f8;
-}
-#filters button[aria-pressed='true'] {
-  color: #c34708;
-  background: #fff0e6;
-}
 .summary {
   font-size: 13px;
   margin: 0 0 10px;
 }
 .gridScroll {
-  max-height: 52dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

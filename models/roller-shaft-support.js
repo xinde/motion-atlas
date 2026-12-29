@@ -19,6 +19,7 @@ import {
 export default model({
   refs: [250],
   cat: '支承',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['导向与支承'], scene: ['机床', '工业传动'], also: ['摩擦'] },
   title: '双滚轮托轴',
   type: '轴转动 → 滚动支承',
   desc: '两只支承轮托起上方的转轴。转轴旋转时，两个接触点都带动支承轮反转。',

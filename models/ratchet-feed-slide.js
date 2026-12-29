@@ -36,6 +36,12 @@ function acosPhase(t) {
 export default model({
   refs: [284],
   cat: '棘轮',
+  facets: {
+    motion: ['往复 → 步进', '旋转 → 间歇', '旋转 → 直线'],
+    purpose: ['进给', '分度'],
+    scene: ['机床', '自动化'],
+    also: ['间歇', '齿轮'],
+  },
   title: '棘轮送料滑台',
   type: '摆杆往复 → 逐步进给',
   desc: '曲柄牵动长摆杆。棘轮每前进一格，同轴小齿轮就把上方齿条推进一小段。',

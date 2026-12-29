@@ -31,6 +31,12 @@ import { flow } from '../lib/flow.js'
 export default model({
   refs: [468],
   cat: '水力',
+  facets: {
+    motion: ['摆动 → 摆动', '空间复合运动'],
+    purpose: ['导向与支承', '连接与紧固'],
+    scene: ['管道系统', '供水与灌溉'],
+    also: ['联轴器'],
+  },
   title: '铰接式输水管',
   type: '铰链转动 → 管线俯仰',
   desc: '相邻的两段硬管装在各自的刚性框架里。框架绕水平铰轴转动，球形接头允许两段管线改变夹角。',

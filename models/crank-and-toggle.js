@@ -29,6 +29,7 @@ import { crankDisk, connecting } from '../lib/linkage.js'
 export default model({
   refs: [156, 157, 137],
   cat: '连杆',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['换向', '往复驱动'], scene: ['机床', '发动机'] },
   title: '曲柄肘杆传动',
   type: '旋转运动 → 转向往复',
   desc: '摆动的肘杆将曲柄运动转向。切换长槽、定长连杆和偏心叉，观察摆幅与速度的变化。',

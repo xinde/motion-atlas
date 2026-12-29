@@ -33,6 +33,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [233, 239, 240],
   cat: '间歇',
+  facets: {
+    motion: ['触发 → 启停', '往复 → 步进'],
+    purpose: ['锁定与释放', '制动与止逆'],
+    scene: ['钟表', '起重搬运'],
+    also: ['棘轮'],
+  },
   title: '止动爪与轮齿',
   type: '抬爪释放 → 落爪锁定',
   desc: '两只止动件夹住销或轮齿，限制转动。抬起后轮子才能转到下一个位置。',

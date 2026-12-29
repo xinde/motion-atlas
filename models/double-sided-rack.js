@@ -28,6 +28,7 @@ import { gear, rack, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [114, 199, 115],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '换向'], scene: ['机床', '自动化'] },
   title: '双面齿条框',
   type: '齿轮转动 → 齿框往复',
   desc: '一对齿条刚性连接。缺齿轮交替驱动上下两侧，或者用两只相互啮合的齿轮共同推动齿框。',

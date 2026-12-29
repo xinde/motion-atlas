@@ -24,6 +24,7 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [269, 391],
   cat: '齿轮',
+  facets: { motion: ['直线 → 旋转'], purpose: ['动力传递', '单向传动'], scene: ['工业传动'] },
   title: '交替啮合齿条',
   type: '直线运动 → 分段转动',
   desc: '两段齿条依次接触小齿轮的不同侧面。改变相对位置，换向的时刻也会改变。',

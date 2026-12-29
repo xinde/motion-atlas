@@ -24,6 +24,12 @@ import {
 export default model({
   refs: [249],
   cat: '联轴器',
+  facets: {
+    motion: ['空间复合运动', '摆动 → 摆动'],
+    purpose: ['连接与紧固', '导向与支承'],
+    scene: ['管道系统'],
+    also: ['空间运动'],
+  },
   title: '球面管接头',
   type: '球面转动 → 多向偏摆',
   desc: '球芯被两侧座圈包住，连接管可以绕同一球心向不同方向倾斜。',

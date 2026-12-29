@@ -32,6 +32,12 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [334, 342],
   cat: '活塞',
+  facets: {
+    motion: ['摆动 → 直线', '机械运动 → 流体'],
+    purpose: ['泵送', '往复驱动'],
+    scene: ['泵与压缩机', '供水与灌溉'],
+    also: ['连杆', '水泵'],
+  },
   title: '弧头摇梁泵',
   type: '摇梁摆动 → 活塞升降',
   desc: '弧形端部随摇梁摆动，推动齿条或牵引吊链。活塞杆在整个行程中都沿竖直方向移动。',

@@ -26,6 +26,7 @@ import { pool, flow } from '../lib/flow.js'
 export default model({
   refs: [447],
   cat: '船舶',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['推进与操舵'], scene: ['船舶'] },
   title: '系缆横渡船',
   type: '水流 → 圆弧横渡',
   desc: '缆绳把船系在上游。改变船和水流之间的夹角，水流会把船推向另一岸，船始终沿以锚点为圆心的弧线移动。',

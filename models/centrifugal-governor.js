@@ -33,6 +33,12 @@ import { rate, spindle, collar } from '../lib/assemblies/governor-spindle.js'
 export default model({
   refs: [161, 162, 163],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['调速与稳速'],
+    scene: ['发动机', '工业传动'],
+    also: ['连杆'],
+  },
   title: '离心飞球调速器',
   type: '转速变化 → 套筒升降',
   desc: '把转速调高，飞球张开，连杆提起滑套。降低转速，滑套便回落。',

@@ -28,6 +28,7 @@ import { cam, roller } from '../lib/cam.js'
 export default model({
   refs: [117, 276],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化'] },
   title: '对置滚子凸轮',
   type: '凸轮转动 → 双向推移',
   desc: '两只滚子夹着凸轮，两侧的接触点一推一让，推动框架在导轨里往复移动。',

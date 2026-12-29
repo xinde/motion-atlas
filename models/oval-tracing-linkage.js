@@ -23,6 +23,7 @@ import { board, trace, pencil, ink } from '../lib/drawing.js'
 export default model({
   refs: [172],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'], also: ['连杆'] },
   title: '连杆卵形轨迹',
   type: '曲柄旋转 → 非对称曲线',
   desc: '曲柄带着连杆摆动，连杆另一端在水平导轨内滑动。取连杆中间的一点，就会得到一条卵形曲线。',

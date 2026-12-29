@@ -30,6 +30,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [460],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体', '摆动 → 摆动'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '农业机械'],
+    also: ['连杆'],
+  },
   title: '摇臂扬水斗',
   type: '摇臂摆动 → 舀水倾出',
   desc: '连杆向上提起长斗，使水从靠近支点的出口流出。把连杆换到摇臂上不同销孔，便能改变提起的幅度。',

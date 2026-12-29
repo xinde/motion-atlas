@@ -18,6 +18,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [231],
   cat: '连杆',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速', '动力传递'], scene: ['工业传动'] },
   title: '双曲柄拖杆机构',
   type: '整周输入 → 变速整周输出',
   desc: '两根曲柄都可以完整旋转，中间的拖杆在前后方向传递运动。',

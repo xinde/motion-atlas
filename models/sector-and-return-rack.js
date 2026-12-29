@@ -31,6 +31,12 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [81, 351],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 间歇'],
+    purpose: ['升降', '往复驱动'],
+    scene: ['自动化', '金属加工'],
+    also: ['间歇'],
+  },
   title: '缺齿轮回程齿条',
   type: '连续旋转 → 提升与释放',
   desc: '有齿的一段把齿条推起。进入缺齿区，齿条在弹簧或自重作用下迅速复位。',

@@ -29,6 +29,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [253],
   cat: '离合',
+  facets: {
+    motion: ['状态变化 → 位移', '触发 → 启停'],
+    purpose: ['制动与止逆', '锁定与释放'],
+    scene: ['起重搬运', '工业传动'],
+  },
   title: '离心止动钩',
   type: '转速升高 → 外伸制停',
   desc: '轮鼓正常转动时，挂钩收在里面。选择超速工况，挂钩向外伸出，遇到机架上的销后停下。',

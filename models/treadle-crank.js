@@ -30,6 +30,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [158, 401, 416],
   cat: '连杆',
+  facets: {
+    motion: ['摆动 → 旋转', '旋转 → 摆动'],
+    purpose: ['动力转换', '动力传递'],
+    scene: ['纺织与缝纫', '机床', '手动工具'],
+  },
   title: '踏板曲柄机构',
   type: '踏板摆动 ⇄ 飞轮回转',
   desc: '踏板绕右端摆动，连杆把它与上方轮盘的偏心销连起来。慢放观察连杆接近死点的位置。',

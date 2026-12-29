@@ -23,6 +23,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [275],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给', '减速'], scene: ['机床', '自动化'], also: ['齿轮'] },
   title: '蜗杆直线齿条',
   type: '螺旋转动 → 直线输出',
   desc: '把蜗轮展开成直齿条，螺纹的推进便直接带来平移。',

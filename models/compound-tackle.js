@@ -4,6 +4,7 @@ import { load, gantry, hanger, sheave, hand, lineCord, bowCord } from '../lib/ho
 export default model({
   refs: [19, 20, 21, 22],
   cat: '滑轮',
+  facets: { motion: ['直线 → 直线'], purpose: ['升降', '增力', '行程调节'], scene: ['起重搬运'] },
   title: '串级滑轮组',
   type: '多级绕绳 → 行程缩短',
   desc: '每一级绳端都连着另一级轮轴。改变绳头固定的位置，观察各级位移怎样累积。',

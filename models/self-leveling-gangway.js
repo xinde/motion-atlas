@@ -26,6 +26,7 @@ import {
 export default model({
   refs: [387],
   cat: '连杆',
+  facets: { motion: ['摆动 → 摆动'], purpose: ['导向与支承', '平衡与补偿'], scene: ['船舶', '建筑与家具'] },
   title: '自调平码头梯',
   type: '坡度变化 → 踏板保持水平',
   desc: '一侧码头固定，另一侧随潮位升降。每一级踏板的一端铰接在斜梁上，另一端由扶手连杆托住。',

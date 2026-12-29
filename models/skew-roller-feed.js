@@ -27,6 +27,11 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [365],
   cat: '摩擦',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['进给', '动力传递'],
+    scene: ['输送设备', '机床'],
+  },
   title: '斜辊送料',
   type: '对辊转动 → 螺旋进给',
   desc: '两只滚轮从两边夹住棒材。把辊轴斜过来，接触处的速度就有了沿棒材轴线的分量。',

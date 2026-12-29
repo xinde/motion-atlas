@@ -22,6 +22,12 @@ import { bandY } from '../lib/pumps.js'
 export default model({
   refs: [498, 501],
   cat: '量具',
+  facets: {
+    motion: ['状态变化 → 位移', '流体 → 流体'],
+    purpose: ['计数与测量'],
+    scene: ['仪器仪表', '管道系统'],
+    also: ['水力'],
+  },
   title: '液柱压力计',
   type: '压力差 → 液面高差',
   desc: '两臂相通，左侧液面下降多少，等截面的右侧就上升多少。两侧上方的压力差可以从液面高差读出。',

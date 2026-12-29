@@ -30,6 +30,14 @@
 | 齿数仅差一齿会发生什么 | [弗格森机械悖论](https://xinde.github.io/motion-atlas/#b504) | 增大轴向间距，比较三个标记的方向 |
 | 25,000 圈如何换来一圈 | [微差行星减速器](https://xinde.github.io/motion-atlas/#b507) | 把 E 从 61 齿改到 60 或 62 齿，观察速比和转向 |
 
+## 组合筛选
+
+[打开全部机构](https://xinde.github.io/motion-atlas/?open=library)或按 `/`，可以按**机构类型、运动转换、功能用途、应用场景**筛选。手机上选好条件后，点底部的“查看”按钮返回结果列表。
+
+试着在机构类型里同时勾选“连杆”和“凸轮”，再选择“旋转 → 直线”“往复驱动”和“发动机”。对比[曲柄滑块](https://xinde.github.io/motion-atlas/#b92)和[凸轮直动顶杆](https://xinde.github.io/motion-atlas/#b85)，观察两种结构如何产生相同形式的输出运动。
+
+同组条件满足任一项即可，不同组的条件需同时满足。选项旁的数量会计入搜索词、收藏或离线范围以及其他组的条件。点击已选标签可单独移除，也可点“清空筛选”重置四组条件。应用场景举例说明机构原理的典型用途，包含现代应用。
+
 ## 操作
 
 - 点击“全部机构”或按 `/` 搜索名称、用途、图号或运动转换，例如 `092`、`曲柄滑块`、`slider-crank`、`rotary to linear` 或 `旋转变直线`。点图号旁的 `+` 或“工作原理”可以切换原图及相关装配。
@@ -75,6 +83,9 @@ npm run dev
 
 | 命令 | 作用 |
 | --- | --- |
+| `npm run new:model -- my-mechanism` | 根据[可运行的模板](templates/mechanism.js)新建拓展示例，自动分配编号 |
+| `npm run test:pilot` | 验证 10 个代表机构和模板的接口、控件、运动与分类 |
+| `npm run test:filters` | 用浏览器检查组合筛选、数量、键盘操作、语言切换和手机布局 |
 | `npm run catalog` | 检查编号、预设和参数，更新目录索引与图号对照表 |
 | `npm test` | 运行静态检查、翻译覆盖检查、链接与运动学测试、装配检查、参数测试、角度连续性和连接检查 |
 | `npm run test:fit -- 92 --all --steps=120` | 对指定机构进行运动件表面相交检查 |
@@ -101,7 +112,9 @@ GitHub Pages 使用 `main` 分支的 `docs/` 目录。修改参数化模型后�
 
 从[图号索引](CATALOG.md)的“模块”列可直达对应源码。每个文件用 `model({...})` 定义图号、中英文说明、参数、预设和运动逻辑。将多个机构共用的装配放在 [lib/assemblies/](lib/assemblies/)。保留首个图号和参数顺序，确保旧的分享链接仍然有效。
 
-新增机构时，直接在 `models/` 中添加 `.js` 文件。文件名使用小写英文，单词间用连字符分隔，机构分类填在 `cat` 字段。同一机构的其他视角或装配方案可以在原文件中添加预设。运行 `npm run catalog` 更新两个索引。按文件名单独检查穿模可用 `npm run test:fit -- slider-crank --all --steps=120`。
+运行 `npm run new:model -- my-mechanism`，在生成的独立文件中修改装配和说明。`cat` 填写主分类，`facets.also` 可补充其他类型。按[双语筛选词表](locales/en/filters.json)填写 `facets.motion`、`facets.purpose` 和 `facets.scene`。同一机构的其他视角或装配方案可以在原文件中添加预设。
+
+运行 `npm run catalog` 更新两个索引。开发服务器运行时，用 `npm run thumbnails -- my-mechanism` 生成预览图。提交前请参阅[中文开发规范](ARCHITECTURE.md)或[英文开发指南](CONTRIBUTING.md)。
 
 ## 资料来源
 

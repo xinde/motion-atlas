@@ -33,6 +33,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [196, 201, 221, 222],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动', '变速'], scene: ['自动化', '机床'] },
   title: '非圆轮摆架',
   type: '旋转运动 → 变速摇摆',
   desc: '非圆轮在转动中改变啮合半径，迫使装在摇架上的轴朝两个方向移动。',

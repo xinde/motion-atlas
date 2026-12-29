@@ -4,6 +4,12 @@ import { anchorFrame } from '../lib/assemblies/anchor-frame.js'
 export default model({
   refs: [288, 289, 303, 238],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '锚式擒纵机构',
   type: '钟摆往复 → 逐齿释放',
   desc: '摆杆带动锚形叉左右摆动，两个爪尖交替放行轮齿。慢放时注意轮子在两次步进之间是否回退。',

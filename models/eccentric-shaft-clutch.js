@@ -25,6 +25,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [56],
   cat: '离合',
+  facets: {
+    motion: ['摆动 → 直线', '触发 → 启停', '旋转 → 旋转'],
+    purpose: ['离合'],
+    scene: ['机床', '工业传动'],
+    also: ['齿轮'],
+  },
   title: '偏心移轴离合',
   type: '摆动手柄 → 进退啮合',
   desc: '拨动手柄，轴承座沿着直槽移动，两只齿轮靠近或分开。',

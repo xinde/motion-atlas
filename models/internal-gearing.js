@@ -19,6 +19,7 @@ import { gear, annulus } from '../lib/gears.js'
 export default model({
   refs: [34],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['减速', '动力传递'], scene: ['工业传动'] },
   title: '内啮合齿轮',
   type: '旋转运动 → 同向旋转',
   desc: '小齿轮沿着大齿圈内侧咬合，两轮绕各自固定的轴同向旋转。',

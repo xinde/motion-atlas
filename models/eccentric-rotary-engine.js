@@ -32,6 +32,7 @@ import { apertures } from '../lib/assemblies/rotor-housing.js'
 export default model({
   refs: [425],
   cat: '活塞',
+  facets: { motion: ['流体 → 机械运动', '旋转 → 直线'], purpose: ['动力转换'], scene: ['发动机'] },
   title: '偏心圆盘转子机',
   type: '偏心旋转 → 腔体容积变化',
   desc: '偏心圆盘与缸壁的最近点绕轴移动。上方可升降的挡板把圆盘两边的空间隔成进气腔和排气腔。',

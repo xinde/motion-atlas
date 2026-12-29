@@ -27,6 +27,7 @@ import { housing, apertures } from '../lib/assemblies/rotor-housing.js'
 export default model({
   refs: [427],
   cat: '活塞',
+  facets: { motion: ['旋转 → 直线', '流体 → 机械运动'], purpose: ['动力转换'], scene: ['发动机'] },
   title: '偏轴径向滑片机',
   type: '偏轴回转 → 滑片伸缩',
   desc: '转子轴低于缸心。两片滑板穿过转子上的活动密封块，板端始终指向外壳的圆心。',

@@ -30,6 +30,12 @@ import { drum, passages } from '../lib/assemblies/pump-drum.js'
 export default model({
   refs: [456],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体', '旋转 → 直线'],
+    purpose: ['泵送'],
+    scene: ['泵与压缩机'],
+    also: ['凸轮'],
+  },
   title: '心形凸轮滑片泵',
   type: '凸轮约束 → 滑片推水',
   desc: '转鼓带着滑片转动，滑片内端的滚子沿固定凸轮滚动。每当滚子进入凹段，伸出的滑片就让开底部隔块。',

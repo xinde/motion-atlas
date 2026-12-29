@@ -38,6 +38,7 @@ import { sleeve } from '../lib/cylinder.js'
 export default model({
   refs: [473],
   cat: '气动',
+  facets: { motion: ['机械运动 → 流体'], purpose: ['泵送'], scene: ['泵与压缩机', '管道系统'] },
   title: '水封倒筒气泵',
   type: '筒体升降 → 吸气排气',
   desc: '内筒倒扣在水里，上升时吸气，下降时把空气从顶部排出。筒口始终在水面以下，水起到活动密封的作用。',

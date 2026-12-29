@@ -28,6 +28,7 @@ import {
 export default model({
   refs: [424],
   cat: '活塞',
+  facets: { motion: ['直线 → 旋转', '旋转 → 直线'], purpose: ['动力转换', '运动合成'], scene: ['发动机'] },
   title: '双向方活塞机构',
   type: '正交往复 → 圆周运动',
   desc: '外框只能左右走，内活塞只能在框里上下走。两个方向的位移合起来，刚好让销轴沿圆周运动。',

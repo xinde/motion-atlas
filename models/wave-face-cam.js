@@ -33,6 +33,7 @@ import { bandFace } from '../lib/assemblies/cam-surfaces.js'
 export default model({
   refs: [165],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动'], scene: ['自动化', '机床'] },
   title: '波形端面凸轮',
   type: '立轴旋转 → 摇臂升降',
   desc: '一圈起伏的波形端面推动杠杆一端，另一端驱动阀杆做直线运动。',

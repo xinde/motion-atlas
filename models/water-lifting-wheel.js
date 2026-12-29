@@ -30,6 +30,12 @@ import { wheel, vanes } from '../lib/runner.js'
 export default model({
   refs: [441, 442],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体', '流体 → 机械运动'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '农业机械'],
+    also: ['水轮'],
+  },
   title: '提水筒车',
   type: '水轮转动 → 循环提水',
   desc: '小桶在轮底浸入水中，升到高处再向水槽倾倒。切换装配，比较活动悬桶和固定水筒的姿态。',

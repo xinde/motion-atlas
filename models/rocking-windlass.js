@@ -31,6 +31,12 @@ import { routing, cord } from '../lib/bands.js'
 export default model({
   refs: [261],
   cat: '滑轮',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['升降', '往复驱动'],
+    scene: ['起重搬运'],
+    also: ['起重', '连杆'],
+  },
   title: '边摇边收绳机构',
   type: '往复提拉 → 逐次上升',
   desc: '卷筒一面收绳，一面通过曲柄让上方滑轮起落。重物每次落下的距离比提升距离短。',

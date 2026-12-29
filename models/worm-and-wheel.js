@@ -24,6 +24,12 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [31, 264, 202],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['换向', '减速'],
+    scene: ['工业传动', '起重搬运', '机床', '汽车'],
+    also: ['螺旋'],
+  },
   title: '蜗杆蜗轮',
   type: '旋转运动 → 交错轴减速',
   desc: '一根螺旋齿依次推过蜗轮的齿槽。切到双轮模式，观察只差一个齿的两只轮如何逐渐错开。',

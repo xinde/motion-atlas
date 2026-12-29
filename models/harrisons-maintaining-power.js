@@ -25,6 +25,12 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [321],
   cat: '钟表',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['动力传递', '计时', '单向传动'],
+    scene: ['钟表'],
+    also: ['棘轮'],
+  },
   title: '哈里森续力轮',
   type: '上链切换 → 发条补力',
   desc: '平时由重锤带动走时大轮。上链时止动爪扣住棘轮，夹在两轮之间的弹簧继续带动走时轮。',

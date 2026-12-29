@@ -27,6 +27,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [318],
   cat: '钟表',
+  facets: { motion: ['摆动 → 摆动'], purpose: ['计时', '调速与稳速'], scene: ['钟表'] },
   title: '游丝快慢针',
   type: '限位位置 → 振荡快慢',
   desc: '游丝内端跟着摆轴转，外端由快慢针限制。移动限位点，能改变参与振动的有效长度。',

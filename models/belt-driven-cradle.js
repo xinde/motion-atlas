@@ -29,6 +29,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [419],
   cat: '连杆',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动'], scene: ['日用器具'], also: ['带传动'] },
   title: '双带摇床机构',
   type: '曲柄回转 → 弧底摇摆',
   desc: '小轮的偏心销带动大轮来回摆，两根带子轮流牵拉两侧立柱，让弧底在底座上滚动。',

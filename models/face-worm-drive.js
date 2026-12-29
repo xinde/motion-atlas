@@ -22,6 +22,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [29],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['减速'], scene: ['仪器仪表', '工业传动'], also: ['螺旋'] },
   title: '端面螺旋蜗盘',
   type: '平面螺旋 → 逐齿转动',
   desc: '将蜗杆的螺纹展开在圆盘端面。平面螺旋转过一周，小齿轮刚好前进一齿。',

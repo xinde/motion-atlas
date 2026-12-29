@@ -1,19 +1,10 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-export const PI = Math.PI,
-  TAU = PI * 2,
-  { sin, cos, sqrt, atan2 } = Math
-const metal = (color, metalness = 0.78, roughness = 0.32) =>
-  new T.MeshStandardMaterial({ color, metalness, roughness })
-export const steel = metal(0xbcc5ce),
-  bright = metal(0xd3dae1, 0.929, 0.198),
-  dark = metal(0x404957, 0.71, 0.33),
-  iron = metal(0x717b86),
-  black = metal(0x1d242c, 0.55, 0.38),
-  orange = metal(0xff6305, 0.3, 0.289),
-  brass = metal(0xe9a253, 0.65, 0.28),
-  paint = metal(0x303943, 0.38, 0.42)
+import { PI, TAU, atan2 } from './lib/motion.js'
+import { black, bright, iron, paint } from './lib/materials.js'
+export { PI, TAU, cos, sin, sqrt, atan2 } from './lib/motion.js'
+export { black, steel, iron, bright, dark, orange, paint, brass } from './lib/materials.js'
 
 export function put(g, o, x = 0, y = 0, z = 0) {
   g.add(o)

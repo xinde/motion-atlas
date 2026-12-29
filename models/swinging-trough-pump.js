@@ -25,6 +25,11 @@ import { flow, pool } from '../lib/flow.js'
 export default model({
   refs: [461],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体', '摆动 → 摆动'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '农业机械'],
+  },
   title: '摆管逐级提水',
   type: '往复倾斜 → 逐级抬升',
   desc: '折返管架左右摆动，一次向左、一次向右。水被分段送到更高一级，转角处的小阀阻止它原路返回。',

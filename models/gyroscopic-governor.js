@@ -29,6 +29,12 @@ import { bevel, lateral, gearbox, bevelAngle } from '../lib/bevel.js'
 export default model({
   refs: [357],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '空间复合运动'],
+    purpose: ['调速与稳速'],
+    scene: ['发动机', '工业传动'],
+    also: ['空间运动'],
+  },
   title: '陀螺调速器',
   type: '转速变化 → 转子偏转',
   desc: '外架绕立轴旋转，小锥齿沿固定轮滚动，同时带动倾斜的飞轮自转。',

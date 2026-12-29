@@ -25,6 +25,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [346],
   cat: '活塞',
+  facets: {
+    motion: ['直线 → 旋转', '旋转 → 直线'],
+    purpose: ['动力转换', '往复驱动'],
+    scene: ['发动机'],
+    also: ['连杆'],
+  },
   title: '台式蒸汽机',
   type: '横头升降 ⇄ 双侧曲柄',
   desc: '气缸安装在台架上方，一对侧杆从横头两边绕过气缸，共同驱动下方曲轴。',

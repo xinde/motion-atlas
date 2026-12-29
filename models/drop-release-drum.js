@@ -34,6 +34,11 @@ import {
 export default model({
   refs: [86],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 间歇'],
+    purpose: ['升降', '泵送'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+  },
   title: '脱钩回落卷筒',
   type: '旋转运动 → 往复提水',
   desc: '驱动销带着卷筒收绳。到达止挡，挂钩松开，泵杆把卷筒拉回原位。',

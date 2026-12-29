@@ -24,6 +24,7 @@ import { Xguide } from '../lib/linkage.js'
 export default model({
   refs: [350],
   cat: '连杆',
+  facets: { motion: ['直线 → 直线'], purpose: ['导向与支承', '动力传递'], scene: ['机床', '自动化'] },
   title: '双槽摆杆平移',
   type: '导销移动 → 滑座横移',
   desc: '上端销固定，下端销沿直线走。摆杆中间的支点装在滑座上，因此滑座也会平移。',

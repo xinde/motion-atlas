@@ -4,6 +4,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [60],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速', '离合'], scene: ['机床', '工业传动'] },
   title: '双带快慢换挡',
   type: '横移皮带 → 两档转速',
   desc: '两条带分别落在空套轮和固定轮上。只有连到固定轮的那一条会驱动输出轴。',

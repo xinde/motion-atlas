@@ -23,6 +23,7 @@ import { bevel, lateral, gearbox } from '../lib/bevel.js'
 export default model({
   refs: [200],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['换向', '变速'], scene: ['工业传动', '机床'] },
   title: '斜置锥轮双速输出',
   type: '单轮输入 → 两档反转',
   desc: '输入轴略微倾斜，同一只锥齿轮便能同时啮合两只直径不同的锥齿轮。',

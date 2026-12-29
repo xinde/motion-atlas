@@ -21,6 +21,7 @@ import {
 export default model({
   refs: [386],
   cat: '连杆',
+  facets: { motion: ['摆动 → 摆动'], purpose: ['导向与支承'], scene: ['建筑与家具', '日用器具'] },
   title: '折叠藏书梯',
   type: '横档转动 → 梯架收拢',
   desc: '横档两端用销铰接在梯梁上。提起一边，所有横档一起转动，两根梁就逐渐靠近。',

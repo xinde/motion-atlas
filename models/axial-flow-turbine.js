@@ -25,6 +25,7 @@ import { cascade } from '../lib/runner.js'
 export default model({
   refs: [436],
   cat: '水轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能'] },
   title: '轴流式水轮机',
   type: '轴向过流 → 立轴旋转',
   desc: '水先通过静止导叶，接着推动下排转轮。两层叶片的倾斜方向不同，水流沿轴线排出。',

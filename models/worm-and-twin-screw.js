@@ -25,6 +25,12 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [151],
   cat: '螺旋',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['减速', '夹紧', '进给'],
+    scene: ['机床', '手动工具'],
+    also: ['齿轮', '夹持'],
+  },
   title: '蜗轮双向丝杠',
   type: '蜗杆减速 → 对称开合',
   desc: '蜗杆驱动中间蜗轮，左右旋向相反的两段丝杠同时带动螺母靠拢或分开。',

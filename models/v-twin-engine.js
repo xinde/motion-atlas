@@ -29,6 +29,12 @@ import {
 export default model({
   refs: [],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 直线', '直线 → 旋转'],
+    purpose: ['往复驱动', '动力转换'],
+    scene: ['发动机', '汽车', '泵与压缩机'],
+    also: ['连杆'],
+  },
   title: 'V 型双缸机构',
   type: '旋转运动 → 双路往复',
   desc: '共用一个曲柄销的两根连杆，推动两个活塞沿不同轴线往复运动。',

@@ -26,6 +26,7 @@ import { rotate } from '../lib/motion.js'
 export default model({
   refs: [88],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度', '锁定与释放'], scene: ['自动化'], also: ['凸轮'] },
   title: '偏心双挡块机构',
   type: '匀速旋转 → 半圈分度',
   desc: '两根相对的挡销轮流接受偏心拨轮驱动。每次接力后，挡盘停下，等下一圈的拨动。',

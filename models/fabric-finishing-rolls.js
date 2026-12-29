@@ -22,6 +22,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [383],
   cat: '加工',
+  facets: { motion: ['旋转 → 旋转', '旋转 → 直线'], purpose: ['进给', '张紧'], scene: ['纺织与缝纫'] },
   title: '织物整理辊',
   type: '放卷 → 整理与收卷',
   desc: '布从一卷送到另一卷，中间的工作辊与布面接触。改变中间辊的表面和转速，比较相对运动。',

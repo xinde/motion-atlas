@@ -23,6 +23,7 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [260],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给', '运动合成', '行程调节'], scene: ['机床', '仪器仪表'] },
   title: '转动螺母差动进给',
   type: '两路转速 → 轴向微移',
   desc: '同一根轴上的两只小轮分别驱动螺杆和螺母。它们的转速不同，螺杆才会沿轴移动。',

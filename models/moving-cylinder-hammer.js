@@ -28,6 +28,12 @@ import { anvil, hammer } from '../lib/assemblies/power-hammers.js'
 export default model({
   refs: [471],
   cat: '气动',
+  facets: {
+    motion: ['旋转 → 直线', '流体 → 机械运动'],
+    purpose: ['切削与成形', '往复驱动'],
+    scene: ['金属加工'],
+    also: ['连杆', '活塞'],
+  },
   title: '活动缸空气锤',
   type: '曲柄回转 → 迟滞锤击',
   desc: '曲柄先带动缸体，缸内空气像弹簧一样传力。活塞随缸运动，却又能相对缸体继续下行。',

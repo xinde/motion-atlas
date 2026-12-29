@@ -24,6 +24,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [195, 207],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['进给', '减速'], scene: ['机床', '输送设备'], also: ['齿轮'] },
   title: '蜗杆双辊送料',
   type: '单轴旋转 → 双辊对转',
   desc: '一根轴带动两只蜗轮反向旋转，使两个送料辊相向的表面沿同一方向移动。',

@@ -22,6 +22,12 @@ import {
 export default model({
   refs: [409],
   cat: '量具',
+  facets: {
+    motion: ['摆动 → 摆动'],
+    purpose: ['行程调节', '计数与测量'],
+    scene: ['测绘制图', '手动工具'],
+    also: ['绘图'],
+  },
   title: '比例规',
   type: '双臂开合 → 尺寸缩放',
   desc: '调整两腿交点的位置，可以让上下两对针尖以固定比例张开。',

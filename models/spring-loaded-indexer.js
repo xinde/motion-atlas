@@ -32,6 +32,7 @@ import { toothCount } from '../lib/assemblies/pawl-drives.js'
 export default model({
   refs: [73],
   cat: '棘轮',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['单向传动', '分度'], scene: ['自动化'], also: ['间歇'] },
   title: '压簧单圈拨齿',
   type: '连续旋转 → 单齿步进',
   desc: '随盘转动的棘爪经过固定簧片时被压向轮齿，离开后弹起，棘轮停止。',

@@ -25,6 +25,12 @@ import { flow } from '../lib/flow.js'
 export default model({
   refs: [429],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 旋转', '机械运动 → 流体'],
+    purpose: ['泵送', '动力传递'],
+    scene: ['泵与压缩机', '发动机'],
+    also: ['齿轮'],
+  },
   title: '双椭圆转子机',
   type: '双转子反转 → 逐腔输送',
   desc: '上方进入的介质沿缸壁分成两路，由两只互相啮合的非圆转子带向下方。两轮瞬时转速不断变化。',

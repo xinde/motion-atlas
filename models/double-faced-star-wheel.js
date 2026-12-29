@@ -33,6 +33,7 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [54, 371],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['换向', '往复驱动'], scene: ['机床', '工业传动'] },
   title: '双面换向星轮',
   type: '连续旋转 → 往复旋转',
   desc: '横轴小齿轮在轮盘两侧交替啮合。到达开口处，它绕过末端销齿，从正面转到背面。',

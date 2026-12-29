@@ -21,6 +21,11 @@ import { crankDisk, connecting } from '../lib/linkage.js'
 export default model({
   refs: [175],
   cat: '连杆',
+  facets: {
+    motion: ['直线 → 旋转', '旋转 → 直线'],
+    purpose: ['增速', '往复驱动'],
+    scene: ['发动机', '工业传动'],
+  },
   title: '一程一转曲柄',
   type: '直线往复 ⇄ 倍频旋转',
   desc: '滑道偏在曲柄一侧。每次连杆到达水平极限，就转到另一边，一次完整往复对应两圈曲柄。',

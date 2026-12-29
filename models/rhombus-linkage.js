@@ -24,6 +24,7 @@ import { Xguide, connecting } from '../lib/linkage.js'
 export default model({
   refs: [273],
   cat: '连杆',
+  facets: { motion: ['直线 → 直线'], purpose: ['换向', '行程调节'], scene: ['起重搬运', '自动化'] },
   title: '菱形换向机构',
   type: '水平合拢 → 竖直分离',
   desc: '左右两根杆同时向内推，四边形的上下顶点便向外分开。',

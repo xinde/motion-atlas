@@ -37,6 +37,12 @@ function tank(g, x, y, r) {
 export default model({
   refs: [450, 451],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体'],
+    purpose: ['泵送'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+    also: ['活塞'],
+  },
   title: '单作用压水泵',
   type: '活塞下行 → 压水',
   desc: '实心活塞抬起时从底部吸水，下降时把水压进侧面的管路。出水阀阻止水倒流。',

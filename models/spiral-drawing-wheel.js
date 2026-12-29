@@ -22,6 +22,7 @@ import { screw } from '../lib/helix.js'
 export default model({
   refs: [384],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'] },
   title: '转轮螺线仪',
   type: '绕心转动 → 螺旋轨迹',
   desc: '转动螺杆臂，接触图板的小轮便会滚动，同时沿螺杆移动。离圆心越远，每圈前进越多。',

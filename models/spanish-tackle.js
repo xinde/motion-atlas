@@ -20,6 +20,7 @@ import { load, gantry, hanger, sheave, hand, lineCord, bowCord } from '../lib/ho
 export default model({
   refs: [16, 17],
   cat: '滑轮',
+  facets: { motion: ['直线 → 直线'], purpose: ['升降', '增力'], scene: ['起重搬运', '船舶'] },
   title: '西班牙滑车',
   type: '两根牵引绳 → 复合起重',
   desc: '一根绳移动中间的滑轮，另一根绳从这个滑轮绕过。两只动滑轮的升降方向相反。',

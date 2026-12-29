@@ -22,6 +22,12 @@ import { sheave, load } from '../lib/hoist.js'
 export default model({
   refs: [320],
   cat: '钟表',
+  facets: {
+    motion: ['直线 → 旋转', '旋转 → 直线'],
+    purpose: ['动力传递', '计时'],
+    scene: ['钟表'],
+    also: ['滑轮'],
+  },
   title: '环绳续力装置',
   type: '收绳上链 → 保持驱动',
   desc: '闭合绳绕过两只上轮和两只吊重滑轮。收绳时一边升起，另一边下移，走时轮仍受牵引。',

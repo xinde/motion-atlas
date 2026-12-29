@@ -4,6 +4,7 @@ import { liftPair } from '../lib/assemblies/cam-lift.js'
 export default model({
   refs: [130],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['切削与成形', '增力'], scene: ['金属加工'], also: ['连杆'] },
   title: '凸轮杠杆剪',
   type: '连续旋转 → 钳口开合',
   desc: '转盘抬起杠杆长臂，支点另一侧的上刃随之下降。',

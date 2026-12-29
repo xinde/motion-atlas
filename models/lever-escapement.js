@@ -32,6 +32,12 @@ import { balance } from '../lib/assemblies/watch-balance.js'
 export default model({
   refs: [296, 314, 396],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '杠杆式手表擒纵',
   type: '摆轮振荡 → 交替放行',
   desc: '摆轮上的圆盘钉进入叉口，让擒纵叉来回摆动，叉上的两只爪轮流锁住齿轮。',

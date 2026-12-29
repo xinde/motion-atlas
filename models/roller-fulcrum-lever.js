@@ -4,6 +4,7 @@ import { crankDisk, connecting } from '../lib/linkage.js'
 export default model({
   refs: [268],
   cat: '连杆',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动', '行程调节'], scene: ['机床', '自动化'] },
   title: '滚轮支点摆杆',
   type: '曲柄转动 → 起伏与滑移',
   desc: '长杆一端跟着曲柄销转，另一端搭在固定滚轮上，沿支点同时滑动和摆动。',

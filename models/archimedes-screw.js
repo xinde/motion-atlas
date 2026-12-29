@@ -31,6 +31,12 @@ import { vanes } from '../lib/runner.js'
 export default model({
   refs: [443],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '农业机械'],
+    also: ['螺旋'],
+  },
   title: '阿基米德螺旋泵',
   type: '斜轴旋转 → 沿轴提水',
   desc: '水流推动低处的叶轮，带着整根斜筒转动。被螺旋隔开的水团留在各自的低处，逐圈向上移动。',

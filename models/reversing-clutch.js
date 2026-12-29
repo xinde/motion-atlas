@@ -32,6 +32,12 @@ import { trio, bearing } from '../lib/transmission.js'
 export default model({
   refs: [53, 87],
   cat: '离合',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['离合', '换向'],
+    scene: ['机床', '工业传动'],
+    also: ['齿轮'],
+  },
   title: '双向离合器',
   type: '单向输入 → 可逆旋转',
   desc: '中间的滑套沿轴向左右移动，分别和转向相反的两只锥齿轮接合。',

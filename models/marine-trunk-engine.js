@@ -28,6 +28,12 @@ import { sleeve } from '../lib/cylinder.js'
 export default model({
   refs: [421],
   cat: '活塞',
+  facets: {
+    motion: ['直线 → 旋转', '旋转 → 直线'],
+    purpose: ['动力转换', '往复驱动'],
+    scene: ['船舶', '发动机'],
+    also: ['连杆'],
+  },
   title: '筒形活塞船机',
   type: '直线往复 → 旋转',
   desc: '宽大的空心活塞筒从缸盖中伸出，连杆可以在筒内摆动。这样就把连杆下铰点放进了气缸。',

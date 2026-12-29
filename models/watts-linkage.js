@@ -25,6 +25,7 @@ import { follower } from '../lib/assemblies/piston-follower.js'
 export default model({
   refs: [337, 343, 338, 335, 333],
   cat: '连杆',
+  facets: { motion: ['摆动 → 直线'], purpose: ['导向与支承', '往复驱动'], scene: ['发动机', '汽车'] },
   title: '瓦特近似直线机构',
   type: '摇梁摆动 → 近似直线',
   desc: '两根长杆各绕自己的固定轴摆动。它们之间的短连杆在中点附近描出接近直线的轨迹。',

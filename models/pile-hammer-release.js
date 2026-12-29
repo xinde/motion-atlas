@@ -26,6 +26,12 @@ import { phase } from '../lib/motion.js'
 export default model({
   refs: [251],
   cat: '间歇',
+  facets: {
+    motion: ['直线 → 直线', '触发 → 启停'],
+    purpose: ['升降', '锁定与释放'],
+    scene: ['建筑与家具', '起重搬运'],
+    also: ['起重'],
+  },
   title: '打桩机脱钩',
   type: '提升 → 自动释放',
   desc: '两爪托住锤头上方的横销。到达上方限位位置后，抓钩张开，重锤沿导轨下落。',

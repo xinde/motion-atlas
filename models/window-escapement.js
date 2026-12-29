@@ -25,6 +25,12 @@ import { triplet } from '../lib/assemblies/pendulum-rotors.js'
 export default model({
   refs: [305, 306, 307],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '开窗摆板擒纵',
   type: '钟摆摆动 → 分次转动',
   desc: '轮臂或偏心销在摆板的开口中转动。摆板每次通过中间位置，转轮便向前走一步。',

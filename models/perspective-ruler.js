@@ -24,6 +24,7 @@ import { board, trace, tickMarks } from '../lib/drawing.js'
 export default model({
   refs: [408],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制', '导向与支承'], scene: ['测绘制图'] },
   title: '透视会聚尺',
   type: '双销导向 → 远点会聚',
   desc: '两个支脚分别沿固定销滑动。拖动相位，观察长尺的延长线怎样始终指向同一个远处的点。',

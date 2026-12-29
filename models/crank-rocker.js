@@ -18,6 +18,7 @@ import {
 export default model({
   refs: [],
   cat: '连杆',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动'], scene: ['汽车', '日用器具', '自动化'] },
   title: '曲柄摇杆机构',
   type: '旋转运动 → 往复摆动',
   desc: '短曲柄做整周旋转，中间连杆牵动另一端的摇杆来回摆动。',

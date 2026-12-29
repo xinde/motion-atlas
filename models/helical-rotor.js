@@ -23,6 +23,7 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [484],
   cat: '风轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能'] },
   title: '螺旋翼转鼓',
   type: '轴向来流 → 旋转',
   desc: '在圆筒外绕上一圈连续的螺旋翼，沿轴向流动的空气或水便能给转鼓施加切向力。',

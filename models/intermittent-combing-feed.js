@@ -31,6 +31,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [217, 218],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 间歇', '旋转 → 摆动'],
+    purpose: ['进给', '换向'],
+    scene: ['纺织与缝纫'],
+    also: ['间歇'],
+  },
   title: '精梳机间歇送辊',
   type: '凸轮往复 → 退回与进给',
   desc: '心形槽驱动摆杆。送辊先后退三分之一圈，再前进三分之二圈，随后停下等待下一次送入。',

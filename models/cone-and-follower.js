@@ -32,6 +32,7 @@ import { screw } from '../lib/helix.js'
 export default model({
   refs: [262, 263, 265],
   cat: '摩擦',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['机床', '工业传动'] },
   title: '锥面随动变速',
   type: '锥轮转动 → 滚轮变速',
   desc: '锥面各处的半径不同。移动滚轮或使锥面随丝杠前进，都能改变接触位置。',

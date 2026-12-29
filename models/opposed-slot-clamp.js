@@ -27,6 +27,12 @@ import {
 export default model({
   refs: [252],
   cat: '连杆',
+  facets: {
+    motion: ['直线 → 直线'],
+    purpose: ['夹紧', '导向与支承'],
+    scene: ['机床', '自动化'],
+    also: ['夹持'],
+  },
   title: '对称斜槽夹持',
   type: '竖直输入 → 同步开合',
   desc: '升降一对斜槽，两只滚子就会沿着水平导槽相向或背向滑动。',

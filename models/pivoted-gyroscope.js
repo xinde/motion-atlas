@@ -24,6 +24,7 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [355],
   cat: '空间运动',
+  facets: { motion: ['空间复合运动'], purpose: ['导向与支承', '平衡与补偿'], scene: ['教学演示', '仪器仪表'] },
   title: '单点支承陀螺',
   type: '转子自转 → 绕支点进动',
   desc: '转子绕自己的轴高速转动，悬伸的支架同时绕竖轴缓慢转向。两种旋转可以从不同视角分开观察。',

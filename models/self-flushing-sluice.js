@@ -29,6 +29,11 @@ import { flow, visual } from '../lib/flow.js'
 export default model({
   refs: [463],
   cat: '水力',
+  facets: {
+    motion: ['流体 → 机械运动', '触发 → 启停'],
+    purpose: ['配气与控流', '锁定与释放'],
+    scene: ['供水与灌溉'],
+  },
   title: '双扇自动冲沙闸',
   type: '水位升高 → 闸门联动',
   desc: '水位升高，上扇闸门向下游倾倒，底端同时把下扇闸门推向上游。靠近河床的开口由此增大。',

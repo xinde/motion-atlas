@@ -35,6 +35,7 @@ import {
 export default model({
   refs: [],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化', '日用器具'] },
   title: '偏心凸轮机构',
   type: '旋转运动 → 直线升降',
   desc: '圆盘绕偏离圆心的轴旋转。滚子沿盘面起伏，推动顶杆在轴套中升降。',

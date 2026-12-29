@@ -32,6 +32,11 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [82],
   cat: '棘轮',
+  facets: {
+    motion: ['摆动 → 旋转', '往复 → 步进'],
+    purpose: ['单向传动', '动力转换'],
+    scene: ['手动工具', '工业传动'],
+  },
   title: '交替踏板棘轮',
   type: '双踏板 → 单向旋转',
   desc: '两块踏板通过绳轮相连，踩下一侧，另一侧就回升。两根拉杆交替驱动棘轮。',

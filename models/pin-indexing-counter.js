@@ -41,6 +41,7 @@ import { floorTurn } from '../lib/motion.js'
 export default model({
   refs: [65, 70, 71],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['计数与测量', '分度'], scene: ['仪器仪表', '自动化'] },
   title: '拨销分度计数器',
   type: '连续旋转 → 逐格计数',
   desc: '主动盘每转一周，拨销推过一根圆柱销。止动件在两次拨动之间限制计数盘的位置。',

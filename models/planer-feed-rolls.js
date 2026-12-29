@@ -5,6 +5,7 @@ import { wood } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [388],
   cat: '加工',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给'], scene: ['木工', '机床'], also: ['摩擦'] },
   title: '刨床夹辊送料',
   type: '双辊反转 → 板材平移',
   desc: '下辊支承工件，上方的齿形辊带动板材前进。上下辊反向旋转，接触面的速度方向相同。',

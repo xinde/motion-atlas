@@ -26,6 +26,12 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [360, 390],
   cat: '棘轮',
+  facets: {
+    motion: ['摆动 → 旋转', '往复 → 步进'],
+    purpose: ['单向传动', '动力传递'],
+    scene: ['工业传动', '手动工具'],
+    also: ['滑轮'],
+  },
   title: '摇梁绳轮传动',
   type: '往复输入 → 单向转动',
   desc: '摇梁两端收放绳索，绳轮随之往复摆转。棘爪只在推进方向带动输出轮。',

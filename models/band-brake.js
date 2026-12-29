@@ -24,6 +24,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [242],
   cat: '摩擦',
+  facets: { motion: ['摆动 → 直线', '触发 → 启停'], purpose: ['制动与止逆'], scene: ['起重搬运', '工业传动'] },
   title: '带式制动器',
   type: '杠杆下压 → 抱紧轮缘',
   desc: '向下压手柄，带子的自由端被拉向固定端，包围鼓轮的带子收紧。',

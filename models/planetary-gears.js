@@ -28,6 +28,12 @@ import { gear, annulus, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [505, 412],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['减速', '变速', '运动合成', '动力传递', '增速'],
+    scene: ['汽车', '工业传动', '起重搬运'],
+    also: ['轮系'],
+  },
   title: '行星齿轮机构',
   type: '旋转运动 → 公转与自转',
   desc: '中心的太阳轮、外围的内齿圈和带着行星轮的转臂，三者中固定一个就能确定速比。',

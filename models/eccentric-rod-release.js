@@ -26,6 +26,12 @@ import { crankDisk, connecting, Xguide } from '../lib/linkage.js'
 export default model({
   refs: [179, 186, 187, 188, 189],
   cat: '配气',
+  facets: {
+    motion: ['旋转 → 直线', '触发 → 启停'],
+    purpose: ['配气与控流', '离合', '锁定与释放'],
+    scene: ['发动机'],
+    also: ['凸轮'],
+  },
   title: '偏心杆脱扣机构',
   type: '偏心轮回转 → 阀杆离合',
   desc: '带槽的偏心杆放下后，短槽带动阀销往复。提起挂钩，销离开槽口，阀杆停下。',

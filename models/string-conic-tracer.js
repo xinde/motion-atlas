@@ -23,6 +23,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [405, 406],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'] },
   title: '绳规圆锥曲线',
   type: '约束距离 → 曲线轨迹',
   desc: '绷紧的绳和直尺共同限制笔尖。选择定焦点或准线，看它画出两类不同的曲线。',

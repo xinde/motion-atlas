@@ -75,6 +75,11 @@ export function indexAngle(t, n) {
 export default model({
   refs: [68, 212, 215, 69, 241],
   cat: '间歇',
+  facets: {
+    motion: ['旋转 → 间歇'],
+    purpose: ['分度', '锁定与释放'],
+    scene: ['自动化', '机床', '钟表', '仪器仪表'],
+  },
   title: '槽轮机构',
   type: '连续旋转 → 间歇旋转',
   desc: '拨销进入径向槽，带动槽轮转过一格。销离开后，锁止弧挡住槽轮，防止它继续转动。',

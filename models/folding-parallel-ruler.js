@@ -21,6 +21,7 @@ import { board, tickMarks } from '../lib/drawing.js'
 export default model({
   refs: [349],
   cat: '绘图',
+  facets: { motion: ['直线 → 直线'], purpose: ['导向与支承', '轨迹绘制'], scene: ['测绘制图'], also: ['连杆'] },
   title: '折臂平行尺',
   type: '中杆平移 → 平行开合',
   desc: '上下两条尺分别连到中间杆。推动中杆，两侧折臂一起开合，尺边保持平行。',

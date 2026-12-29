@@ -26,6 +26,12 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [127, 283],
   cat: '齿轮',
+  facets: {
+    motion: ['摆动 → 直线', '机械运动 → 流体'],
+    purpose: ['泵送', '往复驱动'],
+    scene: ['泵与压缩机', '手动工具'],
+    also: ['活塞', '气动'],
+  },
   title: '双齿条气泵',
   type: '手柄摆动 → 双活塞往复',
   desc: '两条齿条夹着同一只齿轮。一边活塞上升，另一边就下降。',

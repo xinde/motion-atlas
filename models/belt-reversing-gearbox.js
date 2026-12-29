@@ -23,6 +23,12 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [7],
   cat: '带传动',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['换向', '离合'],
+    scene: ['机床', '工业传动'],
+    also: ['齿轮'],
+  },
   title: '移带换向箱',
   type: '移动皮带 → 正停反转',
   desc: '把皮带拨到左轮、中轮或右轮，观察立轴的转向。中轮空套在轴上，只随带转动。',

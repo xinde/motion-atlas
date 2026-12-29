@@ -21,6 +21,7 @@ import { turnwheel, bow, winding, line } from '../lib/assemblies/belt-routing.js
 export default model({
   refs: [11],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '机床'] },
   title: '扭转带传动',
   type: '旋转运动 → 直角换向',
   desc: '带轮轴线相互垂直，两段带在拉直的过程中分别扭转，省去了中间导轮。',

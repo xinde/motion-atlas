@@ -24,6 +24,12 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [361],
   cat: '离合',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['离合', '动力传递'],
+    scene: ['机床', '工业传动'],
+    also: ['带传动'],
+  },
   title: '带轮拨销离合',
   type: '横移带轮 → 动力通断',
   desc: '横向移动下带轮，把轮侧的拨销推到轴上拨销的路径内，两根销相抵才会传力。',

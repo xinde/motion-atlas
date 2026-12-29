@@ -26,6 +26,11 @@ import { rate, spindle } from '../lib/assemblies/governor-spindle.js'
 export default model({
   refs: [170],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['调速与稳速', '配气与控流'],
+    scene: ['发动机'],
+  },
   title: '交叉臂调速器',
   type: '飞球张开 → 阀杆抬升',
   desc: '两根摆臂交叉伸到枢轴上方，经短连杆牵动调节阀杆。',

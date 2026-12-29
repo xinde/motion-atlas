@@ -31,6 +31,12 @@ const wood = mat(0xb77c4c, 0.14, 0.527)
 export default model({
   refs: [385],
   cat: '连杆',
+  facets: {
+    motion: ['摆动 → 直线', '直线 → 摆动'],
+    purpose: ['平衡与补偿', '往复驱动'],
+    scene: ['建筑与家具', '日用器具'],
+    also: ['滑轮'],
+  },
   title: '重锤闭门机构',
   type: '开门转动 → 配重升降',
   desc: '开门时，两端的铰点靠近，中间关节连着配重上升。关门时，配重落下，推动两端分开。',

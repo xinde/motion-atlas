@@ -25,6 +25,7 @@ import { wheel, vanes } from '../lib/runner.js'
 export default model({
   refs: [434, 435],
   cat: '水轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能'] },
   title: '径流式水轮机',
   type: '径向导流 → 转轮旋转',
   desc: '一圈导叶固定，另一圈随轴转动。水从内向外流叫外流式，从外向内流叫内流式。',

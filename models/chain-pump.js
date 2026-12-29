@@ -26,6 +26,12 @@ import { routing, cord } from '../lib/bands.js'
 export default model({
   refs: [462],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体', '旋转 → 直线'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '农业机械'],
+    also: ['带传动'],
+  },
   title: '链式盘泵',
   type: '环链循环 → 连续提水',
   desc: '链上的圆盘从右侧进入提升管。每两块圆盘之间留着一段水柱，到管口后水流向旁边，圆盘继续绕过上轮。',

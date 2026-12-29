@@ -1,5 +1,10 @@
 export const $ = s => document.querySelector(s)
 const icons = {
+  mechanism:
+    '<circle cx="12" cy="12" r="3"/><path d="m9 3 .5-1h5l.6 2.5 2 1.2 2.5-.6 2.5 4.2-1.9 1.8v2l1.9 1.7-2.5 4.3-2.5-.7-2 1.2-.6 2.4h-5l-.6-2.4-2-1.2-2.5.7-2.5-4.3 1.9-1.7v-2L1.9 9.3 4.4 5l2.5.7 2-1.2Z"/>',
+  motion: '<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  industry: '<path d="M3 20V4h4l1 9 6-5v5l7-5v12H3ZM7 17h1m3 0h1m3 0h1"/>',
   globe: '<circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   offline:

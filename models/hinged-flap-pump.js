@@ -28,6 +28,7 @@ import { drum, passages } from '../lib/assemblies/pump-drum.js'
 export default model({
   refs: [455],
   cat: '水泵',
+  facets: { motion: ['机械运动 → 流体', '旋转 → 摆动'], purpose: ['泵送'], scene: ['泵与压缩机'] },
   title: '铰接翻板回转泵',
   type: '回转 → 翻板开合',
   desc: '两片弧形翻板沿着外壳内壁推水。经过右下方的固定挡块前，翻板向内折起，让开挡块后再展开。',

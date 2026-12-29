@@ -33,6 +33,7 @@ import { balancedWheel } from '../lib/assemblies/flywheel.js'
 export default model({
   refs: [93, 279],
   cat: '连杆',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['发动机', '泵与压缩机', '自动化'] },
   title: '苏格兰轭',
   type: '旋转运动 → 简谐往复',
   desc: '曲柄销在长槽内上下滑动，只有水平方向的位移传递给滑架。',

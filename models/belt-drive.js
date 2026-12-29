@@ -18,6 +18,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [1, 2],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '机床', '输送设备'] },
   title: '带传动机构',
   type: '旋转运动 → 带轮旋转',
   desc: '带轮靠张紧的皮带传递动力。切换平带与交叉带，观察从动轮转向。',

@@ -26,6 +26,7 @@ import { gear, annulus } from '../lib/gears.js'
 export default model({
   refs: [120],
   cat: '夹持',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['夹紧', '增力'], scene: ['手动工具', '机床'], also: ['齿轮'] },
   title: '内外齿夹钳',
   type: '转动输入 → 双向夹紧',
   desc: '两只小齿轮同轴转动。一只驱动外齿，另一只驱动内齿，使两片钳口同时向内或向外摆动。',

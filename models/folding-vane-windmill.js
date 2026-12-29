@@ -23,6 +23,7 @@ import { wheel } from '../lib/runner.js'
 export default model({
   refs: [486],
   cat: '风轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能'] },
   title: '变向翼立轴风车',
   type: '风翼收展 → 立轴旋转',
   desc: '每块风翼既跟着立轴公转，又能在端部转向。做功半圈把宽面迎向风，回程半圈转成窄边。',

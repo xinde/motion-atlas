@@ -24,6 +24,7 @@ import {
 export default model({
   refs: [485],
   cat: '风轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能', '农业机械'] },
   title: '水平轴风车',
   type: '迎风 → 横轴转动',
   desc: '风沿轮轴吹来，带有安装角的翼面受到切向推力。所有叶片的安装方向相同，力矩汇集到同一根轴上。',

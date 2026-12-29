@@ -28,6 +28,12 @@ import { timber } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [174, 180],
   cat: '夹持',
+  facets: {
+    motion: ['直线 → 摆动', '触发 → 启停'],
+    purpose: ['夹紧', '锁定与释放'],
+    scene: ['木工', '机床'],
+    also: ['凸轮'],
+  },
   title: '偏心工作台夹具',
   type: '工件进给 → 偏心夹紧',
   desc: '推入板材，偏心夹头转到开口更小的位置。换成单侧夹头，可以和固定靠山一起使用。',

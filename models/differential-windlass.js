@@ -31,6 +31,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [129, 352],
   cat: '滑轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['升降', '增力'], scene: ['起重搬运'] },
   title: '差动绞盘',
   type: '同轴卷绕 → 缓慢提升',
   desc: '同轴的两只卷筒一收一放。只有收放长度之差会用来提起下方动滑轮。',

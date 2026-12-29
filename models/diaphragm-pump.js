@@ -26,6 +26,7 @@ import { foundation, intake } from '../lib/assemblies/pump-inlet.js'
 export default model({
   refs: [454],
   cat: '水泵',
+  facets: { motion: ['机械运动 → 流体'], purpose: ['泵送'], scene: ['供水与灌溉', '泵与压缩机'] },
   title: '隔膜压水泵',
   type: '柔性变形 → 吸水排水',
   desc: '圆形隔膜的边缘固定，中心随推杆上下起伏。膜片把驱动件隔在水腔外，腔内体积改变时两只阀门交替打开。',

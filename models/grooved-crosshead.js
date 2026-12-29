@@ -22,6 +22,12 @@ import { groovedDisk } from '../lib/cam.js'
 export default model({
   refs: [146, 354],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['往复驱动', '行程调节'],
+    scene: ['自动化', '发动机'],
+    also: ['凸轮'],
+  },
   title: '闭槽横头机构',
   type: '旋转运动 → 直线往复',
   desc: '曲柄销在封闭的槽里循环移动，槽形决定滑框上升和下降时的速度。',

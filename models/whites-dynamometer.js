@@ -25,6 +25,12 @@ import { load } from '../lib/hoist.js'
 export default model({
   refs: [372],
   cat: '量具',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 旋转'],
+    purpose: ['计数与测量', '运动合成'],
+    scene: ['仪器仪表', '发动机'],
+    also: ['轮系'],
+  },
   title: '怀特差动测功器',
   type: '传递转矩 → 框架反力',
   desc: '四只锥齿轮装在同一环架中。固定环架，输入轴会带动输出轴反向旋转，松开后框架也可以转动。',

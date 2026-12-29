@@ -24,6 +24,7 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [123],
   cat: '齿轮',
+  facets: { motion: ['直线 → 旋转'], purpose: ['单向传动', '动力传递'], scene: ['工业传动', '发动机'] },
   title: '双扇齿换向轮系',
   type: '齿条往复 → 连续旋转',
   desc: '两侧各有一只半周齿轮，它们先后接过上下运动的齿条。后方的中间齿轮始终朝同一方向旋转。',

@@ -33,6 +33,12 @@ import { rotate } from '../lib/motion.js'
 export default model({
   refs: [98, 281],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 摆动', '摆动 → 摆动'],
+    purpose: ['往复驱动', '变速'],
+    scene: ['自动化'],
+    also: ['连杆'],
+  },
   title: '闭槽摇杆机构',
   type: '连续旋转 → 变速摆动',
   desc: '滚销在闭合曲槽里运动。让曲槽跟着圆盘转，或让曲槽跟着摇杆摆，观察两种约束。',

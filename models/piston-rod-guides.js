@@ -28,6 +28,12 @@ import { connecting, crankDisk } from '../lib/linkage.js'
 export default model({
   refs: [326, 327, 330, 331],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 直线', '直线 → 旋转'],
+    purpose: ['导向与支承', '往复驱动'],
+    scene: ['发动机'],
+    also: ['连杆'],
+  },
   title: '活塞杆直线导向',
   type: '曲柄回转 → 垂直往复',
   desc: '活塞杆必须沿缸筒轴线移动。切换导向方式，比较滑块、滚轮、叉形杆和横槽各自承担的运动。',

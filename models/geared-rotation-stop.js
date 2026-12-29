@@ -25,6 +25,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [213, 214],
   cat: '间歇',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['锁定与释放'],
+    scene: ['钟表', '仪器仪表'],
+    also: ['齿轮'],
+  },
   title: '齿轮限圈器',
   type: '多圈输入 → 转角限位',
   desc: '两只齿轮上的挡销起初错开。齿数相差很小，转过多圈以后，挡销才会再次接近。',

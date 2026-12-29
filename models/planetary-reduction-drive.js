@@ -34,6 +34,12 @@ export function slowRatio(e, f, k, h, a, c) {
 export default model({
   refs: [507],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['减速', '运动合成'],
+    scene: ['工业传动', '仪器仪表'],
+    also: ['齿轮'],
+  },
   title: '微差行星减速器',
   type: '行星架回转 → 极慢输出',
   desc: '行星架每转一圈，两根套筒都会以极小的角度反向转动。再用一对小锥轮驱动大锥轮，得到肉眼很难察觉的慢速输出。',

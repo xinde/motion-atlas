@@ -26,6 +26,11 @@ import { connecting, crankDisk } from '../lib/linkage.js'
 export default model({
   refs: [145],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 摆动', '摆动 → 旋转'],
+    purpose: ['往复驱动', '动力传递'],
+    scene: ['发动机', '泵与压缩机'],
+  },
   title: '移动支点摇梁',
   type: '曲柄旋转 ⇄ 摇梁摆动',
   desc: '连杆的一端在曲柄上，另一端装在可水平移动的支座上。中间铰点带动上方摇梁。',

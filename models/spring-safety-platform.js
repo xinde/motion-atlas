@@ -29,6 +29,12 @@ import { phase } from '../lib/motion.js'
 export default model({
   refs: [278],
   cat: '间歇',
+  facets: {
+    motion: ['触发 → 启停'],
+    purpose: ['锁定与释放', '制动与止逆'],
+    scene: ['起重搬运', '建筑与家具'],
+    also: ['起重'],
+  },
   title: '弹簧止落平台',
   type: '吊绳失张 → 两侧锁止',
   desc: '吊绳张紧时，两只爪缩在平台内。模拟吊绳失去张力，止动爪向两侧伸出，顶住齿条。',

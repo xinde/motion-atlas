@@ -28,6 +28,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [37],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['工业传动'] },
   title: '锥面螺旋销轮',
   type: '匀速旋转 → 渐变转速',
   desc: '右轮上的销沿锥面螺旋排列，每只销在不同的高度接触左轮的长齿。',

@@ -25,6 +25,12 @@ import { blade, wood } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [378],
   cat: '加工',
+  facets: {
+    motion: ['摆动 → 直线'],
+    purpose: ['切削与成形', '往复驱动'],
+    scene: ['木工', '手动工具'],
+    also: ['连杆'],
+  },
   title: '摆动式横锯',
   type: '摆杆运动 → 锯片往复',
   desc: '两根吊杆让锯框近似水平地来回移动，靠摆动反复锯过下方工件。',

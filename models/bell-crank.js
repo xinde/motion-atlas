@@ -25,6 +25,7 @@ import { load, sheave } from '../lib/hoist.js'
 export default model({
   refs: [126],
   cat: '连杆',
+  facets: { motion: ['直线 → 直线', '摆动 → 摆动'], purpose: ['换向', '行程调节'], scene: ['发动机', '机床'] },
   title: '直角杠杆',
   type: '竖向牵引 → 横向拉动',
   desc: '绕同一支点转动的两个杠杆臂互成直角。调节其中一臂的长度，比较两端的位移。',

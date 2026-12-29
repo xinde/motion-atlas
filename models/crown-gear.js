@@ -30,6 +30,7 @@ import { gearbox, lateral } from '../lib/bevel.js'
 export default model({
   refs: [26, 219],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['换向', '动力传递', '变速'], scene: ['工业传动', '机床'] },
   title: '冠齿轮传动',
   type: '端面啮合 → 直角旋转',
   desc: '轮齿竖立在圆盘端面，与横向的小齿轮啮合。改变轴心偏移量，观察输出转速的变化。',

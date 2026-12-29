@@ -24,6 +24,7 @@ import { groovedDisk } from '../lib/cam.js'
 export default model({
   refs: [148],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动', '换向'], scene: ['自动化', '机床'], also: ['凸轮'] },
   title: '齿轮槽盘摇柄',
   type: '齿轮回转 → 摇柄摆动',
   desc: '小齿轮带动大盘，曲槽牵引摇柄端部的滚子。摇柄在有限的角度内来回运动。',

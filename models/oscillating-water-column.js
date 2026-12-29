@@ -22,6 +22,7 @@ import { flow, visual, pipe, socket } from '../lib/flow.js'
 export default model({
   refs: [445, 446],
   cat: '水泵',
+  facets: { motion: ['流体 → 流体'], purpose: ['往复驱动'], scene: ['供水与灌溉', '教学演示'], also: ['水力'] },
   title: '振荡水柱',
   type: '连续落水 → 水位起伏',
   desc: '下管中的圆盘把水冲向四周。水锥逐渐堆高，暂时阻碍上管出水，水位随之上升，水锥散开时又回落。',

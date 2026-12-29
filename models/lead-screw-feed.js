@@ -27,6 +27,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [103, 285],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给', '导向与支承'], scene: ['机床', '金属加工'] },
   title: '丝杠进给',
   type: '手轮旋转 → 直线进给',
   desc: '丝杠只能转动，螺母被导轨限制旋转，于是沿着丝杠前后移动。',

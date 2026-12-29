@@ -29,6 +29,11 @@ import { flow } from '../lib/flow.js'
 export default model({
   refs: [478],
   cat: '配气',
+  facets: {
+    motion: ['状态变化 → 位移', '触发 → 启停'],
+    purpose: ['配气与控流'],
+    scene: ['管道系统', '发动机'],
+  },
   title: '管胀式疏水阀',
   type: '管长变化 → 出口开闭',
   desc: '固定端不动，受热的长管朝塞头伸长，直到端口关闭。冷凝水使管子缩短，水便从球腔下方排走。',

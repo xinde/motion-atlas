@@ -1,0 +1,399 @@
+/* The existing native dialog keeps search and filters in view while results scroll. */
+dialog[open]:has(.gallery) {
+  display: flex;
+  flex-direction: column;
+  height: min(90dvh, 810px);
+  max-width: 96vw;
+}
+dialog:has(.gallery) .dialogHead {
+  flex: none;
+}
+dialog:has(.gallery) #content {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+dialog:has(.gallery) :is(.query, .summary, #filters) {
+  flex: none;
+}
+dialog:has(.gallery) .gridScroll {
+  flex: 1;
+  min-height: 0;
+}
+#filters,
+#filterOptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#filters {
+  margin: 12px 0;
+}
+#filters .shortLabel {
+  display: none;
+}
+#filters span {
+  min-width: 0;
+}
+#filterOptions span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#filters button {
+  gap: 8px;
+  justify-content: flex-start;
+  color: #424b56;
+  background: #fff;
+  border: 1px solid #dce1e7;
+  border-radius: 8px;
+  padding: 6px 12px;
+  line-height: 1.25;
+  min-height: 42px;
+  text-align: left;
+}
+#filters button svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+#filters button svg:last-child {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+}
+#filters [aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+#filters b:empty {
+  display: none;
+}
+#filters b {
+  border-radius: 6px;
+  background: #c34607;
+  color: white;
+  min-width: 18px;
+  font: 600 11px/18px var(--mono);
+  text-align: center;
+  padding: 0 3px;
+}
+#filters button.applied,
+#filters button[aria-expanded='true'] {
+  background: #fff4ec;
+  color: #ad3d06;
+  border-color: #ffbd91;
+}
+#filters button[aria-expanded='true'] {
+  border-color: var(--orange);
+}
+#filterPanel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  min-height: 0;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+#filterOptions {
+  min-height: 0;
+  max-height: min(30dvh, 250px);
+  gap: 4px;
+  padding: 7px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#filterOptions button {
+  min-height: 36px;
+  padding: 6px 9px;
+  line-height: 1.35;
+  font-size: 13px;
+  text-align: left;
+  color: #424b56;
+  justify-content: flex-start;
+}
+#filterOptions button[aria-pressed='true'] {
+  background: #fff0e5;
+  color: #a83803;
+}
+#filterOptions button:disabled {
+  opacity: 0.52;
+}
+#filterOptions i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #aab4c0;
+  border-radius: 4px;
+  color: transparent;
+}
+#filterOptions i svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.5;
+}
+#filterOptions [aria-pressed='true'] i {
+  border-color: #c34708;
+  background: #c34708;
+  color: white;
+}
+#filterOptions small {
+  font: 12px var(--mono);
+  color: var(--gray);
+  margin-left: auto;
+}
+#filterOptions [aria-pressed='true'] small {
+  color: inherit;
+}
+.filterFooter,
+#activeFilters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.filterFooter {
+  flex: none;
+  padding: 7px 13px;
+  border-top: 1px solid #e6eaf0;
+  background: #f7f8fa;
+}
+#clearGroup,
+#clearFilters {
+  font-size: 13px;
+  color: var(--gray);
+  white-space: nowrap;
+  flex: none;
+}
+#showResults {
+  min-height: 34px;
+  background: #bd4308;
+  color: white;
+  font-size: 13px;
+  padding: 0 15px;
+}
+#activeFilters {
+  flex: none;
+  margin-bottom: 8px;
+}
+#chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 3px;
+  max-height: min(15dvh, 102px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#chosen button {
+  padding: 4px 8px;
+  color: #a63a05;
+  background: #fff1e7;
+  font-size: 13px;
+  min-height: 28px;
+  text-align: left;
+  line-height: 1.35;
+}
+#chosen button svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+#result {
+  font-variant-numeric: tabular-nums;
+}
+#filterOptions button:focus-visible,
+#chosen button:focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  #filters button:hover {
+    border-color: var(--orange);
+  }
+  #filterOptions button:enabled:hover {
+    background: #f1f3f6;
+  }
+  #filterOptions button[aria-pressed='true']:hover,
+  #chosen button:hover {
+    background: #ffe1cd;
+  }
+  #clearGroup:enabled:hover,
+  #clearFilters:hover {
+    color: #b13c04;
+  }
+  #showResults:hover {
+    background: #a93a04;
+  }
+}
+@media (max-width: 975px) {
+  #filters button {
+    gap: 6px;
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  #filterOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #filters .shortLabel {
+    display: inline;
+  }
+  #filters .longLabel {
+    display: none;
+  }
+}
+@media (max-width: 720px), (max-height: 610px) {
+  dialog[open]:has(.gallery) {
+    height: 92dvh;
+    max-height: 94dvh;
+  }
+  #filters {
+    margin: 9px 0;
+    gap: 6px;
+  }
+  #filters button {
+    min-height: 42px;
+  }
+  #filterOptions button {
+    min-height: 44px;
+  }
+  #filterPanel {
+    flex: 1;
+    margin-bottom: 0;
+  }
+  #filterOptions {
+    max-height: none;
+    flex: 1;
+    align-content: start;
+  }
+  .filterFooter {
+    padding: 7px 10px;
+  }
+  #showResults,
+  #clearGroup,
+  #clearFilters {
+    min-height: 40px;
+  }
+  #chosen button {
+    min-height: 34px;
+  }
+  #content:has(#filterPanel:not([hidden])) :is(.gridScroll, .summary) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  #filters,
+  #filterOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #filterOptions {
+    padding: 5px;
+    gap: 3px;
+  }
+  #filterOptions button {
+    padding: 5px 6px;
+    gap: 6px;
+  }
+  #activeFilters {
+    gap: 6px;
+  }
+  #clearFilters {
+    position: absolute;
+    right: 56px;
+    top: 8px;
+    color: #ad3d06;
+  }
+  #clearGroup,
+  #clearFilters,
+  #showResults {
+    font-size: 12px;
+  }
+  #chosen {
+    max-height: 82px;
+  }
+  html:lang(en) #filters button {
+    padding: 5px 7px;
+  }
+  html:lang(en) #filterOptions button {
+    font-size: 12.5px;
+  }
+  #order {
+    min-height: 34px;
+  }
+}
+@media (max-width: 390px) {
+  html:lang(en) #filterOptions:not([data-axis='kind']) {
+    grid-template-columns: 1fr;
+  }
+  #filters button {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  #filters b {
+    min-width: 16px;
+    line-height: 16px;
+  }
+  #showResults {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 350px) {
+  #filters button svg:first-child {
+    display: none;
+  }
+  #chosen button {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+@media (min-width: 540px) and (max-height: 540px) {
+  #filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 6px 0;
+  }
+  #filters button {
+    min-height: 36px;
+    font-size: 12px;
+    gap: 4px;
+    padding: 3px 6px;
+  }
+  #filters button svg:first-child {
+    display: none;
+  }
+  #filterOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #filterOptions button {
+    min-height: 38px;
+  }
+  .filterFooter {
+    padding: 3px 10px;
+  }
+  #showResults,
+  #clearGroup,
+  #clearFilters {
+    min-height: 34px;
+  }
+  #chosen {
+    max-height: 40px;
+  }
+  #clearFilters {
+    top: 9px;
+    right: 58px;
+    position: absolute;
+    color: #ad3d06;
+  }
+  #activeFilters {
+    margin-bottom: 2px;
+  }
+  #content:has(#filterPanel:not([hidden])) .query {
+    display: none;
+  }
+  #order {
+    min-height: 30px;
+  }
+}

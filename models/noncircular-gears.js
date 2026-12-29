@@ -4,6 +4,7 @@ import { lobed, centerline } from '../lib/pitch.js'
 export default model({
   refs: [30, 33],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['机床', '自动化'] },
   title: '非圆齿轮传动',
   type: '匀速旋转 → 周期变速',
   desc: '齿轮中心距保持不变，接触位置却会向两边移动。从动轮周期性地加速再减速。',

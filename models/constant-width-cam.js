@@ -24,6 +24,7 @@ import { cam, support, lifterStand } from '../lib/cam.js'
 export default model({
   refs: [91, 135],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化'] },
   title: '等宽三角凸轮',
   type: '连续转动 → 直线往复',
   desc: '三段圆弧围成的三角形夹在两块平板之间。改变转轴位置，观察滑框的行程和停留。',

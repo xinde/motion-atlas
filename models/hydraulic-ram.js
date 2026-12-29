@@ -29,6 +29,12 @@ import { pool, flow, visual, pipe, socket } from '../lib/flow.js'
 export default model({
   refs: [444],
   cat: '水泵',
+  facets: {
+    motion: ['流体 → 流体'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+    also: ['水力'],
+  },
   title: '水锤泵',
   type: '低水头来流 → 脉动提水',
   desc: '泄水阀突然关闭，来水的惯性使管内压力升高，顶开输水阀。少量水进入空气室后被持续压向上方。',

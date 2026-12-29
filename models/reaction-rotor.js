@@ -26,6 +26,7 @@ import { flow, pool, socket, bubbles, vapor } from '../lib/flow.js'
 export default model({
   refs: [438, 474],
   cat: '水轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能', '教学演示'] },
   title: '反作用式转子',
   type: '切向喷流 → 反向旋转',
   desc: '弯管末端沿切向喷出介质，喷管和中心转子便向相反方向转动。水力反击器和汽转球利用了同一原理。',

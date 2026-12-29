@@ -20,6 +20,12 @@ import { fanCase, flap } from '../lib/assemblies/valve-chambers.js'
 export default model({
   refs: [423],
   cat: '活塞',
+  facets: {
+    motion: ['摆动 → 旋转', '流体 → 机械运动'],
+    purpose: ['动力转换', '运动合成'],
+    scene: ['发动机'],
+    also: ['连杆'],
+  },
   title: '双扇缸共曲柄机',
   type: '两组摆动 → 旋转',
   desc: '两只扇形活塞各有自己的支点，连杆却都接在同一个曲柄销上。两边的极限位置出现在不同角度。',

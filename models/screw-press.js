@@ -24,6 +24,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [105],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['增力', '切削与成形'], scene: ['金属加工'] },
   title: '螺旋冲压机',
   type: '横杆旋转 → 压头升降',
   desc: '横杆和螺杆一起旋转。螺母固定在机架上，螺杆只能一边转一边带着压头升降。',

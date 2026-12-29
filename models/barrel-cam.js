@@ -33,6 +33,7 @@ import { bandFace } from '../lib/assemblies/cam-surfaces.js'
 export default model({
   refs: [106, 107, 167, 362],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '进给'], scene: ['自动化', '机床', '纺织与缝纫'] },
   title: '圆柱槽凸轮',
   type: '圆柱旋转 → 轴向往复',
   desc: '销头嵌入鼓轮外圆上的闭合槽。随着鼓轮转动，槽的左右起伏让推杆沿轴移动。',

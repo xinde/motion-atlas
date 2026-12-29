@@ -25,6 +25,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [328],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['导向与支承', '往复驱动'],
+    scene: ['发动机'],
+    also: ['齿轮', '连杆'],
+  },
   title: '卡特赖特双轮导向',
   type: '两轮反转 → 直线往复',
   desc: '两只相同的齿轮带着等长曲柄镜像转动。两侧连杆同时拉住横头，不用侧向导轨也能保持居中。',

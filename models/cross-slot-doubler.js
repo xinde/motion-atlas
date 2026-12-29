@@ -28,6 +28,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [348],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['增速', '往复驱动'],
+    scene: ['纺织与缝纫', '自动化'],
+  },
   title: '十字槽倍频机构',
   type: '每圈旋转 → 两次往复',
   desc: '两只滑销分别沿一对垂直槽移动，销间距保持不变。连杆的中点在圆盘转一圈时绕行两圈。',

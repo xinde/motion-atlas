@@ -19,6 +19,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [248],
   cat: '联轴器',
+  facets: { motion: ['旋转 → 直线'], purpose: ['连接与紧固'], scene: ['管道系统'], also: ['螺旋'] },
   title: '管路活接头',
   type: '旋紧螺母 → 轴向压合',
   desc: '两根管子保持不转，旋动外面的螺母，就能让凸缘向另一根管子靠紧。',

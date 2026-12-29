@@ -27,6 +27,12 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [234, 298, 299, 302],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 摆动'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '冠轮擒纵机构',
   type: '摆轴往复 → 逐齿释放',
   desc: '两片止动片装在横轴两侧，交替进入冠轮的齿隙。横轴每完整摆动一次，冠轮前进一齿。',

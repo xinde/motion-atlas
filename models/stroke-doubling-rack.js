@@ -24,6 +24,7 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [118],
   cat: '齿轮',
+  facets: { motion: ['直线 → 直线'], purpose: ['行程调节', '动力传递'], scene: ['自动化', '起重搬运'] },
   title: '齿条倍程机构',
   type: '直线推动 → 双倍行程',
   desc: '小齿轮沿固定齿条滚动，同时推着上方的活动齿条。轮心移动一段，上齿条就移动两段。',

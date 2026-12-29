@@ -23,6 +23,7 @@ import { gearbox, lateral } from '../lib/bevel.js'
 export default model({
   refs: [28],
   cat: '摩擦',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速', '换向'], scene: ['工业传动', '机床'] },
   title: '端面摩擦变速',
   type: '径向移动 → 改变转速',
   desc: '把小轮从圆盘外缘推向圆心，滚过的距离就会缩短，越过圆心后转向也会改变。',

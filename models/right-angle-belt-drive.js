@@ -21,6 +21,7 @@ import { turnwheel, winding, bow, line } from '../lib/assemblies/belt-routing.js
 export default model({
   refs: [3],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '机床'] },
   title: '双导轮直角传动',
   type: '平行绕带 → 直角换向',
   desc: '两只导向轮分别引导皮带的去程和回程，使一根横轴驱动与它垂直的另一根轴。',

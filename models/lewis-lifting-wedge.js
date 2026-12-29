@@ -24,6 +24,12 @@ import { support, cycle } from '../lib/assemblies/lifting-frame.js'
 export default model({
   refs: [493],
   cat: '起重',
+  facets: {
+    motion: ['直线 → 直线'],
+    purpose: ['夹紧', '升降'],
+    scene: ['起重搬运', '建筑与家具'],
+    also: ['夹持'],
+  },
   title: '楔式吊石器',
   type: '竖直提拉 → 横向胀紧',
   desc: '中楔下宽上窄。它向上移动时，两块侧楔被推向槽壁。楔块抵住槽壁后，吊具和石块一起上升。',

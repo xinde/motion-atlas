@@ -23,6 +23,7 @@ import { band, routing } from '../lib/bands.js'
 export default model({
   refs: [141],
   cat: '带传动',
+  facets: { motion: ['旋转 → 直线'], purpose: ['切削与成形'], scene: ['木工', '金属加工'], also: ['加工'] },
   title: '环形带锯',
   type: '连续旋转 → 连续直线运动',
   desc: '两只带轮带动一条闭合钢带，直线段始终朝同一个方向经过工作区。',

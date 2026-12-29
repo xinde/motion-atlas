@@ -23,6 +23,7 @@ import { board, trace, pencil, ink } from '../lib/drawing.js'
 export default model({
   refs: [152],
   cat: '绘图',
+  facets: { motion: ['直线 → 直线', '曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'], also: ['连杆'] },
   title: '双滑块椭圆规',
   type: '正交滑动 → 椭圆轨迹',
   desc: '一根尺上装两根滑销，一根只能水平滑动，一根只能竖直滑动。尺端的笔尖便画出椭圆。',

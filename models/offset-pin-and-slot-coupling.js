@@ -24,6 +24,7 @@ import {
 export default model({
   refs: [220],
   cat: '联轴器',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '变速'], scene: ['工业传动'] },
   title: '平行偏轴槽形联轴器',
   type: '等速旋转 → 变速旋转',
   desc: '两根轴互相平行但中心错开。主动臂的销在另一根臂的槽内滑动，离轴心忽远忽近。',

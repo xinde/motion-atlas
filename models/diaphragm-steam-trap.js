@@ -20,6 +20,11 @@ import { barrel, bandY, diaphragm } from '../lib/pumps.js'
 export default model({
   refs: [477],
   cat: '配气',
+  facets: {
+    motion: ['状态变化 → 位移', '触发 → 启停'],
+    purpose: ['配气与控流'],
+    scene: ['管道系统', '发动机'],
+  },
   title: '膜盒式疏水阀',
   type: '感温膨胀 → 自动关阀',
   desc: '蒸汽到达时，密封膜盒受热鼓起，推动阀芯关闭。凝结水聚集使膜盒冷却，阀芯下移排水。',

@@ -22,6 +22,12 @@ import { bellows } from '../lib/pumps.js'
 export default model({
   refs: [483],
   cat: '气动',
+  facets: {
+    motion: ['流体 → 机械运动', '直线 → 直线'],
+    purpose: ['计数与测量', '配气与控流'],
+    scene: ['仪器仪表', '管道系统'],
+    also: ['量具'],
+  },
   title: '双膜盒干式气表',
   type: '交替充排 → 往复计量',
   desc: '两只伸缩气室面对面。一个膨胀，另一个就被压缩。中间隔板带动上方配气滑阀，切换进出气路。',

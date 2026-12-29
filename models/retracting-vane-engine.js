@@ -28,6 +28,7 @@ import { apertures } from '../lib/assemblies/rotor-housing.js'
 export default model({
   refs: [426],
   cat: '活塞',
+  facets: { motion: ['流体 → 机械运动', '旋转 → 直线'], purpose: ['动力转换'], scene: ['发动机'] },
   title: '双挡块伸缩叶片机',
   type: '径向伸缩 → 连续回转',
   desc: '两片滑板在转子槽里伸缩，经过左右两处突起时缩回。转到较宽的腔体，叶片又同时伸出。',

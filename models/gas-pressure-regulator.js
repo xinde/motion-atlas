@@ -32,6 +32,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [482],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '流体 → 机械运动'],
+    purpose: ['配气与控流'],
+    scene: ['管道系统'],
+    also: ['气动'],
+  },
   title: '气压反馈调节器',
   type: '气压变化 → 反向节流',
   desc: '大罩感受压力，抬升时带动另一端的小阀罩下沉。阀口逐渐被液面遮住，使流量减小。',

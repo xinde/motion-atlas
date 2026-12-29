@@ -29,6 +29,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [411],
   cat: '量具',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['计数与测量', '轨迹绘制'],
+    scene: ['测绘制图', '仪器仪表'],
+  },
   title: '自记测斜车',
   type: '滚轮行进 → 坡度记录',
   desc: '车架随地面倾斜，悬锤仍然竖直。看悬锤相对刻度的位置怎样随坡度改变。',

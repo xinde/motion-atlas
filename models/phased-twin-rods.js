@@ -4,6 +4,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [230],
   cat: '连杆',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递'], scene: ['发动机', '工业传动'] },
   title: '错相双连杆',
   type: '平行轴 → 同速转动',
   desc: '前后两组曲柄错开安装。一组通过死点的时候，另一组仍有足够的力臂。',

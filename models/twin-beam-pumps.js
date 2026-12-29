@@ -35,6 +35,12 @@ import { foundation } from '../lib/assemblies/pump-inlet.js'
 export default model({
   refs: [453, 465],
   cat: '水泵',
+  facets: {
+    motion: ['摆动 → 直线', '机械运动 → 流体'],
+    purpose: ['泵送', '往复驱动'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+    also: ['连杆', '活塞'],
+  },
   title: '摇梁双泵',
   type: '摇摆 → 交替吸排',
   desc: '摇梁两端分别拉动一个泵腔。左侧扩张吸入时，右侧压缩排水。半个周期后两者互换。',

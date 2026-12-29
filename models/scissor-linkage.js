@@ -23,6 +23,7 @@ import {
 export default model({
   refs: [144],
   cat: '连杆',
+  facets: { motion: ['直线 → 直线'], purpose: ['行程调节', '升降'], scene: ['起重搬运', '建筑与家具'] },
   title: '剪叉伸缩机构',
   type: '短距推动 → 长距伸缩',
   desc: '一组交叉连杆的开合，会让所有剪叉同步改变夹角。最远端的位移随着节数增加。',

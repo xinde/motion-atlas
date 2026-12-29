@@ -21,6 +21,12 @@ import {
 export default model({
   refs: [176, 177],
   cat: '离合',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['离合', '动力传递'],
+    scene: ['工业传动', '机床'],
+    also: ['连杆'],
+  },
   title: '转槽式曲柄离合',
   type: '转动导槽 → 传动与脱开',
   desc: '把开口槽转过九十度。销进入径向槽时带着曲柄走，槽沿切向时销从开口通过。',

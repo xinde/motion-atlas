@@ -22,6 +22,7 @@ import { lateral } from '../lib/bevel.js'
 export default model({
   refs: [111, 266],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给', '行程调节'], scene: ['机床', '仪器仪表'] },
   title: '差动螺旋机构',
   type: '两种螺距 → 微量进给',
   desc: '两段螺纹在一次旋转中产生不同位移。让这两段位移相减，就能得到更细的进给。',

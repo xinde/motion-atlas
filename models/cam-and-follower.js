@@ -23,6 +23,7 @@ import { wipers } from '../lib/assemblies/cam-lift.js'
 export default model({
   refs: [85, 138, 286],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '行程调节'], scene: ['自动化', '发动机', '汽车'] },
   title: '凸轮直动顶杆',
   type: '轮廓转动 → 顶杆升降',
   desc: '顶杆的接触面从轮廓的最高点获得位移。切换轮廓，比较缓升快回、起伏运动和短摆升程。',

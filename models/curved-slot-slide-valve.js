@@ -27,6 +27,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [418],
   cat: '配气',
+  facets: { motion: ['直线 → 直线'], purpose: ['配气与控流', '导向与支承'], scene: ['发动机'] },
   title: '弧槽减压滑阀',
   type: '双向导向 → 水平滑移',
   desc: '连杆上端沿竖槽滑动，中间滚销沿弧形轨道走，底端的阀体保持水平。',

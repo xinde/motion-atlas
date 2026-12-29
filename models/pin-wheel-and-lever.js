@@ -29,6 +29,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [153, 154],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 摆动', '旋转 → 间歇'],
+    purpose: ['往复驱动'],
+    scene: ['自动化', '金属加工'],
+    also: ['间歇'],
+  },
   title: '销轮拨杆机构',
   type: '间断接触 → 往复输出',
   desc: '轮缘上的销钉依次经过摇杆。接触时推起一端，离开后从动杆在下一根销或重物的作用下返回。',

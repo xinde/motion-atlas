@@ -26,6 +26,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [420],
   cat: '连杆',
+  facets: { motion: ['直线 → 摆动', '摆动 → 摆动'], purpose: ['往复驱动'], scene: ['日用器具', '钟表'] },
   title: '回弹撞钟机构',
   type: '提拉杠杆 → 击打回弹',
   desc: '提拉左端让撞锤靠近钟壁。松手后弹片把它推开，给钟体留下振动空间。',

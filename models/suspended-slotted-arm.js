@@ -21,6 +21,7 @@ import { slider } from '../lib/linkage.js'
 export default model({
   refs: [101],
   cat: '连杆',
+  facets: { motion: ['摆动 → 直线'], purpose: ['往复驱动', '导向与支承'], scene: ['机床', '自动化'] },
   title: '悬挂槽杆',
   type: '往复摆动 → 水平移动',
   desc: '槽杆吊在固定轴上。拨销在槽里上下滑动，横杆只能沿着两侧的导套平移。',

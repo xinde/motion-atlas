@@ -4,6 +4,12 @@ import { liftPair } from '../lib/assemblies/cam-lift.js'
 export default model({
   refs: [72, 353],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 摆动', '旋转 → 间歇'],
+    purpose: ['切削与成形', '往复驱动'],
+    scene: ['金属加工'],
+    also: ['连杆'],
+  },
   title: '凸轮杠杆锤',
   type: '连续旋转 → 间歇锤击',
   desc: '凸轮先抬起锤杆，再让锤头落回砧面。增加凸起数，一圈中的锤击次数也增加。',

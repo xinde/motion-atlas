@@ -37,6 +37,11 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [499, 500],
   cat: '量具',
+  facets: {
+    motion: ['状态变化 → 位移', '直线 → 摆动'],
+    purpose: ['计数与测量'],
+    scene: ['仪器仪表', '管道系统'],
+  },
   title: '弹性元件压力表',
   type: '微小挠曲 → 指针偏转',
   desc: '压力让弹性元件变形。连杆把位移传到扇形齿轮，再经小齿轮放大为指针转动。',

@@ -23,6 +23,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [502],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['运动合成', '减速', '变速'],
+    scene: ['工业传动', '机床'],
+    also: ['齿轮'],
+  },
   title: '复合行星轮系',
   type: '公转与自转 → 合成输出',
   desc: '行星架上装了两只同轴固连的齿轮。后轮跟中心轮啮合，前轮驱动末轮。末轮既能随架绕行，也能移回主轴。',

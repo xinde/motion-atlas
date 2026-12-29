@@ -23,6 +23,7 @@ import {
 export default model({
   refs: [319],
   cat: '钟表',
+  facets: { motion: ['状态变化 → 位移', '摆动 → 摆动'], purpose: ['平衡与补偿', '计时'], scene: ['钟表'] },
   title: '双金属补偿摆轮',
   type: '温度变化 → 惯量调节',
   desc: '两段弧形弹片各带一只配重。温度升高时，配重向轴心靠近。',

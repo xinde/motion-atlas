@@ -29,6 +29,7 @@ import { gear, rack } from '../lib/gears.js'
 export default model({
   refs: [368],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹', '旋转 → 直线'], purpose: ['轨迹绘制', '进给'], scene: ['测绘制图', '机床'] },
   title: '圆柱螺旋划线',
   type: '同步进给 → 等距螺线',
   desc: '同一输入一边转动圆柱，一边通过齿条沿轴向移动划针。将两种运动叠加，便得到螺旋线。',

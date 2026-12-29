@@ -32,6 +32,7 @@ import {
 export default model({
   refs: [205],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度'], scene: ['自动化', '机床'] },
   title: '双面交替拨销轮',
   type: '两次拨动 → 步进两格',
   desc: '轮盘两面的销钉相互错开半个间距。小轴上的两只拨头也相差半圈，一只退出，另一只接着拨动。',

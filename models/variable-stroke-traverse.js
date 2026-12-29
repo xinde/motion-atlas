@@ -35,6 +35,12 @@ import { Xguide } from '../lib/linkage.js'
 export default model({
   refs: [173],
   cat: '螺旋',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 间歇'],
+    purpose: ['行程调节', '往复驱动', '进给'],
+    scene: ['纺织与缝纫'],
+    also: ['间歇'],
+  },
   title: '逐圈调幅排线器',
   type: '间歇调径 → 变行程往复',
   desc: '圆盘带着一根横向丝杠旋转，每圈碰到一次挡销，螺母就沿丝杠走一小步。',

@@ -24,6 +24,12 @@ import { gear, annulus, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [402],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '双摆轮擒纵',
   type: '摆杆摇动 → 双轮反向',
   desc: '一个摆架带着内外两条齿圈，分别啮合两根摆轴上的小齿轮。两只摆轮同步反向摆动。',

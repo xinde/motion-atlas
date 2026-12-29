@@ -23,6 +23,11 @@ import {
 export default model({
   refs: [270],
   cat: '支承',
+  facets: {
+    motion: ['旋转 → 旋转', '空间复合运动'],
+    purpose: ['导向与支承'],
+    scene: ['汽车', '机床', '工业传动'],
+  },
   title: '滚柱轴承',
   type: '外圈转动 → 滚柱复合运动',
   desc: '内圈固定，每根滚柱沿轨道公转时还在自转。保持架让它们始终均匀分开。',

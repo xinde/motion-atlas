@@ -24,6 +24,7 @@ import { bevel, gearbox, lateral, bevelAngle } from '../lib/bevel.js'
 export default model({
   refs: [25, 43],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '汽车', '机床'] },
   title: '锥齿轮传动',
   type: '相交轴 → 变向旋转',
   desc: '两只节锥共用一个锥顶。改变轴夹角，齿面也要随着轴线重新倾斜。',

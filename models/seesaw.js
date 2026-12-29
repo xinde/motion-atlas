@@ -19,6 +19,7 @@ import {
 export default model({
   refs: [363],
   cat: '连杆',
+  facets: { motion: ['摆动 → 摆动'], purpose: ['平衡与补偿', '换向'], scene: ['日用器具', '教学演示'] },
   title: '跷跷板',
   type: '一端升高 → 另一端降低',
   desc: '最简单的双臂杠杆。改变支点的位置，两侧移动的距离就不一样。',

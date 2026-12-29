@@ -30,6 +30,12 @@ import { vanes } from '../lib/runner.js'
 export default model({
   refs: [481],
   cat: '气动',
+  facets: {
+    motion: ['流体 → 机械运动'],
+    purpose: ['计数与测量'],
+    scene: ['仪器仪表', '管道系统'],
+    also: ['量具'],
+  },
   title: '湿式气体流量计',
   type: '分室进气 → 转数计量',
   desc: '转鼓有若干个容积相同的气室。气体轮流顶开各室内的水，气室转过上方后再重新进水。',

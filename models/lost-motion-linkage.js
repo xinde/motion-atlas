@@ -21,6 +21,12 @@ import { pad } from '../lib/assemblies/sliding-pad.js'
 export default model({
   refs: [166],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 间歇'],
+    purpose: ['行程调节', '往复驱动'],
+    scene: ['金属加工', '自动化'],
+    also: ['间歇'],
+  },
   title: '空行程连杆',
   type: '连续旋转 → 两端停歇',
   desc: '长圆孔比曲柄销宽出一段。曲柄反转推力时，销先在孔里走空程，滑块要等到另一侧接触才移动。',

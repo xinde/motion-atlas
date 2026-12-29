@@ -33,6 +33,7 @@ import { stud, rollerDrive } from '../lib/assemblies/mangle-gearing.js'
 export default model({
   refs: [36, 192, 193, 194],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['换向', '往复驱动'], scene: ['纺织与缝纫', '机床'] },
   title: '内外换向销轮',
   type: '连续旋转 → 往复转动',
   desc: '小齿轮沿一圈未闭合的销齿传动，越过末端的销轴，便从外啮合切换到内啮合。',

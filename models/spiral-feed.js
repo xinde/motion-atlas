@@ -26,6 +26,7 @@ import { scroll } from '../lib/helix.js'
 export default model({
   refs: [94, 99],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给'], scene: ['机床'] },
   title: '平面螺旋进给',
   type: '螺旋导向 → 径向移动',
   desc: '拨销既要沿着螺旋槽走，又只能沿直槽移动。每转一圈，它都会前进一个螺距。',

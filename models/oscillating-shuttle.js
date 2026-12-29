@@ -31,6 +31,12 @@ import { connecting, crankDisk } from '../lib/linkage.js'
 export default model({
   refs: [397],
   cat: '凸轮',
+  facets: {
+    motion: ['旋转 → 摆动', '旋转 → 间歇'],
+    purpose: ['往复驱动'],
+    scene: ['纺织与缝纫'],
+    also: ['间歇'],
+  },
   title: '间歇摆梭机构',
   type: '连续回转 → 停歇往复',
   desc: '曲柄滚销沿摆臂中的弯槽运动。轮子仍在旋转时，摆臂的上端会出现短暂停歇。',

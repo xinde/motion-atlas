@@ -31,6 +31,7 @@ import { sweep } from '../lib/helix.js'
 export default model({
   refs: [364],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度', '换向'], scene: ['自动化', '机床'] },
   title: '斜槽滚子分度器',
   type: '连续旋转 → 垂轴间歇转动',
   desc: '径向滚子从斜槽一端进入，从另一端退出，推动竖轴转过一个槽距。',

@@ -28,6 +28,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [489],
   cat: '船舶',
+  facets: {
+    motion: ['机械运动 → 流体', '旋转 → 旋转'],
+    purpose: ['推进与操舵', '导向与支承'],
+    scene: ['船舶'],
+    also: ['水轮', '连杆'],
+  },
   title: '平移桨板明轮',
   type: '偏心联动 → 桨板竖直',
   desc: '每根短曲柄的一端在主轮上，另一端接在偏心副轮上。两轮以相同角速度转动，桨板就能一直保持竖直。',

@@ -29,6 +29,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [133],
   cat: '夹持',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['增力', '切削与成形'],
+    scene: ['金属加工', '手动工具'],
+    also: ['齿轮', '连杆'],
+  },
   title: '扇齿压机',
   type: '手柄转动 → 压板升降',
   desc: '手柄带动小齿轮，啮合的扇齿轮通过偏心铰点推动压板。',

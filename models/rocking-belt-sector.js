@@ -28,6 +28,7 @@ import { cord, routing } from '../lib/bands.js'
 export default model({
   refs: [6],
   cat: '带传动',
+  facets: { motion: ['摆动 → 摆动'], purpose: ['动力传递', '往复驱动'], scene: ['工业传动'] },
   title: '扇形摇臂带轮',
   type: '往复摆动 → 双轮摆转',
   desc: '摇动上面的手柄，固定在扇形轮两端的带子一收一放，带动下方两轮往复转动。',

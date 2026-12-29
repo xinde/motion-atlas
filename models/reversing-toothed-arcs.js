@@ -24,6 +24,12 @@ import { gear, annulus } from '../lib/gears.js'
 export default model({
   refs: [216],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 摆动', '旋转 → 间歇'],
+    purpose: ['换向', '变速', '往复驱动'],
+    scene: ['机床', '纺织与缝纫'],
+    also: ['间歇'],
+  },
   title: '内外缺齿轮交替传动',
   type: '单向旋转 → 慢进快退',
   desc: '中间小轮有时接触外齿，有时接触内齿。两圈齿共用输入轴，轮齿却只分布在各自的工作区。',

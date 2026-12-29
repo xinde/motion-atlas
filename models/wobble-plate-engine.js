@@ -29,6 +29,12 @@ import {
 export default model({
   refs: [347],
   cat: '活塞',
+  facets: {
+    motion: ['空间复合运动', '旋转 → 直线'],
+    purpose: ['动力转换', '往复驱动'],
+    scene: ['发动机'],
+    also: ['空间运动'],
+  },
   title: '摆盘式发动机',
   type: '偏斜主轴 → 圆盘章动',
   desc: '圆盘的中心固定，盘缘却依次抬起和落下，像硬币将要倒下时的摆动。',

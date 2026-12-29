@@ -24,6 +24,7 @@ import { gantry } from '../lib/hoist.js'
 export default model({
   refs: [369],
   cat: '钟表',
+  facets: { motion: ['曲线轨迹', '摆动 → 摆动'], purpose: ['计时', '导向与支承'], scene: ['钟表', '教学演示'] },
   title: '摆线等时摆',
   type: '往复摆动 → 摆线轨迹',
   desc: '摆绳贴着两侧曲面卷起又展开，改变自由绳长，让摆锤沿摆线运动。',

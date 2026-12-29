@@ -34,6 +34,7 @@ function clampPhase(x) {
 export default model({
   refs: [110],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '换向', '进给'], scene: ['纺织与缝纫'] },
   title: '双向半螺母排线器',
   type: '连续旋转 → 换向进给',
   desc: '一根轴上分别加工左旋和右旋螺纹，滑杆上的两个半螺母轮流进入螺纹槽。',

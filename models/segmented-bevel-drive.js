@@ -4,6 +4,7 @@ import { PI, TAU, min, mod, model, range, round, bench, pin, rodY, tag, dark } f
 export default model({
   refs: [74],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度', '动力传递'], scene: ['自动化'], also: ['齿轮'] },
   title: '缺齿锥轮分配器',
   type: '连续旋转 → 两路间歇',
   desc: '只在输入锥轮的一段圆周保留轮齿。它们依次经过左右齿轮，让两根输出轴交替转动。',

@@ -30,6 +30,12 @@ import { support, cycle } from '../lib/assemblies/lifting-frame.js'
 export default model({
   refs: [494],
   cat: '起重',
+  facets: {
+    motion: ['直线 → 摆动'],
+    purpose: ['夹紧', '升降'],
+    scene: ['起重搬运', '建筑与家具'],
+    also: ['连杆', '夹持'],
+  },
   title: '剪式吊石钳',
   type: '提起吊环 → 两钳闭合',
   desc: '提环拉直两根短连杆，迫使上臂靠拢。两侧弧形钳臂同时收拢，内侧的钳口抵住石块。',

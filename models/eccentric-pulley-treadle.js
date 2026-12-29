@@ -34,6 +34,11 @@ import { sheave } from '../lib/hoist.js'
 export default model({
   refs: [374],
   cat: '带传动',
+  facets: {
+    motion: ['摆动 → 旋转', '旋转 → 摆动'],
+    purpose: ['动力传递', '动力转换'],
+    scene: ['机床', '纺织与缝纫'],
+  },
   title: '偏心带轮踏板',
   type: '踏板起落 ⇄ 偏心轮旋转',
   desc: '皮带绕过踏板上的小轮和上方偏心轮。偏心轮转动时，皮带迫使踏板随轮心起伏。',

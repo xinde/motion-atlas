@@ -32,6 +32,12 @@ import { balance } from '../lib/assemblies/watch-balance.js'
 export default model({
   refs: [294, 295],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '圆筒擒纵机构',
   type: '开口圆筒 → 交替放行',
   desc: '摆轴中段削出半圈开口。轮齿依次经过开口边缘，在圆筒的内外两侧交替停住。',

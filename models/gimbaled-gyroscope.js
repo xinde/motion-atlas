@@ -27,6 +27,11 @@ import {
 export default model({
   refs: [356],
   cat: '空间运动',
+  facets: {
+    motion: ['空间复合运动'],
+    purpose: ['导向与支承', '平衡与补偿'],
+    scene: ['仪器仪表', '船舶', '教学演示'],
+  },
   title: '三环陀螺仪',
   type: '万向悬挂 → 转轴保持',
   desc: '外环随支座转动，两层正交转轴相互补偿。注意金色轴始终指向同一个空间方向。',

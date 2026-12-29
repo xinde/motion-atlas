@@ -21,6 +21,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [42],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '机床'] },
   title: '交错轴斜齿轮',
   type: '交错轴 → 旋转传动',
   desc: '两根轴在空间中错开，螺旋齿线倾斜，啮合处的齿面沿彼此滑动。',

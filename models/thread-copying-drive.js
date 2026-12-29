@@ -24,6 +24,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [109],
   cat: '螺旋',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['进给', '动力传递'],
+    scene: ['机床', '金属加工'],
+    also: ['齿轮'],
+  },
   title: '螺纹仿形进给',
   type: '丝杠与齿轮 → 螺距复制',
   desc: '左侧丝杠移动刀架，齿轮同时带动右侧工件。刀架走多远，工件转多少圈，决定了新螺纹的螺距。',

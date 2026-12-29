@@ -24,6 +24,7 @@ import {
 export default model({
   refs: [27],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['减速', '动力传递'], scene: ['工业传动'] },
   title: '滚子径槽传动',
   type: '旋转运动 → 同向减速',
   desc: '三个等间距滚子轮流穿过圆盘中心，在六条径向槽中滑行，推动大盘转动。',

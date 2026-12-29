@@ -21,6 +21,12 @@ import { wrist, balance } from '../lib/assemblies/crank-balance.js'
 export default model({
   refs: [122],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['运动合成', '往复驱动'],
+    scene: ['自动化', '机床'],
+    also: ['齿轮'],
+  },
   title: '双曲柄合成滑杆',
   type: '双轮旋转 → 变速往复',
   desc: '两只反向旋转的齿轮分别拉动平衡杆上下两端。中间铰点受到导轨约束，输出合成的横向位移。',

@@ -27,6 +27,12 @@ import { ratchet, ratchetPawl } from '../lib/ratchet.js'
 export default model({
   refs: [116],
   cat: '齿轮',
+  facets: {
+    motion: ['直线 → 旋转'],
+    purpose: ['单向传动', '动力传递'],
+    scene: ['工业传动', '自动化'],
+    also: ['离合'],
+  },
   title: '双齿条单向轮',
   type: '水平往复 → 单向旋转',
   desc: '上下两条齿条各自带动一个空套小轮。两个单向接合件轮流传力，输出轴只朝一个方向转。',

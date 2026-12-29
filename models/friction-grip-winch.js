@@ -33,6 +33,12 @@ import { ratchet, ratchetPawl } from '../lib/ratchet.js'
 export default model({
   refs: [280],
   cat: '离合',
+  facets: {
+    motion: ['摆动 → 旋转', '往复 → 步进'],
+    purpose: ['升降', '单向传动'],
+    scene: ['起重搬运', '手动工具'],
+    also: ['摩擦', '起重'],
+  },
   title: '压紧式手扳绞车',
   type: '手柄往复 → 单向收绳',
   desc: '长柄把短臂压在卷筒边缘。推进行程夹紧轮缘，回程让开，止动爪防止卷筒反转。',

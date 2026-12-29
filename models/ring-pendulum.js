@@ -22,6 +22,12 @@ import { beats, escapeWheel } from '../lib/clockwork.js'
 export default model({
   refs: [290],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '环摆擒纵',
   type: '环架摆动 → 左右放行',
   desc: '擒纵轮藏在摆动的圆环里，两侧挡销正对奇数个齿的两端，左右轮流放行。',

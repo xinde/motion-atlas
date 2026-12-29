@@ -27,6 +27,12 @@ import {
 export default model({
   refs: [400],
   cat: '凸轮',
+  facets: {
+    motion: ['曲线轨迹', '旋转 → 直线'],
+    purpose: ['进给', '运动合成'],
+    scene: ['纺织与缝纫'],
+    also: ['连杆'],
+  },
   title: '缝纫机四动送料',
   type: '双偏心 → 封闭送料轨迹',
   desc: '齿条露出针板后向前送布，随后沉入针板，在下方返回。两个方向的运动有相位差。',

@@ -24,6 +24,12 @@ import { blade } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [392],
   cat: '加工',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['切削与成形', '往复驱动', '张紧'],
+    scene: ['木工', '机床'],
+    also: ['连杆'],
+  },
   title: '弹簧张紧曲线锯',
   type: '曲柄旋转 → 锯片上下往复',
   desc: '曲柄通过连杆拉动竖直锯片，顶部弹簧在整个行程中保持张力。',

@@ -26,6 +26,7 @@ import {
 export default model({
   refs: [204],
   cat: '摩擦',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['换向', '动力传递'], scene: ['工业传动'] },
   title: '交错轴摩擦轮',
   type: '空间滚动 → 变向旋转',
   desc: '两个腰部收窄的回转面沿着一条斜直线接触。观察轴线倾角如何改变轮廓。',

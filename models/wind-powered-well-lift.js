@@ -34,6 +34,12 @@ import { pail } from '../lib/assemblies/well-bucket.js'
 export default model({
   refs: [459],
   cat: '起重',
+  facets: {
+    motion: ['旋转 → 直线', '流体 → 机械运动'],
+    purpose: ['升降', '换向'],
+    scene: ['供水与灌溉', '风能与水能'],
+    also: ['风轮'],
+  },
   title: '风动往复井架',
   type: '单向转动 → 自动往返',
   desc: '竖直蜗杆轮流与左右蜗轮啮合。绳轮随之换向，一端提水时另一端把空桶送入井底。',

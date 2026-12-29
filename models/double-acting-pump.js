@@ -22,6 +22,12 @@ import { foundation } from '../lib/assemblies/pump-inlet.js'
 export default model({
   refs: [452],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体'],
+    purpose: ['泵送'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+    also: ['活塞'],
+  },
   title: '双作用活塞泵',
   type: '双向行程 → 交替排水',
   desc: '活塞把缸体分成上下两腔。一侧吸入的同时，另一侧排出。活塞换向，四个止回阀一起交换开闭状态。',

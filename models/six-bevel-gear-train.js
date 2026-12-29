@@ -22,6 +22,7 @@ import { trio, bearing } from '../lib/transmission.js'
 export default model({
   refs: [226],
   cat: '轮系',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['运动合成', '增速'], scene: ['工业传动'], also: ['齿轮'] },
   title: '六锥轮合成传动',
   type: '同齿数输入 → 差动增速',
   desc: '右边的三轮产生两路反向输入。左边的行星架和侧轮再把这两个转动合成到输出轴。',

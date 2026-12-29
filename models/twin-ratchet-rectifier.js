@@ -26,6 +26,12 @@ import { trio, bearing } from '../lib/transmission.js'
 export default model({
   refs: [49],
   cat: '离合',
+  facets: {
+    motion: ['摆动 → 旋转'],
+    purpose: ['单向传动', '动力传递'],
+    scene: ['工业传动'],
+    also: ['棘轮', '齿轮'],
+  },
   title: '双棘轮整流传动',
   type: '往复转动 → 单向旋转',
   desc: '两只同轴棘轮交替接合，同一根轴的去程和回程分别通过左右两只锥齿轮传递动力。',

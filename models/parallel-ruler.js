@@ -23,6 +23,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [325, 367],
   cat: '绘图',
+  facets: {
+    motion: ['直线 → 直线', '摆动 → 直线'],
+    purpose: ['导向与支承', '轨迹绘制'],
+    scene: ['测绘制图'],
+    also: ['连杆'],
+  },
   title: '平行尺',
   type: '平行四边形 → 平移划线',
   desc: '两条尺边由两根等长连杆连接。上尺沿弧线移动，却始终保持与下尺平行。',

@@ -1,1 +1,0 @@
-import{H as e,U as t,at as n,ft as r,nt as i,ot as a,p as o,ut as s}from"./solid-y0F3NXkW.js";function c(e,n,o){i(e,r,0,(n+o)/2,-1.432,.247,o-n,.239),i(e,s,0,o,-.667,.251,.187,1.69);let c=t(e,a,[0,o,0],[0,0,0],.065);return e=>c.join([0,o-.096,0],[0,e,0])}function l(t){let r=(1-n(t))*.5;return[e(o(r/.356,0,1)),e(o((r-.356)/.644,0,1))]}export{c as n,l as t};

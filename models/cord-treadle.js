@@ -33,6 +33,7 @@ import { sheave } from '../lib/hoist.js'
 export default model({
   refs: [159, 160],
   cat: '带传动',
+  facets: { motion: ['摆动 → 旋转'], purpose: ['动力转换', '动力传递'], scene: ['机床', '手动工具', '木工'] },
   title: '绳索踏板',
   type: '踏板摆动 → 绳轮转动',
   desc: '踩动踏板，绳索经过上方导轮牵动另一侧的曲柄。也可用弹性回位方式让绳轮来回转动。',

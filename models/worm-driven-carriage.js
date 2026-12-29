@@ -28,6 +28,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [143],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '进给'], scene: ['机床'], also: ['齿轮', '连杆'] },
   title: '蜗轮往复小车',
   type: '连续转动 → 整架平移',
   desc: '蜗杆带动蜗轮，连杆另一端却固定在机架上。转动的偏心销只好推着整辆小车往复移动。',

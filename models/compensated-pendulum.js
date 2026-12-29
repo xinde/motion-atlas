@@ -26,6 +26,7 @@ import {
 export default model({
   refs: [316, 317],
   cat: '钟表',
+  facets: { motion: ['状态变化 → 位移', '摆动 → 摆动'], purpose: ['平衡与补偿', '计时'], scene: ['钟表'] },
   title: '温度补偿摆',
   type: '温度变化 → 重心补偿',
   desc: '升温会让摆杆伸长。提高摆锤内部的液面，或让两侧配重上移，可以减小有效摆长的变化。',

@@ -22,6 +22,7 @@ import { turnwheel, line, winding, bow } from '../lib/assemblies/belt-routing.js
 export default model({
   refs: [4],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '机床'] },
   title: '共面垂轴交叉带',
   type: '交叉绕带 → 垂轴旋转',
   desc: '上方的两段带交叉后绕过两侧导轮，在下方立轴上包绕一圈。',

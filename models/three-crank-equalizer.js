@@ -19,6 +19,12 @@ import { wrist, balance } from '../lib/assemblies/crank-balance.js'
 export default model({
   refs: [125],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['运动合成', '往复驱动'],
+    scene: ['自动化', '教学演示'],
+    also: ['齿轮'],
+  },
   title: '三级曲柄平衡杆',
   type: '多轴旋转 → 位移合成',
   desc: '三只齿轮的偏心销分别输入，先由一根横杆合成两路运动，再把结果送给上面的横杆。',

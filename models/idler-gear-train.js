@@ -4,6 +4,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['动力传递', '换向'],
+    scene: ['工业传动', '机床'],
+    also: ['轮系'],
+  },
   title: '惰轮传动',
   type: '旋转运动 → 同向旋转',
   desc: '两只外齿轮中间加一只惰轮，经过两次反向，输出轮与输入轮同向。',

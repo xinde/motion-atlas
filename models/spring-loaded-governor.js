@@ -21,6 +21,12 @@ import { rate, spindle, collar } from '../lib/assemblies/governor-spindle.js'
 export default model({
   refs: [287],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['调速与稳速'],
+    scene: ['发动机', '工业传动'],
+    also: ['连杆'],
+  },
   title: '弹簧飞球调速器',
   type: '弹片外弯 → 滑套上移',
   desc: '飞球装在弹片中间。弹片向外弯曲时，两头的直线距离缩短，下端滑套随之抬高。',

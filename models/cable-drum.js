@@ -29,6 +29,11 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [124, 134],
   cat: '带传动',
+  facets: {
+    motion: ['直线 → 旋转', '旋转 → 直线'],
+    purpose: ['动力传递', '换向'],
+    scene: ['手动工具', '起重搬运', '木工'],
+  },
   title: '绕绳卷筒',
   type: '绳索平移 ⇄ 轴转动',
   desc: '绳索在卷筒上绕一周。可以拉弓让钻轴正反转，也可以转动卷筒牵引绳索。',

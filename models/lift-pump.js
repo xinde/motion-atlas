@@ -24,6 +24,12 @@ import { foundation, intake } from '../lib/assemblies/pump-inlet.js'
 export default model({
   refs: [448, 449],
   cat: '水泵',
+  facets: {
+    motion: ['机械运动 → 流体'],
+    purpose: ['泵送', '升降'],
+    scene: ['供水与灌溉', '泵与压缩机'],
+    also: ['活塞'],
+  },
   title: '提水活塞泵',
   type: '活塞升降 → 逐次提水',
   desc: '上行时底阀打开、活塞阀合上，活塞托着上方的水升起。下行时两阀交换状态，水穿过活塞进入上腔。',

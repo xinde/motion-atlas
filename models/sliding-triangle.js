@@ -4,6 +4,7 @@ import { board, trace, ink, tickMarks } from '../lib/drawing.js'
 export default model({
   refs: [322],
   cat: '绘图',
+  facets: { motion: ['直线 → 直线'], purpose: ['导向与支承', '轨迹绘制'], scene: ['测绘制图'] },
   title: '三角滑尺',
   type: '斜边滑动 → 平行移位',
   desc: '两块三角板的斜边相贴。一块固定，另一块沿斜边滑动，外侧直角边便保持平行。',

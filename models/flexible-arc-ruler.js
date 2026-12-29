@@ -26,6 +26,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [404, 407],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'] },
   title: '弯尺圆弧规',
   type: '调节约束 → 改变弧度',
   desc: '移动中间螺杆，弹性尺条向上拱起。换到尖拱模式，尺条从一侧竖直起始，端点由拉索定位。',

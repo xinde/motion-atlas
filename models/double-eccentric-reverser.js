@@ -34,6 +34,12 @@ import { connecting, Xguide } from '../lib/linkage.js'
 export default model({
   refs: [185, 171],
   cat: '配气',
+  facets: {
+    motion: ['旋转 → 直线'],
+    purpose: ['配气与控流', '换向', '行程调节'],
+    scene: ['发动机'],
+    also: ['连杆'],
+  },
   title: '双偏心换向滑环',
   type: '两路偏心运动 → 可调阀程',
   desc: '两根偏心杆牵引同一条槽的两端。移动滑环，改变滑块在槽内的位置，输出方向和行程也随之改变。',

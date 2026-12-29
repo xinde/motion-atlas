@@ -29,6 +29,7 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [359],
   cat: '带传动',
+  facets: { motion: ['直线 → 旋转'], purpose: ['切削与成形', '换向'], scene: ['手动工具', '木工'] },
   title: '泵式手钻',
   type: '横杆起落 → 飞轮正反转',
   desc: '按下横杆，两股绳展开，钻杆快速转动。靠飞轮的惯性反向绕绳，横杆便再度上升。',

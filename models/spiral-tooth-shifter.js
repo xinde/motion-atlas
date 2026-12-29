@@ -25,6 +25,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [414],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['机床', '工业传动'] },
   title: '螺旋齿盘移轮',
   type: '轴向滑移 → 渐变速比',
   desc: '小齿轮沿着花键轴移动，依次与螺旋线上的销齿接触。离中心越远，输出角速度越高。',

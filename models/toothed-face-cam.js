@@ -33,6 +33,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [136],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化', '机床'] },
   title: '齿形端面凸轮',
   type: '连续旋转 → 短程振动',
   desc: '端面的斜坡轮流经过顶杆。轮廓变了，顶杆起落的快慢也跟着变。',

@@ -4,6 +4,12 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [5],
   cat: '带传动',
+  facets: {
+    motion: ['旋转 → 旋转', '触发 → 启停'],
+    purpose: ['张紧', '离合'],
+    scene: ['工业传动', '输送设备'],
+    also: ['离合'],
+  },
   title: '活动张紧轮',
   type: '压紧带面 → 接通传动',
   desc: '中间的张紧轮压向皮带，增大两端带轮的包角。把压入量归零，观察从动轮停下。',

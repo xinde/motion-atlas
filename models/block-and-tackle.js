@@ -21,6 +21,7 @@ import { load, gantry, sheave, hand, lineCord, bowCord } from '../lib/hoist.js'
 export default model({
   refs: [12, 13, 14, 18, 15],
   cat: '滑轮',
+  facets: { motion: ['直线 → 直线'], purpose: ['升降', '增力', '换向'], scene: ['起重搬运', '船舶'] },
   title: '起重滑轮组',
   type: '拉动绳端 → 重物升降',
   desc: '一只定滑轮只改变施力方向。增加承重绳段后，提起同样的重量更省力，但要拉更长的绳子。',

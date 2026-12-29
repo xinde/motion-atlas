@@ -20,6 +20,7 @@ import {
 export default model({
   refs: [376, 377],
   cat: '传动轮',
+  facets: { motion: ['直线 → 旋转'], purpose: ['动力转换', '动力传递'], scene: ['农业机械', '起重搬运'] },
   title: '踏轮动力机构',
   type: '交替踏压 → 持续旋转',
   desc: '踏板布置在鼓轮内侧或外侧，作用在偏离轴线位置的向下力使轮子旋转。',

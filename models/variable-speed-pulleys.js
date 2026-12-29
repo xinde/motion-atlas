@@ -22,6 +22,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [8, 9, 10],
   cat: '带传动',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['机床', '工业传动'] },
   title: '变速带轮',
   type: '移动皮带 → 改变速比',
   desc: '沿轴向挪动皮带，两个接触圆会一大一小地变化。可比较逐档和连续变速。',

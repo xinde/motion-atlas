@@ -4,6 +4,7 @@ import { board, trace, pencil } from '../lib/drawing.js'
 export default model({
   refs: [403],
   cat: '绘图',
+  facets: { motion: ['曲线轨迹'], purpose: ['轨迹绘制'], scene: ['测绘制图'] },
   title: '远心圆弧规',
   type: '定角滑动 → 圆弧轨迹',
   desc: '两把直尺组成固定夹角，分别沿着两个定位销滑动。笔尖在两尺交点，不用找到圆心也能画圆弧。',

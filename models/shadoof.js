@@ -23,6 +23,12 @@ import { pail } from '../lib/assemblies/well-bucket.js'
 export default model({
   refs: [457],
   cat: '起重',
+  facets: {
+    motion: ['摆动 → 直线'],
+    purpose: ['升降', '平衡与补偿'],
+    scene: ['供水与灌溉', '农业机械'],
+    also: ['连杆'],
+  },
   title: '桔槔汲水',
   type: '长杆俯仰 → 平衡提水',
   desc: '支点两侧一长一短。水桶在长臂末端升降，短臂配重反向运动，为提升盛水的桶提供帮助。',

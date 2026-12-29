@@ -24,6 +24,12 @@ import { barrel } from '../lib/pumps.js'
 export default model({
   refs: [466, 467],
   cat: '水力',
+  facets: {
+    motion: ['直线 → 直线', '流体 → 流体'],
+    purpose: ['增力', '升降'],
+    scene: ['金属加工', '起重搬运', '汽车'],
+    also: ['活塞'],
+  },
   title: '液压增力装置',
   type: '小活塞长行程 → 大活塞短行程',
   desc: '小活塞压下，等体积的液体推动面积更大的活塞。输出力变大，输出端走过的距离相应缩短。',

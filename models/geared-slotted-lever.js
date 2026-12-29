@@ -29,6 +29,12 @@ import { load, sheave } from '../lib/hoist.js'
 export default model({
   refs: [131, 282],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 摆动', '摆动 → 直线'],
+    purpose: ['往复驱动', '进给'],
+    scene: ['机床'],
+    also: ['齿轮'],
+  },
   title: '扇齿导杆机构',
   type: '曲柄旋转 → 齿条往复',
   desc: '曲柄销在摆杆槽内滑动。摆杆下端的扇形齿轮沿齿条滚动，把摆动转成水平往复。',

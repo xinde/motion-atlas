@@ -24,6 +24,11 @@ import { rate, spindle, collar } from '../lib/assemblies/governor-spindle.js'
 export default model({
   refs: [274],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['调速与稳速'],
+    scene: ['发动机', '工业传动'],
+  },
   title: '曲线导轨调速器',
   type: '离心运动 → 沿曲线升降',
   desc: '飞球和小滚轮连在一起，沿弧形轨道向外上方移动。另两根连杆牵动下方滑套。',

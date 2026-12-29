@@ -24,6 +24,7 @@ import { follower } from '../lib/assemblies/piston-follower.js'
 export default model({
   refs: [340, 341],
   cat: '连杆',
+  facets: { motion: ['摆动 → 直线'], purpose: ['导向与支承', '往复驱动'], scene: ['发动机'] },
   title: '摆柱摇梁机构',
   type: '摆柱补偿 → 近似直线',
   desc: '摆柱托着摇梁的一端。短杆约束梁上的铰点，另一端便沿接近竖直的方向运动。',

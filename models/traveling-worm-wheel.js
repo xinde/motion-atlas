@@ -24,6 +24,7 @@ import { bearing } from '../lib/transmission.js'
 export default model({
   refs: [104],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给'], scene: ['机床'], also: ['齿轮'] },
   title: '行走蜗轮滑座',
   type: '蜗轮转动 → 滑座平移',
   desc: '固定长螺杆，转动蜗轮，轮轴便带着整个滑座沿螺杆移动。',

@@ -27,6 +27,12 @@ import { screw } from '../lib/helix.js'
 export default model({
   refs: [469],
   cat: '气动',
+  facets: {
+    motion: ['流体 → 机械运动', '机械运动 → 流体'],
+    purpose: ['动力转换'],
+    scene: ['教学演示'],
+    also: ['水轮'],
+  },
   title: '双水槽温差装置',
   type: '螺旋输气 → 气泡推动水轮',
   desc: '左边螺杆把空气赶进管道，气泡从右边的叶轮下方升起。两边通过锥齿轮连接，构成原书提出的循环。',

@@ -22,6 +22,11 @@ import { phase } from '../lib/motion.js'
 export default model({
   refs: [247],
   cat: '间歇',
+  facets: {
+    motion: ['触发 → 启停', '直线 → 摆动'],
+    purpose: ['锁定与释放', '计数与测量'],
+    scene: ['船舶', '测绘制图'],
+  },
   title: '测深铅锤脱扣',
   type: '底部触发 → 释放重物',
   desc: '探杆接触底面时先向上缩，锁舌随之退回。提起吊杆，沉锤便留在底部。',

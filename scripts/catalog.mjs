@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { entries } from './common.mjs'
+import { attributes, axes, vocabulary } from '../lib/facets.js'
 import { book, declaration, original, platePage } from '../lib/book.js'
 import { normalize, refId, format } from '../lib/model.js'
 
@@ -14,7 +15,25 @@ function indexName(zh, en) {
   assert(!englishNames.has(zh) || englishNames.get(zh) === en, 'Conflicting translations for ' + zh)
   englishNames.set(zh, en)
 }
+function checkFacets(m) {
+  const tags = m.facets
+  assert(
+    tags && Object.keys(tags).every(k => ['also', 'motion', 'purpose', 'scene'].includes(k)),
+    m.file + ' 筛选字段有误'
+  )
+  if (tags.also) assert(Array.isArray(tags.also), m.file + ' also 必须为数组')
+  const values = attributes(m)
+  for (const axis of axes) {
+    const choices = values[axis]
+    assert(Array.isArray(choices) && choices.length, m.file + ' 缺少筛选标签 ' + axis)
+    assert.equal(new Set(choices).size, choices.length, m.file + ' 筛选标签重复 ' + axis)
+    for (const v of choices)
+      assert(Object.hasOwn(vocabulary[axis], v), m.file + ' 未知筛选标签 ' + axis + ' ' + v)
+  }
+}
+
 const items = entries.map(m => {
+  checkFacets(m)
   const { english } = m
   indexName(m.title, english?.title)
   assert(english.summary?.trim() && english.detail?.trim(), m.file + ' 缺少英文说明')
@@ -77,6 +96,7 @@ const items = entries.map(m => {
     m.aliases || {},
     m.type,
     english.keywords || '',
+    m.facets,
   ]
 })
 const missing = Array.from({ length: 507 }, (_, i) => i + 1).filter(n => !refs.has(n))

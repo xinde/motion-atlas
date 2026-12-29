@@ -48,6 +48,12 @@ function traverse(g, C, h, L, maxStroke, z) {
 export default model({
   refs: [142],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['行程调节', '往复驱动', '进给', '运动合成'],
+    scene: ['纺织与缝纫'],
+    also: ['齿轮', '连杆'],
+  },
   title: '行星变程排线机构',
   type: '公转与自转 → 变行程往复',
   desc: '固定的太阳轮迫使行星轮在公转时自转。轮上的偏心销时而靠近主轴，时而远离主轴。',

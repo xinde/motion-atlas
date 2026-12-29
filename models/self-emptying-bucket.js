@@ -32,6 +32,12 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [439],
   cat: '水泵',
+  facets: {
+    motion: ['流体 → 机械运动', '直线 → 直线'],
+    purpose: ['升降', '配气与控流'],
+    scene: ['供水与灌溉', '教学演示'],
+    also: ['起重'],
+  },
   title: '触底泄水吊桶',
   type: '连续水流 → 配重往复',
   desc: '吊桶注水后下降，底部阀杆触及台座时阀门打开。吊桶排空后，另一边的配重把它重新拉起。',

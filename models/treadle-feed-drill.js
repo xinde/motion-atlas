@@ -34,6 +34,12 @@ import { point } from '../lib/assemblies/drill-bit.js'
 export default model({
   refs: [366],
   cat: '齿轮',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 旋转'],
+    purpose: ['进给', '切削与成形'],
+    scene: ['机床', '金属加工'],
+    also: ['加工'],
+  },
   title: '踏板进给钻床',
   type: '旋转与进给 → 钻轴复合运动',
   desc: '手柄通过锥齿轮带动竖轴旋转，脚踏杆负责进给。钻轴能沿键槽上下滑动。',

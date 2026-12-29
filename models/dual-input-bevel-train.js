@@ -24,6 +24,7 @@ import { below, bush } from '../lib/assemblies/coaxial-gears.js'
 export default model({
   refs: [506],
   cat: '轮系',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['运动合成', '动力传递'], scene: ['工业传动'], also: ['齿轮'] },
   title: '双端驱动锥齿轮系',
   type: '两路转速 → 行星架合成',
   desc: '横轴上的两只锥齿轮分别驱动上下两端。里面的双联行星轮同时受到两端约束，它的自转与绕主轴的公转由两路速比共同决定。',

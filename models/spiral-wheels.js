@@ -26,6 +26,7 @@ import { centerline } from '../lib/pitch.js'
 export default model({
   refs: [191, 209],
   cat: '齿轮',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['变速'], scene: ['工业传动', '钟表'] },
   title: '渐开螺线轮',
   type: '转角增加 → 速比渐变',
   desc: '沿着一周逐渐变大的半径滚动，两只非圆轮的传动比也随接触点改变。',

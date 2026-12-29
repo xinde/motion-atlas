@@ -26,6 +26,11 @@ import { vanes, cascade } from '../lib/runner.js'
 export default model({
   refs: [437, 497],
   cat: '水轮',
+  facets: {
+    motion: ['流体 → 机械运动', '机械运动 → 流体'],
+    purpose: ['动力转换', '泵送'],
+    scene: ['风能与水能', '泵与压缩机'],
+  },
   title: '蜗壳叶轮',
   type: '径向流动 ⇄ 旋转',
   desc: '从切向送水，水流推动叶片后从中心排出。反过来给叶轮输入动力，也能从中心吸气、沿蜗壳送风。',

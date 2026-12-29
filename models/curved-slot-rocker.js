@@ -40,6 +40,7 @@ function arcRail(g, z, r, a, b) {
 export default model({
   refs: [203, 210],
   cat: '连杆',
+  facets: { motion: ['摆动 → 摆动', '摆动 → 直线'], purpose: ['变速', '行程调节'], scene: ['自动化', '机床'] },
   title: '弧槽变速摇杆',
   type: '等幅摆动 → 非线性输出',
   desc: '滚销沿着随摆杆运动的弧槽行走。切换输出约束，可以让它带动另一根摇臂或沿竖直导轨移动。',

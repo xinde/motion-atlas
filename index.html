@@ -140,12 +140,23 @@
         ><input
           id="search"
           type="search"
-          placeholder="搜索图号、名称或运动，如 092、旋转变直线"
+          placeholder="搜索名称、图号或用途"
           aria-label="搜索机构"
           autocomplete="off"
         />
       </div>
-      <div id="filters"></div>
+      <div id="filters" role="group" aria-label="筛选机构"></div>
+      <div id="filterPanel" hidden>
+        <div id="filterOptions" role="group"></div>
+        <div class="filterFooter">
+          <button id="clearGroup">清除此组</button>
+          <button id="showResults" aria-live="polite"></button>
+        </div>
+      </div>
+      <div id="activeFilters" hidden>
+        <div id="chosen" role="group" aria-label="已选条件"></div>
+        <button id="clearFilters">清空筛选</button>
+      </div>
       <div class="summary">
         <span id="result" aria-live="polite"></span
         ><select id="order" aria-label="排序">

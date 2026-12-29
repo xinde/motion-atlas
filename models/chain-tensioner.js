@@ -23,6 +23,7 @@ import { nut, screw } from '../lib/helix.js'
 export default model({
   refs: [399],
   cat: '螺旋',
+  facets: { motion: ['旋转 → 直线'], purpose: ['张紧', '连接与紧固'], scene: ['起重搬运', '船舶', '手动工具'] },
   title: '双螺母收紧链环',
   type: '螺母转动 → 链环缩短',
   desc: '每个半环一边是螺杆，另一边是活动螺母。两只螺母同时调节，使链环两侧等量缩短。',

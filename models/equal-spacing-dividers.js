@@ -20,6 +20,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [410],
   cat: '量具',
+  facets: {
+    motion: ['直线 → 直线'],
+    purpose: ['计数与测量', '轨迹绘制'],
+    scene: ['测绘制图', '手动工具'],
+    also: ['绘图'],
+  },
   title: '等分划线规',
   type: '夹宽改变 → 中点定位',
   desc: '两片靠尺贴住工件两边，等长的短杆把划针留在正中。',

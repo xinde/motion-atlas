@@ -27,6 +27,11 @@ import { routing, cord } from '../lib/bands.js'
 export default model({
   refs: [23],
   cat: '带传动',
+  facets: {
+    motion: ['直线 → 直线', '旋转 → 旋转'],
+    purpose: ['张紧', '平衡与补偿'],
+    scene: ['工业传动', '输送设备'],
+  },
   title: '配重张紧机构',
   type: '带轮升降 → 自动张紧',
   desc: '右侧带轮改变高度时，配重牵引上面的带轮移动，收去多余的带长。',

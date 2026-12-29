@@ -25,6 +25,12 @@ import { gantry } from '../lib/hoist.js'
 export default model({
   refs: [315],
   cat: '钟表',
+  facets: {
+    motion: ['空间复合运动', '曲线轨迹'],
+    purpose: ['计时', '调速与稳速'],
+    scene: ['钟表', '教学演示'],
+    also: ['空间运动'],
+  },
   title: '圆锥摆',
   type: '绕轴运动 → 圆形摆迹',
   desc: '细杆保持倾斜，摆锤在水平面内画圆。转到俯视图，就能看到完整圆周。',

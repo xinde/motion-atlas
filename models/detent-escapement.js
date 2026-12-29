@@ -30,6 +30,12 @@ import { balance, impulse } from '../lib/assemblies/watch-balance.js'
 export default model({
   refs: [291, 313, 308],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表', '船舶'],
+    also: ['钟表'],
+  },
   title: '单向脱离式擒纵',
   type: '摆动一周 → 释放一齿',
   desc: '摆轮上的拨钉从一侧经过时抬起止动件，从另一侧返回时让簧片弯过。只有一个方向放行。',

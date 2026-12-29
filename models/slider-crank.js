@@ -99,6 +99,11 @@ function carriage(g, x, r, L) {
 export default model({
   refs: [92],
   cat: '连杆',
+  facets: {
+    motion: ['旋转 → 直线', '直线 → 旋转'],
+    purpose: ['往复驱动', '动力转换'],
+    scene: ['发动机', '机床', '泵与压缩机', '汽车', '金属加工'],
+  },
   title: '曲柄滑块机构',
   type: '旋转运动 → 直线往复',
   desc: '曲柄旋转，连杆推拉滑块，使它沿导轨做直线往复运动。',

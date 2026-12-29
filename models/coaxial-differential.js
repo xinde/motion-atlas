@@ -26,6 +26,7 @@ import { band } from '../lib/bands.js'
 export default model({
   refs: [55, 57],
   cat: '轮系',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['换向', '运动合成'], scene: ['工业传动'], also: ['齿轮'] },
   title: '同心双轮差动',
   type: '内外啮合 → 反向旋转',
   desc: '中间小轮同时啮合内外两轮。固定小轮轴，两只同心轮会反向转动。加上两条带，小轮还会公转。',

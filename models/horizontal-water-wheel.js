@@ -22,6 +22,7 @@ import { trough } from '../lib/assemblies/millrace.js'
 export default model({
   refs: [433],
   cat: '水轮',
+  facets: { motion: ['流体 → 机械运动'], purpose: ['动力转换'], scene: ['风能与水能'] },
   title: '卧式冲击水轮',
   type: '斜向水流 → 立轴旋转',
   desc: '水从斜槽落到水平轮盘的一侧，推着弯曲叶片绕竖直轴旋转。落水从叶片之间排走。',

@@ -20,6 +20,7 @@ import { timber } from '../lib/assemblies/woodwork.js'
 export default model({
   refs: [381],
   cat: '夹持',
+  facets: { motion: ['直线 → 直线'], purpose: ['夹紧', '增力'], scene: ['木工', '手动工具'] },
   title: '双楔木工夹',
   type: '沿槽推进 → 两侧夹紧',
   desc: '把两片楔块沿斜面推入，平行内侧面便会同时靠近木板。',

@@ -31,6 +31,7 @@ import { pad } from '../lib/assemblies/sliding-pad.js'
 export default model({
   refs: [178],
   cat: '连杆',
+  facets: { motion: ['旋转 → 直线'], purpose: ['变速', '往复驱动'], scene: ['机床', '自动化'], also: ['凸轮'] },
   title: '偏心环槽曲柄',
   type: '等速回转 → 变速往复',
   desc: '长槽曲柄扫过一个固定圆环。销轴同时受两条槽约束，因而到驱动轴的距离不断变化。',

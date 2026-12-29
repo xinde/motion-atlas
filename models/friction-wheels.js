@@ -18,6 +18,7 @@ import {
 export default model({
   refs: [32, 45],
   cat: '摩擦',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['动力传递', '换向'], scene: ['工业传动', '输送设备'] },
   title: '摩擦轮传动',
   type: '滚动接触 → 反向旋转',
   desc: '两只轮子的外圆靠摩擦传递运动。切换沟槽轮，从上方观察相互嵌合的轮缘。',

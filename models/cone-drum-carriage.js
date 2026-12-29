@@ -25,6 +25,7 @@ import { cord, routing } from '../lib/bands.js'
 export default model({
   refs: [358],
   cat: '带传动',
+  facets: { motion: ['旋转 → 直线'], purpose: ['进给', '变速'], scene: ['机床'] },
   title: '锥鼓牵引滑台',
   type: '等角转动 → 可变进给',
   desc: '同样转过一个角度，在锥鼓粗端能卷入更多绳索，因而滑台移动得更远。',

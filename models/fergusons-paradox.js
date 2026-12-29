@@ -25,6 +25,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [504],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['换向', '减速', '运动合成'],
+    scene: ['教学演示'],
+    also: ['齿轮'],
+  },
   title: '弗格森机械悖论',
   type: '公转 → 三个不同转向',
   desc: '同一根轴上的三只输出轮只差一齿。中间轮的标记始终指向同一方向，相邻两轮的标记却缓慢地向两边分开。',

@@ -29,6 +29,7 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [398],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度'], scene: ['纺织与缝纫', '自动化'], also: ['间歇'] },
   title: '三瓣槽轮曲柄',
   type: '连续旋转 → 间歇回转',
   desc: '三瓣槽迫使滑杆往返推拉小曲柄。槽内特意留出的圆弧段会让输出轴短暂停转。',

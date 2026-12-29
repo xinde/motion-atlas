@@ -33,6 +33,7 @@ import {
 export default model({
   refs: [89, 90],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动', '配气与控流'], scene: ['发动机', '自动化'] },
   title: '偏心轮与滑框',
   type: '偏心旋转 → 直线往复',
   desc: '偏心轮转动时，圆环抱住轮缘跟随轮心运动。把圆环换成长框，可以消除推杆的摆动。',

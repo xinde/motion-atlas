@@ -24,6 +24,12 @@ import { toothCount, driver, lift, ratchetStep } from '../lib/assemblies/pawl-dr
 export default model({
   refs: [121, 155, 415],
   cat: '棘轮',
+  facets: {
+    motion: ['往复 → 步进', '直线 → 旋转'],
+    purpose: ['进给', '换向'],
+    scene: ['机床', '自动化'],
+    also: ['间歇'],
+  },
   title: '可逆棘轮进给',
   type: '推杆往复 → 可逆步进',
   desc: '把棘爪换到另一边，进给轴便反向转动。可比较圆盘和弯臂两种驱动。',

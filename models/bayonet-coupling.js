@@ -25,6 +25,11 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [245],
   cat: '联轴器',
+  facets: {
+    motion: ['直线 → 旋转', '触发 → 启停'],
+    purpose: ['连接与紧固', '锁定与释放'],
+    scene: ['管道系统', '手动工具'],
+  },
   title: '卡口接头',
   type: '轴向推入 → 转动锁定',
   desc: '圆销先沿直槽落下，再进入横槽。锁定后，直接往上拉也不能脱开。',

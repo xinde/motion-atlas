@@ -24,6 +24,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [39],
   cat: '轮系',
+  facets: { motion: ['直线 → 旋转'], purpose: ['增速', '动力转换'], scene: ['发动机'], also: ['齿轮', '连杆'] },
   title: '瓦特太阳行星机构',
   type: '连杆往复 → 飞轮旋转',
   desc: '行星轮与连杆刚性连接，绕太阳轮公转。两只轮齿数相等时，连杆往复一次，飞轮转两圈。',

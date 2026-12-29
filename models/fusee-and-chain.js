@@ -27,6 +27,7 @@ import { cord } from '../lib/bands.js'
 export default model({
   refs: [46],
   cat: '钟表',
+  facets: { motion: ['旋转 → 旋转'], purpose: ['平衡与补偿', '动力传递'], scene: ['钟表'] },
   title: '芝麻链均力器',
   type: '发条释能 → 变力臂传动',
   desc: '链条在发条盒和锥形塔轮之间转移。发条松弛时，拉力作用在塔轮更大的半径上。',

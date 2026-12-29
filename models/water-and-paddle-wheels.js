@@ -25,6 +25,11 @@ import { trough } from '../lib/assemblies/millrace.js'
 export default model({
   refs: [430, 431, 432, 487],
   cat: '水轮',
+  facets: {
+    motion: ['流体 → 机械运动', '机械运动 → 流体'],
+    purpose: ['动力转换', '推进与操舵'],
+    scene: ['风能与水能', '船舶', '农业机械'],
+  },
   title: '立式水轮与明轮',
   type: '水流 ⇄ 转动',
   desc: '改变水流进入的位置，比较叶板两侧的受力方向。把动力接到轴端，轮子也可以反过来拨水推进。',

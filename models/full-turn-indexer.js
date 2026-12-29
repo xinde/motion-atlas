@@ -22,6 +22,7 @@ import { gear } from '../lib/gears.js'
 export default model({
   refs: [211],
   cat: '间歇',
+  facets: { motion: ['旋转 → 间歇'], purpose: ['分度'], scene: ['自动化', '机床'], also: ['齿轮'] },
   title: '扇齿整周分度',
   type: '输入一圈 → 间歇一圈',
   desc: '主动轮只保留一段齿，经过小轮时让它快速转过一整圈，接着进入停歇。',

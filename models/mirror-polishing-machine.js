@@ -24,6 +24,12 @@ import { ratchet, ratchetPawl } from '../lib/ratchet.js'
 export default model({
   refs: [370],
   cat: '连杆',
+  facets: {
+    motion: ['曲线轨迹', '旋转 → 摆动'],
+    purpose: ['研磨与抛光', '运动合成'],
+    scene: ['机床', '仪器仪表'],
+    also: ['加工'],
+  },
   title: '镜面复合抛光机构',
   type: '偏心摆动 → 复合研磨',
   desc: '长杆一端由曲柄带动，另一端在导销附近一边滑动一边摆动。装在长杆上的镜盘还会逐齿转动。',

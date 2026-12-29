@@ -1,1 +1,0 @@
-import{Z as e,ct as t,mt as n}from"./solid-y0F3NXkW.js";function r(n){let r=t(n);return r.rotation.x=e,r}function i(e,t,r,i,a=.113,o=.19){return n(e,t,0,0,(r+i)/2,o,a,i-r,.008)}export{i as n,r as t};

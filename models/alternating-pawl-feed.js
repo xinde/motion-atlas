@@ -34,6 +34,12 @@ import { driver, lift } from '../lib/assemblies/pawl-drives.js'
 export default model({
   refs: [77, 78, 236, 79, 206],
   cat: '棘轮',
+  facets: {
+    motion: ['摆动 → 旋转', '往复 → 步进'],
+    purpose: ['单向传动', '进给'],
+    scene: ['机床', '自动化'],
+    also: ['间歇'],
+  },
   title: '双爪交替进给',
   type: '双向摆动 → 单向转动',
   desc: '两路棘爪交替推轮。一个越过齿背时，另一个正把轮子向前推。',

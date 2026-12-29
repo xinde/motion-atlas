@@ -19,6 +19,7 @@ import {
 export default model({
   refs: [413],
   cat: '摩擦',
+  facets: { motion: ['直线 → 直线', '旋转 → 旋转'], purpose: ['夹紧', '动力传递'], scene: ['工业传动'] },
   title: '压紧式橡胶摩擦轮',
   type: '轴向夹紧 → 径向胀大',
   desc: '两块金属夹板挤压橡胶盘，使它的边缘向外伸出，逐渐压入另一只轮的 V 形槽。',

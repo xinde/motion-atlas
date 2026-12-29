@@ -26,6 +26,7 @@ import { bandY } from '../lib/pumps.js'
 export default model({
   refs: [496],
   cat: '加工',
+  facets: { motion: ['旋转 → 旋转', '旋转 → 直线'], purpose: ['进给', '变速'], scene: ['纺织与缝纫'] },
   title: '牵伸加捻机构',
   type: '差速牵伸 → 加捻卷绕',
   desc: '前排辊比后排辊转得快，纤维束在两排之间被拉细，再由旋转的锭翼加捻，卷到下方筒管上。',

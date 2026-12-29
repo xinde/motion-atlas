@@ -25,6 +25,12 @@ import { connecting } from '../lib/linkage.js'
 export default model({
   refs: [246],
   cat: '绘图',
+  facets: {
+    motion: ['曲线轨迹', '直线 → 直线'],
+    purpose: ['轨迹绘制', '行程调节'],
+    scene: ['测绘制图', '机床'],
+    also: ['连杆'],
+  },
   title: '缩放描图仪',
   type: '描点移动 → 等比复制',
   desc: '沿小图形移动描针，另一支笔就按比例画出放大的图形。两支笔始终与固定支点共线。',

@@ -22,6 +22,11 @@ import {
 export default model({
   refs: [373],
   cat: '量具',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['计数与测量'],
+    scene: ['仪器仪表', '教学演示'],
+  },
   title: '滚动阻力演示车',
   type: '车轮滚动 → 弹簧指示',
   desc: '试验车停在转鼓上方，拉簧的伸长表示水平方向的牵引阻力。',

@@ -23,6 +23,12 @@ import { bandY } from '../lib/pumps.js'
 export default model({
   refs: [464],
   cat: '水力',
+  facets: {
+    motion: ['流体 → 流体'],
+    purpose: ['配气与控流', '泵送'],
+    scene: ['教学演示', '供水与灌溉'],
+    also: ['气动'],
+  },
   title: '希罗喷泉',
   type: '水位差 → 空气传压喷水',
   desc: '上盘的水沿右管流到底瓶，压缩空气。空气经另一根管子进入中瓶，把水挤进中央喷管。',

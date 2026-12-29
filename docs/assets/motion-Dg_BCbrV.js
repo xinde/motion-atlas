@@ -1,1 +1,0 @@
-import{Q as e,at as t,ht as n,p as r}from"./solid-y0F3NXkW.js";var i=t=>Math.floor(t/e),a=(e,r)=>[e[0]*t(r)-e[1]*n(r),e[0]*n(r)+e[1]*t(r)];function o(e,t,n){return r((e-t)/(n-t),0,1)}export{o as n,a as r,i as t};

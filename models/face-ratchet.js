@@ -28,6 +28,12 @@ import { gearbox } from '../lib/bevel.js'
 export default model({
   refs: [83, 237],
   cat: '棘轮',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['分度', '单向传动'],
+    scene: ['机床', '自动化'],
+    also: ['间歇'],
+  },
   title: '端面棘齿传动',
   type: '往复摆动 → 端面分度',
   desc: '爪尖落在水平轮的上端面。工作行程推过一个齿，回程时沿着斜面爬回。',

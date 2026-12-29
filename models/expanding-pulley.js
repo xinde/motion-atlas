@@ -31,6 +31,7 @@ import { gear, profile } from '../lib/gears.js'
 export default model({
   refs: [224],
   cat: '带传动',
+  facets: { motion: ['旋转 → 直线'], purpose: ['变速', '张紧'], scene: ['工业传动', '机床'] },
   title: '可胀带轮',
   type: '转动槽盘 → 轮径变化',
   desc: '转动调节小齿轮，六条曲槽会同时向外推轮辐。每段轮缘都沿自己的径向移动。',

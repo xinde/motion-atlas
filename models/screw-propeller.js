@@ -26,6 +26,7 @@ import { sweep } from '../lib/helix.js'
 export default model({
   refs: [488],
   cat: '船舶',
+  facets: { motion: ['机械运动 → 流体', '旋转 → 直线'], purpose: ['推进与操舵'], scene: ['船舶'] },
   title: '螺旋桨',
   type: '轴的旋转 → 轴向推进',
   desc: '桨叶是一段带有螺距的扭曲翼面。靠近轴心的叶根倾角较大，靠近外缘的叶尖较平缓。',

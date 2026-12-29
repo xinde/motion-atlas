@@ -25,6 +25,7 @@ import { housing, apertures } from '../lib/assemblies/rotor-housing.js'
 export default model({
   refs: [428],
   cat: '活塞',
+  facets: { motion: ['流体 → 机械运动', '旋转 → 旋转'], purpose: ['动力转换'], scene: ['发动机'] },
   title: '柔性衬套滚轮机',
   type: '滚轮公转 → 柔性边界变形',
   desc: '三根辐臂带着滚轮沿圆周移动。柔性衬套贴着滚轮外缘，把滚轮与外壳之间分成变化的空间。',

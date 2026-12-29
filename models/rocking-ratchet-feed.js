@@ -28,6 +28,12 @@ import { toothCount, steps, driver, lift, ratchetStep } from '../lib/assemblies/
 export default model({
   refs: [75, 225, 235, 232, 277],
   cat: '棘轮',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['进给', '单向传动'],
+    scene: ['机床', '自动化'],
+    also: ['间歇'],
+  },
   title: '摇臂棘轮进给',
   type: '往复摆动 → 间歇转动',
   desc: '棘爪随摇臂前进时推着棘轮走，返程时沿齿背抬起，越过齿尖。',

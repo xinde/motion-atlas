@@ -22,6 +22,7 @@ import { groovedDisk, cam, polar, rollerHeight, roller } from '../lib/cam.js'
 export default model({
   refs: [96, 97],
   cat: '凸轮',
+  facets: { motion: ['旋转 → 直线'], purpose: ['往复驱动'], scene: ['自动化', '纺织与缝纫'] },
   title: '心形凸轮',
   type: '匀速旋转 → 往复推移',
   desc: '随着心形轮廓的半径增大，滚子向外移动。过了最远点，滚子沿另一侧回到起点。',

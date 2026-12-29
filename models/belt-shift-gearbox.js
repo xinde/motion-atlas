@@ -24,6 +24,12 @@ import { gear, meshAngle } from '../lib/gears.js'
 export default model({
   refs: [58, 59],
   cat: '轮系',
+  facets: {
+    motion: ['旋转 → 旋转'],
+    purpose: ['变速', '减速', '离合'],
+    scene: ['机床', '工业传动'],
+    also: ['带传动', '齿轮'],
+  },
   title: '移带式齿轮变速箱',
   type: '输入换挡 → 分级变速',
   desc: '把皮带移到不同轮上，选择与之相连的那组齿轮。选空挡时带轮空转，输出停止。',

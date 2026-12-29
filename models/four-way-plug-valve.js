@@ -47,6 +47,11 @@ function arc(r, a, b, n = 48) {
 export default model({
   refs: [395],
   cat: '配气',
+  facets: {
+    motion: ['触发 → 启停', '机械运动 → 流体'],
+    purpose: ['配气与控流', '换向'],
+    scene: ['发动机', '管道系统'],
+  },
   title: '四通换向旋塞',
   type: '四分之一圈 → 气路换向',
   desc: '旋塞有两道互相隔开的弯槽。转过 90°，上方进气管和下方排气管便交换它们所接的左右气口。',

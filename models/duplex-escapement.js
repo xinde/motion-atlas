@@ -25,6 +25,12 @@ import { balance, impulse } from '../lib/assemblies/watch-balance.js'
 export default model({
   refs: [293],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '双联擒纵机构',
   type: '双齿列 → 锁止与冲量',
   desc: '同一只轮上有两组齿。外缘齿控制锁止，端面销在放行时把冲量交给摆轮。',

@@ -23,6 +23,11 @@ import { rate, spindle, collar } from '../lib/assemblies/governor-spindle.js'
 export default model({
   refs: [147],
   cat: '调速',
+  facets: {
+    motion: ['状态变化 → 位移', '旋转 → 直线'],
+    purpose: ['调速与稳速'],
+    scene: ['发动机', '工业传动'],
+  },
   title: '翼片阻力调速器',
   type: '翼片滞后 → 横梁抬高',
   desc: '两片翼板受到空气阻力，横梁相对主轴滞后，滚子沿着端面斜坡爬升。',

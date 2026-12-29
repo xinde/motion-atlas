@@ -22,6 +22,7 @@ import { fanCase, flap } from '../lib/assemblies/valve-chambers.js'
 export default model({
   refs: [422],
   cat: '活塞',
+  facets: { motion: ['流体 → 机械运动', '摆动 → 摆动'], purpose: ['动力转换', '往复驱动'], scene: ['发动机'] },
   title: '扇形摆动活塞',
   type: '交替进气 → 轴往复转动',
   desc: '扇形腔内的隔板就是活塞。两侧轮流进气和排气，活塞和底部的轴一起摆动。',

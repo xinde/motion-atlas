@@ -19,6 +19,7 @@ import { board, tickMarks } from '../lib/drawing.js'
 export default model({
   refs: [323],
   cat: '绘图',
+  facets: { motion: ['旋转 → 直线'], purpose: ['导向与支承', '轨迹绘制'], scene: ['测绘制图'] },
   title: '滚轮平行尺',
   type: '滚轮同步 → 直线平移',
   desc: '两只同直径的小轮固定在同一根轴上。沿图板推动尺身，两端走过同样的距离。',

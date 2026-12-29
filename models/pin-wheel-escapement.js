@@ -4,6 +4,12 @@ import { anchorFrame } from '../lib/assemblies/anchor-frame.js'
 export default model({
   refs: [292, 297, 304],
   cat: '擒纵',
+  facets: {
+    motion: ['往复 → 步进', '摆动 → 旋转'],
+    purpose: ['计时', '锁定与释放'],
+    scene: ['钟表'],
+    also: ['钟表'],
+  },
   title: '销钉轮擒纵',
   type: '双爪交替 → 分步放行',
   desc: '用一圈凸起的圆销代替轮齿。两只爪交替扣住销钉，使钟轮按摆动的节奏前进。',

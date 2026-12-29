@@ -25,6 +25,7 @@ import {
 export default model({
   refs: [100],
   cat: '连杆',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['往复驱动', '行程调节'], scene: ['机床', '金属加工'] },
   title: '摆动导杆机构',
   type: '匀速旋转 → 快回摆动',
   desc: '滑块在导杆长槽中来回滑动，导杆在一个方向上摆得更快。',

@@ -26,6 +26,12 @@ import { crankDisk } from '../lib/linkage.js'
 export default model({
   refs: [344, 345],
   cat: '活塞',
+  facets: {
+    motion: ['旋转 → 直线', '旋转 → 摆动', '直线 → 旋转'],
+    purpose: ['动力转换', '往复驱动'],
+    scene: ['发动机', '船舶'],
+    also: ['连杆'],
+  },
   title: '摆动气缸机构',
   type: '曲柄回转 → 缸体摆动',
   desc: '连杆直接连在活塞上，气缸自己绕耳轴摆动，对准曲柄销的方向。',

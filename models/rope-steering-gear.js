@@ -29,6 +29,7 @@ import { wheel } from '../lib/runner.js'
 export default model({
   refs: [490],
   cat: '船舶',
+  facets: { motion: ['旋转 → 摆动'], purpose: ['推进与操舵', '动力传递'], scene: ['船舶'], also: ['滑轮'] },
   title: '绳索操舵装置',
   type: '舵轮转动 → 舵柄摆动',
   desc: '转动舵轮，卷筒一边收绳，一边放绳。两根绳经过导轮后拉动同一根舵柄，使舵轴转向。',
