@@ -6,7 +6,7 @@
     "dev": "node scripts/catalog.mjs && vite",
     "new:model": "node scripts/new-model.mjs",
     "test:pilot": "node scripts/pilot.mjs",
-    "test:modern": "node scripts/modern.mjs",
+    "test:modern": "node scripts/modern.mjs && node scripts/projects.mjs",
     "test:everyday": "node scripts/test-everyday.mjs",
     "test:filters": "node scripts/test-filters.mjs",
     "catalog": "node scripts/catalog.mjs",

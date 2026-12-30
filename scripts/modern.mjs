@@ -25,14 +25,16 @@ for (const spec of modern) {
   assert.equal(spec.refs.length, 0)
   const item = resolve('#' + spec.key).item
   assert(item.modern)
-  for (const term of ['E' + spec.legacy, 'EXT. ' + spec.legacy, '#' + spec.key]) {
+  for (const term of spec.project
+    ? [spec.key.toUpperCase(), '#' + spec.key, 'p' + spec.project]
+    : ['E' + spec.legacy, 'EXT. ' + spec.legacy, '#' + spec.key]) {
     assert.deepEqual(
       catalog.filter(m => match(m, term)),
       [item]
     )
   }
-  assert.equal(resolve('#E' + spec.legacy).item, item)
-  assert.notEqual(resolve('#b' + spec.legacy).item, item)
+  assert.equal(resolve(spec.project ? '#P' + spec.project : '#E' + spec.legacy).item, item)
+  assert.notEqual(resolve('#b' + (spec.legacy || spec.project)).item, item)
   for (const values of settings(spec, 2, 3)) {
     const view = [-450.25, 1, 2, 3, 4, 5, 6]
     const link = modelLink(spec, undefined, values, view),

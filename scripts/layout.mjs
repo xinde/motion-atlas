@@ -35,3 +35,36 @@ export async function checkLayout(page, width, height) {
     width + '×' + height + ' ' + (await page.locator('h1').textContent()) + ' ' + fields.join(',')
   )
 }
+
+// Let the real IntersectionObserver assign preview URLs. Off-screen cards
+// must stay lazy, including in a fully cached offline collection.
+export async function checkGalleryPreviews(page) {
+  const gallery = page.locator('.gallery')
+  const total = await gallery.locator('img').count()
+  assert(total > 0)
+  let visited = 0
+  while (visited < total) {
+    const next = gallery.locator('img').nth(visited)
+    await next.evaluate(img => img.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    await page.waitForFunction(i => document.querySelectorAll('.gallery img')[i]?.hasAttribute('src'), visited)
+    visited = await gallery.evaluate(el => {
+      const images = Array.from(el.querySelectorAll('img'))
+      const i = images.findIndex(img => !img.hasAttribute('src'))
+      return i < 0 ? images.length : i
+    })
+  }
+  const failures = await gallery.evaluate(async el => {
+    const images = Array.from(el.querySelectorAll('img'))
+    await Promise.all(images.map(img => img.decode().catch(() => {})))
+    return images
+      .filter(
+        img =>
+          !img.naturalWidth ||
+          img.classList.contains('placeholder') ||
+          img.getAttribute('src') !== img.dataset.src
+      )
+      .map(img => img.dataset.src)
+  })
+  assert.deepEqual(failures, [])
+  await page.locator('.gridScroll').evaluate(el => (el.scrollTop = 0))
+}

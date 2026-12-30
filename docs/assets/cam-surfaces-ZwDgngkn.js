@@ -1,1 +1,0 @@
-import{K as e,et as t,gt as n}from"./solid-BPYMb1Jc.js";import{a as r}from"./helix-DDyvMGdo.js";function i(i,a,o,s=0,c=e,l=180){return r(i,a,e=>{let r=s+(c-s)*e,i=t(r),a=n(r);return o(r).map(([e,t])=>[e*i,e*a,t])},l)}export{i as t};

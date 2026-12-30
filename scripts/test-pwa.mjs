@@ -8,6 +8,7 @@ import { extname } from 'node:path'
 import { strict as assert } from 'node:assert'
 import { catalog, resolve, refName, configFor } from '../lib/routes.js'
 import { entries } from './common.mjs'
+import { checkGalleryPreviews } from './layout.mjs'
 import { englishName } from '../lib/i18n.js'
 
 const worker = readFileSync('docs/sw.js', 'utf8')
@@ -555,11 +556,7 @@ async function checkOfflineCollection() {
   await click('#all')
   await click('#modern')
   assert.equal(await page.locator('.gallery button').count(), added.length)
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('.gallery img')].every(
-      img => img.naturalWidth > 0 && !img.classList.contains('placeholder')
-    )
-  )
+  await checkGalleryPreviews(page)
   await click('#modern')
   await click('#close')
   console.log('Offline modern collection and previews passed for', added.length, 'models')

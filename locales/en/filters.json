@@ -18,7 +18,9 @@
     "机械运动 → 流体": "Mechanical → fluid",
     "流体 → 流体": "Fluid → fluid",
     "状态变化 → 位移": "Sensing → displacement",
-    "电磁 → 直线": "Electromagnetic → linear"
+    "电磁 → 直线": "Electromagnetic → linear",
+    "静电 → 直线": "Electrostatic → linear",
+    "柔性变形": "Elastic deformation"
   },
   "purpose": {
     "动力传递": "Power transmission",
@@ -53,7 +55,12 @@
     "推进与操舵": "Propulsion & steering",
     "连接与紧固": "Joining & fastening",
     "通光调节": "Light control",
-    "压缩": "Compression"
+    "压缩": "Compression",
+    "减振与缓冲": "Damping",
+    "折叠与展开": "Folding",
+    "分离与分拣": "Separation & sorting",
+    "密封": "Sealing",
+    "切换与联锁": "Switching & interlocks"
   },
   "scene": {
     "汽车": "Automotive",
@@ -83,6 +90,13 @@
     "音响与电子": "Audio & electronics",
     "家用电器": "Home appliances",
     "增材制造": "3D printing",
-    "机器人": "Robotics"
+    "机器人": "Robotics",
+    "办公文具": "Office & stationery",
+    "运动器材": "Sports equipment",
+    "公共交通": "Public transport",
+    "骑行与代步": "Cycling & mobility",
+    "清洁护理": "Cleaning & care",
+    "包装设备": "Packaging",
+    "微机电": "MEMS"
   }
 }

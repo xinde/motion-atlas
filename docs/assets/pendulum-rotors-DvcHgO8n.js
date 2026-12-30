@@ -1,1 +1,0 @@
-import{A as e,D as t,E as n,F as r,H as i,K as a,N as o,T as s,a as c}from"./solid-BPYMb1Jc.js";function l(l,u,d,f,p,m=i){let h=t(l,u,d,f);e(h,r,0,0,0,.271,c,.197);for(let e=0;e<3;e++){let i=t(h);i.rotation.z=a*e/3,s(i,m,p/2+.068,0,0,p-.215,.108,.141),n(i,o,p-.071,0,0,.078,.181),n(i,r,.383,0,.183,.069,.296)}return h}export{l as t};

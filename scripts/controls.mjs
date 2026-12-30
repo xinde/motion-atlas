@@ -24,6 +24,13 @@ function signature(m, p) {
       pose.push(o.visible ? 1 : 0, o.material.color.getHex(), ...o.matrixWorld.elements)
       if (t === 0.127 || pos.version) {
         pose.push(pos.count)
+        // Supplement the regular stride with interior samples. On a grid the
+        // stride can otherwise land on the same clamped edge in every row.
+        if (pos.version)
+          for (const fraction of [0.137, 0.291, 0.443, 0.582, 0.713, 0.926]) {
+            const j = Math.floor(pos.count * fraction)
+            pose.push(pos.getX(j), pos.getY(j), pos.getZ(j))
+          }
         for (let j = 0; j < pos.count; j += Math.max(1, Math.floor(pos.count / 11))) {
           pose.push(pos.getX(j), pos.getY(j), pos.getZ(j))
         }

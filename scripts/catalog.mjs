@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { entries, thumbnail, revision } from './common.mjs'
 import { attributes, axes, vocabulary } from '../lib/facets.js'
+import { topicOf, topics } from '../lib/everyday.js'
+import parts from '../locales/en/parts.json' with { type: 'json' }
 import { book, declaration, original, platePage } from '../lib/book.js'
 import { normalize, refId, format } from '../lib/model.js'
 
@@ -46,12 +48,14 @@ const items = entries.map(m => {
   assert(!ids.has(m.key) && !titles.has(m.title), '重复机构 ' + m.title)
   ids.add(m.key)
   titles.add(m.title)
-  if (m.modern) assert(m.legacy && !m.refs.length, 'Modern examples cannot use book numbers')
+  if (m.modern) assert((m.legacy || m.project) && !m.refs.length, 'Modern examples cannot use book numbers')
+  if (m.project)
+    assert(m.modern && !m.legacy && Number.isInteger(m.project) && m.project > 0, 'Invalid project ID')
   if (m.legacy) {
     assert(!legacy.has(m.legacy), '旧链接冲突 ' + m.legacy)
     legacy.add(m.legacy)
   }
-  assert(m.refs.length || m.legacy, m.title + ' 编号缺失')
+  assert(m.refs.length || m.legacy || m.project, m.title + ' 编号缺失')
   for (const n of m.refs) {
     assert(Number.isInteger(n) && n >= 1 && n <= 507, m.title + ' 编号错误')
     assert(!refs.has(n), n + ' 号重复归类于 ' + refs.get(n) + ' 和 ' + m.title)
@@ -102,6 +106,7 @@ const items = entries.map(m => {
     m.facets,
     fs.existsSync(path) ? revision(fs.readFileSync(path)) : '',
     ...(m.modern ? ['modern'] : []),
+    ...(m.project ? [m.project] : []),
   ]
 })
 const missing = Array.from({ length: 507 }, (_, i) => i + 1).filter(n => !refs.has(n))
@@ -198,14 +203,14 @@ if (!missing.length) {
   lines.push(
     '## 现代生活',
     '',
-    '[打开现代生活合集](' + site + '?open=modern) · [更多选题](MODERN.md)',
+    '[打开现代生活合集](' + site + '?open=modern) · [按生活场景浏览](MODERN.md)',
     '',
     ...extra
       .filter(m => m.modern)
       .map(
         m =>
-          '- [E' +
-          m.legacy +
+          '- [' +
+          (m.project ? m.key.toUpperCase() : 'E' + m.legacy) +
           ' ' +
           m.title +
           '](' +
@@ -229,4 +234,43 @@ if (!missing.length) {
     ''
   )
   emit('CATALOG.md', lines.join('\n'))
+  // The opening guide and bibliography are hand-written. The P-series
+  // tables are derived from the very same modules used by the viewer.
+  const marker = '<!-- Generated topic links -->'
+  const introduction = fs.readFileSync('MODERN.md', 'utf8').split(marker)
+  assert.equal(introduction.length, 2, 'Expected one topic index marker in MODERN.md')
+  const index = [introduction[0] + marker, '', '| 专题 · Topic | 编号 · Codes |', '| --- | --- |']
+  const groups = new Map()
+  for (const m of extra.filter(m => m.project)) {
+    const id = topicOf(m)
+    assert(topics[id], 'Missing topic for ' + m.key)
+    if (!groups.has(id)) groups.set(id, [])
+    groups.get(id).push(m)
+  }
+  for (const [id, models] of groups) {
+    const range = [models[0], models.at(-1)].map(m => m.key.toUpperCase()).join(' – ')
+    index.push('| [' + topics[id].join(' · ') + '](#group-' + id + ') | ' + range + ' |')
+  }
+  for (const [id, models] of groups) {
+    index.push(
+      '',
+      '<a id="group-' + id + '"></a>',
+      '',
+      '### [' + topics[id].join(' · ') + '](' + site + '?open=modern&topic=' + id + ')',
+      '',
+      '| 互动模型 · Model | 观察重点 · What to watch | 参数 · Controls |',
+      '| --- | --- | --- |'
+    )
+    for (const m of models) {
+      const controls = m.controls.map(c => c.name)
+      const link = '[' + m.key.toUpperCase() + ' ' + m.title + '](' + site + '#' + m.key + ')'
+      const row = [
+        link + '<br>' + m.english.title,
+        m.desc + '<br>' + m.english.summary,
+        controls.join('、') + '<br>' + controls.map(s => parts[s] || s).join(' · '),
+      ]
+      index.push('| ' + row.map(text => text.replaceAll('|', '&#124;')).join(' | ') + ' |')
+    }
+  }
+  emit('MODERN.md', index.join('\n') + '\n')
 }

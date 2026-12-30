@@ -1,0 +1,1 @@
+import{D as e,F as t,G as n,L as r,T as i}from"./solid-D5f6J1Dv.js";import{s as a}from"./flow-B5SxC91x.js";function o(o,s,c,l,u,d){let f=e(o,s,c,l);i(f,r,0,-.073,0,u,.127,d+.205);for(let e of[-1,1])i(f,t,0,.151,e*(d+.099)/2,u,.371,.101);return a(i(f,n,0,.085,0,u,.156,d)),f}export{o as t};

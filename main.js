@@ -257,10 +257,12 @@ if (thumb) {
   const shortcut = new URL(location.href)
   const open = shortcut.searchParams.get('open')
   if (['library', 'modern', 'saved', 'offline', 'sources'].includes(open)) {
+    const topic = open === 'modern' ? shortcut.searchParams.get('topic') : null
+    if (topic !== null) shortcut.searchParams.delete('topic')
     shortcut.searchParams.delete('open')
     history.replaceState(null, '', shortcut)
     if (open === 'offline') offline.open()
     else if (open === 'sources') browser.sources()
-    else browser.open(open === 'library' ? 'default' : open)
+    else browser.open(open === 'library' ? 'default' : open, topic)
   }
 }

@@ -6,7 +6,7 @@
 
 Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four earlier extensions and ten everyday mechanisms bring the total to **344 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four earlier extensions and 200 everyday mechanisms bring the total to **534 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
 Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
@@ -14,12 +14,20 @@ Mechanism Atlas is an **independent educational project**. We created the 3D mod
 
 ## Everyday mechanisms
 
-[Open all 10 models](https://xinde.github.io/motion-atlas/?open=modern) · [200 ideas, including 190 proposals with bilingual names](MODERN.md)
+[Open all 200 models](https://xinde.github.io/motion-atlas/?open=modern) · [Bilingual index and direct links](MODERN.md)
 
-In **All mechanisms**, select **Everyday** next to the search field. It works with the four filters, saved models and offline browsing. Search `E13` for the camera iris or `013` for figure 13 in the book.
+In **All mechanisms**, choose **Everyday**, then pick one of 20 topics. You can combine a topic with any of the four filters, saved models or offline availability. Search `P013` for the multicolor pen, `E13` for the camera iris or `013` for figure 13 from the book.
+
+Try [robotics](https://xinde.github.io/motion-atlas/?open=modern&topic=9), [chassis and body](https://xinde.github.io/motion-atlas/?open=modern&topic=7) or [materials and deployables](https://xinde.github.io/motion-atlas/?open=modern&topic=19). Pause at any point and orbit the assembly to see how the parts meet.
 
 | Everyday mechanism | Try this |
 | --- | --- |
+| [P003 Sectional garage door](https://xinde.github.io/motion-atlas/#p003) | Watch from the side as adjacent hinge pins round the bend at a fixed distance. |
+| [P051 Rear derailleur](https://xinde.github.io/motion-atlas/#p051) | Change the cog and watch the cage take up chain slack. |
+| [P082 Stewart platform](https://xinde.github.io/motion-atlas/#p082) | Increase the pitch angle and identify the legs that shorten together. |
+| [P120 Carton bottom folder](https://xinde.github.io/motion-atlas/#p120) | Look underneath and scrub through the sequence of four flaps. |
+| [P183 Miura fold](https://xinde.github.io/motion-atlas/#p183) | Look down on the sheet as it contracts in two directions. |
+| [P190 Everting tube](https://xinde.github.io/motion-atlas/#p190) | Follow a band as it turns over the tip and comes to rest. |
 | [E13 Camera iris](https://xinde.github.io/motion-atlas/#m13) | Look straight on and compare the aperture at different blade counts. |
 | [E14 Umbrella frame](https://xinde.github.io/motion-atlas/#m14) | Look down the shaft to see how the runner drives all the ribs. |
 | [E15 Click pen latch](https://xinde.github.io/motion-atlas/#m15) | Compare the pen tip at 0°, 180° and 360°. |
@@ -31,7 +39,7 @@ In **All mechanisms**, select **Everyday** next to the search field. It works wi
 | [E21 Delta pick-and-place robot](https://xinde.github.io/motion-atlas/#m21) | Check how the suction cup stays level during a transfer. |
 | [E22 Mecanum rover](https://xinde.github.io/motion-atlas/#m22) | Select diagonal travel and find the two stationary hubs. |
 
-These educational cutaways simplify materials, clearances and loads. The [collection notes](MODERN.md) link to technical references for each model.
+These educational cutaways simplify materials, clearances and loads. The [collection index](MODERN.md) lists each model’s controls and what to look for.
 
 ## Choose a language
 
@@ -87,7 +95,7 @@ If a model takes longer than ten seconds to load, you can continue waiting, chec
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **344 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **534 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
 
 For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
@@ -116,13 +124,14 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | `npm run catalog` | Validate numbers, presets, and parameters. Regenerate the site index and figure table. |
 | `npm test` | Check code, translations, routes, kinematics, model geometry, controls, continuity, and connections. |
 | `npm run test:fit -- 92 --all --steps=120` | Sample moving surfaces for intersections in figure 92. |
+| `npm run test:fit -- p001-190 --all --glass --interior=4 --steps=161 --turns=2` | Sample moving surfaces over two turns at parameter limits and interior values. |
 | `npm run test:joins -- --precise --steps=8` | Check assembly connections using mesh surface distances. |
 | `npm run thumbnails -- --missing` | Render missing WebP thumbnails. |
 | `npm run thumbnails -- 92 507` | Regenerate the cards for the specified figures. |
 | `npm run test:language` | Check browser language detection, switching, bilingual search, saved views, and responsive layouts. |
 | `npm run test:browser -- --all` | Check interactions and open all 507 figures. Add `--adjust` to test parameter changes and resets. |
 | `npm run build` | Regenerate the index, build the site in `docs/`, create the service worker and offline batches, and check the release. |
-| `npm run test:pwa -- --all` | Test installability, offline startup, every figure, download recovery, updates, and cache cleanup. |
+| `npm run test:pwa -- --all` | Test installability, offline startup, every book figure and everyday model, download recovery, updates, and cache cleanup. |
 | `npm run icons` | Generate launcher icons from the project’s vector mark. |
 | `npm run screens` | Capture both languages on desktop and mobile for the install previews and READMEs. |
 | `npm run preview` | Serve the production build locally. |

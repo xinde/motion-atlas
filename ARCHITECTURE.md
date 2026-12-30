@@ -92,7 +92,7 @@ index.html + main.js
 
 ## 编号、预设与分享
 
-**图号**来自原书，同一图号仅允许归到一个条目。**条目**是一套参数化装配和一张目录卡片。能通过同一装配表现的视图、阶段与结构变体合并在一起。拓展示例保留 `#m` 编号，不占用原书编号。四个早期示例沿用原来的键，现代生活实例从 E13 开始。
+**图号**来自原书，同一图号仅允许归到一个条目。**条目**是一套参数化装配和一张目录卡片。能通过同一装配表现的视图、阶段与结构变体合并在一起。拓展示例使用独立编号。原有 `#m1` 到 `#m22` 链接全部保留，现代生活首批入口为 E13 到 E22。P001 至 P190 采用 `#p001` 到 `#p190`，不占用原书图号。
 
 - `#b301` 和 `#b300` 指向同一套双轮擒纵装配，进入时分别显示侧面和正面。
 - `#b92~1,4.56` 把曲柄半径与连杆长度分别设为 1 和 4.56。
@@ -104,7 +104,9 @@ index.html + main.js
 
 [现代生活](https://xinde.github.io/motion-atlas/?open=modern)由模型的 `modern: true` 声明加入。仅用于 `refs: []` 且有独立编号的模型。条目仍从原有目录加载，按需导入、预览、收藏、搜索和 PWA 缓存都使用同一份数据。编号 E13 对应 `#m13`，也支持输入 `#e13`。目录里点一次“现代生活”启用，点第二次返回全库。合集筛选和其他维度、收藏、离线范围取交集。
 
-[MODERN.md](MODERN.md)保留选题清单和原理参考。P 编号只用于候选讨论，不会提前占用任何模型键。新增条目时，先核对[图号索引](CATALOG.md)中的同类结构，再按新机构模板创建。模型若仅改变原理相同的构件尺寸或工况，应合并到现有参数中。
+[MODERN.md](MODERN.md)中的 P 系列目录由 `npm run catalog` 从模型说明和实际控件生成。P 编号以正整数存入 `project`，例如 `project: 51` 的路由为 `#p051`，兼容 `#P51`。卡片、缩略图、收藏键、分享和离线分包都沿用同一个稳定键。P 编号与 `legacy` 互斥。专题顺序见 [lib/everyday.js](lib/everyday.js)，0 对应首批精选，1 到 19 依次对应每 10 个 P 编号。可用 [机器人专题](https://xinde.github.io/motion-atlas/?open=modern&topic=9) 直接进入。编号直达时自动清除冲突的专题选择。
+
+新增条目时，先核对[图号索引](CATALOG.md)中的同类结构，再按新机构模板创建。模型若仅改变原理相同的构件尺寸或工况，应合并到现有参数中。
 
 ## 模型接口
 
@@ -112,7 +114,7 @@ index.html + main.js
 
 | 参数 | 约定 |
 | --- | --- |
-| `refs` | 图号数组。首个图号决定稳定的条目键。拓展示例用空数组及唯一的 `legacy` 编号 |
+| `refs` | 图号数组。首个图号决定稳定的条目键。拓展示例用空数组，并选择唯一的 `legacy` 或 `project` 编号 |
 | `cat`、`title`、`type` | 分类、中文名、运动转换 |
 | `desc`、`detail`、`keywords` | 中文简述、原理和可选检索词 |
 | `english` | 英文 `title`、`summary`、`detail`，以及需要时的 `aliases` 和 `keywords` |
@@ -122,9 +124,12 @@ index.html + main.js
 | `move(t)` | 参数为累计输入相位，单位是弧度，支持负数、倒放和直接跳转 |
 | `labels` | 使用 `tag` 将名称、局部坐标和首选引线方向绑定到真实对象 |
 | `aliases`、`presets`、`views`、`angles` | 分别按图号设置名称、参数、视角和初始角度。中英文别名使用相同图号 |
+| `project`、`modern` | P 系列使用正整数 `project` 及 `modern: true`，参见 [P051](models/rear-derailleur.js) |
 | `angle`、`legacy`、`use` | 可选的默认角度、旧链接编号和应用说明 |
 
 ### 几何约定
+
+[exhibit.js](lib/assemblies/exhibit.js) 共用支承、销帽、板件和绝对相位驱动函数。`rig` 向每个模型传递弧度 `t` 与往返进度 `(1 - cos(t)) / 2`。[flexible.js](lib/assemblies/flexible.js) 为膜片、折纸和带材复用网格，刷新法线及几何包围体，供相机与碰撞检测使用。[optics.js](lib/assemblies/optics.js) 区分光路标记和镜片实体，[road.js](lib/assemblies/road.js) 统一车轮的局部轴线。
 
 X 向右，Y 向上，Z 指向观察者。角度控件使用有单位的读数，几何计算使用弧度。先调用 `bench` 创建底座，随后按轴向依次放置各级构件。俯仰到下方时查看器自动隐藏底座。
 
@@ -153,6 +158,9 @@ X 向右，Y 向上，Z 指向观察者。角度控件使用有单位的读数�
 npm run catalog
 npm run test:models -- 92 93
 npm run test:fit -- slider-crank --all --steps=120
+npm run test:fit -- projects --all --steps=161 --turns=2 --interior=4
+npm run test:fit -- p001-010 --all --glass
+npm run test:joins -- projects --all --precise --steps=13
 npm run test:joins -- slider-crank scotch-yoke --precise --steps=12
 npm run thumbnails -- slider-crank scotch-yoke
 ```
@@ -161,7 +169,7 @@ npm run thumbnails -- slider-crank scotch-yoke
 
 ### 测试检查什么
 
-- [modern.mjs](scripts/modern.mjs) 验证带长、闭链、气腔方向、传动比等约束。[test-everyday.mjs](scripts/test-everyday.mjs) 检查合集、编号、控件、语言、手机布局和分享链接。
+- [modern.mjs](scripts/modern.mjs) 验证带长、闭链、气腔方向、传动比等约束。[projects.mjs](scripts/projects.mjs) 核对所有 P 编号、专题和独立实现，并直接测量关节与曲面几何，例如平台支腿长度、三浦折痕、鸭嘴阀唇口及外翻管材料位置。[test-everyday.mjs](scripts/test-everyday.mjs) 检查合集、编号、控件、语言、手机布局和分享链接。
 - [pilot.mjs](scripts/pilot.mjs) 快速验收 10 个代表机构和新机构模板，包括接口、参数边界、标签、四维组合、倒放和复位。
 - [facets.mjs](scripts/facets.mjs) 逐项校验双语标签、索引和计数。[test-filters.mjs](scripts/test-filters.mjs) 在浏览器中检查多选、清空、键盘、图号直达、收藏、懒加载和手机横竖屏。
 - `i18n.mjs` 检查双语目录、图号别名、词表、参数选项、译文中的数字和读数占位符。`test-language.mjs` 用浏览器检查系统语言、跨标签页切换、分享视角、双语检索和小屏布局。
@@ -169,8 +177,8 @@ npm run thumbnails -- slider-crank scotch-yoke
 - `check.mjs` 构造模型并检查顶点、变换矩阵、标注、倒放复位、装配重复和缩略图是否齐全。
 - `controls.mjs` 逐项改变控件，对比多个相位下的几何和运动。不同模式下应生效的参数都会被单独检查。
 - `continuity.mjs` 从常见相位边界的两侧逼近，检查位置或转角突跳。
-- `fit.mjs` 使用开发依赖 `three-mesh-bvh` 采样不同运动体之间的三角面相交。默认排除同一刚体内部、透明材料、可视化标记和共面接触。加 `--fixed` 可用于人工排查同体搭接，也会报告装配中故意相接的紧固件。
-- `joins.mjs` 按装配间隙查找孤立的零件组。默认检查包围盒，`--precise` 增加网格表面距离计算。默认距离阈值为 0.056 个模型单位。
+- `fit.mjs` 使用开发依赖 `three-mesh-bvh` 采样不同运动体之间的三角面相交。默认排除同一刚体内部、透明材料、可视化标记和共面接触。加 `--glass` 可检查透明零件，加 `--fixed` 可用于人工排查同体搭接，也会报告装配中故意相接的紧固件。
+- `joins.mjs` 按装配间隙查找孤立的零件组。默认检查包围盒，`--precise` 增加网格表面距离计算。默认距离阈值为 0.056 个模型单位。可加 `--turns` 和 `--interior` 检查多圈及控件区间内的位置。
 - `test.mjs` 用 Playwright 验证真实浏览器加载、相机操作、分享链接、参数切换、收藏、搜索、手机横竖屏与异步切换顺序。
 
 `--all` 遍历默认值、原图预设、各控件边界和端点组合。`--interior=8` 可在几何相交测试中补充可重复的区间内取值。`--turns=7 --steps=137` 表示在七个输入周期中总共取 137 个相位。加 `--shard=1/4` 可单独运行四份中的第一份。

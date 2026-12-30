@@ -4,7 +4,7 @@
 
 [打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
 
-用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另有 4 个早期拓展示例和 10 个现代生活实例，图鉴中共 **344 项**。
+用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另有 4 个早期拓展示例和 200 个现代生活实例，图鉴中共 **534 项**。
 
 机械图鉴是一个教学项目。我们**独立制作**了三维模型、运动演示和中英文说明。[查看资料来源](https://xinde.github.io/motion-atlas/?open=sources)
 
@@ -14,12 +14,20 @@
 
 ## 现代生活里的机械结构
 
-[打开 10 个互动模型](https://xinde.github.io/motion-atlas/?open=modern) · [查看全部 200 个选题和原理参考](MODERN.md)
+[打开 200 个互动模型](https://xinde.github.io/motion-atlas/?open=modern) · [中英文专题索引与模型直达链接](MODERN.md)
 
-在“全部机构”中点搜索框旁的“现代生活”，可以继续按四个维度筛选，也能配合收藏和离线浏览。搜索 `E13` 可打开镜头光圈，`013` 仍对应原书第 13 图。
+在“全部机构”中点“现代生活”，从 20 个专题中选择一组，再按机构类型、运动转换、功能用途和应用场景筛选。专题可以和收藏、离线范围组合。搜索 `P013` 可打开多色笔，`E13` 打开镜头光圈，`013` 仍对应原书第 13 图。
+
+第一次看可以从[机器人](https://xinde.github.io/motion-atlas/?open=modern&topic=9)、[汽车底盘](https://xinde.github.io/motion-atlas/?open=modern&topic=7)或[生活材料与可展结构](https://xinde.github.io/motion-atlas/?open=modern&topic=19)开始。拖动时间轴停在任意位置，旋转视角看零件如何接合。
 
 | 现代生活实例 | 建议操作 |
 | --- | --- |
+| [P003 车库分节提升门](https://xinde.github.io/motion-atlas/#p003) | 侧看门板越过弯轨时，相邻铰轴如何保持间距。 |
+| [P051 自行车后拨链器](https://xinde.github.io/motion-atlas/#p051) | 改变档位，比较链条横移与导轮架摆角。 |
+| [P082 六支腿并联平台](https://xinde.github.io/motion-atlas/#p082) | 增大俯仰角，观察哪几条支腿同时缩短。 |
+| [P120 纸箱底部折页机](https://xinde.github.io/motion-atlas/#p120) | 转到下方，慢拖进度条，看四片底襟的折入顺序。 |
+| [P183 三浦折叠遮阳板](https://xinde.github.io/motion-atlas/#p183) | 俯看面片沿两个方向同时收拢。 |
+| [P190 卷管式充气伸展臂](https://xinde.github.io/motion-atlas/#p190) | 跟踪橙色环带，观察它翻过端部后如何停下。 |
 | [E13 镜头虹膜光圈](https://xinde.github.io/motion-atlas/#m13) | 切到正面，比较不同叶片数形成的光孔。 |
 | [E14 雨伞滑套撑骨](https://xinde.github.io/motion-atlas/#m14) | 俯视展开，观察共用滑套如何驱动每根撑杆。 |
 | [E15 按动笔交替锁止](https://xinde.github.io/motion-atlas/#m15) | 对比 0°、180° 和 360° 的笔尖位置。 |
@@ -31,7 +39,7 @@
 | [E21 Delta 分拣机器人](https://xinde.github.io/motion-atlas/#m21) | 侧看吸盘在两个工位间如何保持水平。 |
 | [E22 麦克纳姆轮底盘](https://xinde.github.io/motion-atlas/#m22) | 选斜行，找出停转的那对轮毂。 |
 
-这些教学模型为观察方便做了剖切、间隙放大和运动简化。[选题清单](MODERN.md)另列 190 个候选方向，各有建议调节的参数和建模难度。
+这些教学模型为观察方便做了剖切、间隙放大和运动简化。[专题索引](MODERN.md)列出了每个实例的观察重点和实际可调参数。
 
 ## 选择语言
 
@@ -87,7 +95,7 @@
 
 ## 加载方式
 
-模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**344 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
+模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**534 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
 
 例如，[曲柄滑块](models/slider-crank.js)和[苏格兰轭](models/scotch-yoke.js)共用[飞轮组件](lib/assemblies/flywheel.js)，两套机构可分别加载。原著第 93、279 图属于苏格兰轭的两种装配，切换时只需更换预设。
 
@@ -114,13 +122,14 @@ npm run dev
 | `npm run catalog` | 检查编号、预设和参数，更新目录索引与图号对照表 |
 | `npm test` | 运行静态检查、翻译覆盖检查、链接与运动学测试、装配检查、参数测试、角度连续性和连接检查 |
 | `npm run test:fit -- 92 --all --steps=120` | 对指定机构进行运动件表面相交检查 |
+| `npm run test:fit -- p001-190 --all --glass --interior=4 --steps=161 --turns=2` | 在端点和区间内取样，检查新增模型两圈内的运动干涉 |
 | `npm run test:joins -- --precise --steps=8` | 用网格表面距离检查装配连接 |
 | `npm run thumbnails -- --missing` | 在开发服务运行时补齐 WebP 缩略图 |
 | `npm run thumbnails -- 92 507` | 重新渲染指定图号对应的卡片 |
 | `npm run test:language` | 检查语言识别与切换、双语检索、视角保持及不同屏幕下的布局 |
 | `npm run test:browser -- --all` | 在浏览器中检查交互与全部 507 个入口。加上 `--adjust` 可同时检查调参与重置 |
 | `npm run build` | 更新目录、构建 `docs/`、生成离线资源清单和 Service Worker，检查发布文件 |
-| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个离线入口、续传、升级和清理 |
+| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个原图入口和 200 个现代机构、续传、升级和清理 |
 | `npm run icons` | 从现有矢量标志生成各尺寸的应用图标 |
 | `npm run screens` | 截取中英文桌面和手机界面，生成应用安装预览与两份 README 的截图 |
 | `npm run preview` | 在本机预览构建结果 |

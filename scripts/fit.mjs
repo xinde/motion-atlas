@@ -11,6 +11,7 @@ const cycles = Number(argv.find(v => v.startsWith('--turns='))?.slice(8) || 1)
 const interior = Number(argv.find(v => v.startsWith('--interior='))?.slice(11) || 0)
 assert(Number.isInteger(count) && count > 0 && cycles > 0 && Number.isInteger(interior) && interior >= 0)
 const trace = argv.includes('--list'),
+  includeGlass = argv.includes('--glass'),
   keep = argv.includes('--fixed')
 const p = new Plane(),
   M = new Matrix4(),
@@ -64,7 +65,7 @@ function probe(m, params) {
     model = m.build(g, params)
   let meshes = []
   g.traverse(o => {
-    if (!o.isMesh || o.material.transparent || o.userData.visual) return
+    if (!o.isMesh || (!includeGlass && o.material.transparent) || o.userData.visual) return
     const a = {
       o,
       version: o.geometry.attributes.position.version,

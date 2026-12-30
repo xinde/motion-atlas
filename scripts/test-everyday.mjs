@@ -2,7 +2,8 @@ import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { catalog, refName, resolve } from '../lib/routes.js'
 import { englishName } from '../lib/i18n.js'
-import { checkLayout } from './layout.mjs'
+import { checkLayout, checkGalleryPreviews } from './layout.mjs'
+import { topics, topicOf } from '../lib/everyday.js'
 
 const url = process.env.URL || 'http://127.0.0.1:5173/'
 const models = catalog.filter(m => m.modern)
@@ -33,6 +34,14 @@ try {
   page.on('request', r => {
     if (r.resourceType() === 'script') scripts.push(r.url())
   })
+  await page.goto(url + '?open=modern&topic=9')
+  await ready(catalog[0])
+  assert.equal(await page.inputValue('#topic'), '9')
+  assert.deepEqual(
+    await keys(),
+    models.filter(m => topicOf(m) === 9).map(m => m.key)
+  )
+  assert.equal(new URL(page.url()).searchParams.has('topic'), false)
   await page.goto(url + '?open=modern')
   await ready(catalog[0])
   await page.waitForSelector('#modern[aria-pressed=true]')
@@ -40,11 +49,20 @@ try {
     await keys(),
     models.map(m => m.key)
   )
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('.gallery img')].every(
-      img => img.naturalWidth > 0 && !img.classList.contains('placeholder')
+  assert((await page.locator('.gallery img:not([src])').count()) > 0, 'Only nearby previews should load')
+  await checkGalleryPreviews(page)
+  for (const [i] of topics.entries()) {
+    const members = models.filter(m => topicOf(m) === i)
+    if (!members.length) continue
+    await page.selectOption('#topic', String(i))
+    assert.deepEqual(
+      await keys(),
+      members.map(m => m.key)
     )
-  )
+  }
+  await page.fill('#search', 'P001')
+  assert.deepEqual(await keys(), ['p001'])
+  assert.equal(await page.inputValue('#topic'), '')
   for (const m of models)
     assert(
       !scripts.some(s => s.includes('/' + m.file + '.js') || s.includes('/' + m.file + '-')),
@@ -59,7 +77,11 @@ try {
   await click('close')
   await click('openModern')
   await page.locator('.gallery button').first().click()
-  for (const m of models) {
+  const shard = process.argv.find(arg => arg.startsWith('--shard='))
+  const [part, parts] = shard ? shard.slice(8).split('/').map(Number) : [1, 1]
+  const sample = models.filter((_, i) => i % parts === part - 1)
+  assert(sample.length)
+  for (const m of sample) {
     await page.evaluate(key => (location.hash = key), m.key)
     await ready(m)
     await page.selectOption('#language', 'zh-CN')
@@ -109,16 +131,17 @@ try {
       await click('adjust')
     }
     await checkLayout(page, 1320, 841)
+    if ((sample.indexOf(m) + 1) % 25 === 0) console.log('Checked through', m.key)
   }
   await click('save')
   await click('all')
   await page.selectOption('#order', 'saved')
-  assert.deepEqual(await keys(), [models.at(-1).key])
+  assert.deepEqual(await keys(), [sample.at(-1).key])
   await click('close')
   assert.deepEqual(errors, [])
   console.log(
     'Everyday collection, lazy loading, bilingual notes, controls, mobile layouts, saved items and shared links passed:',
-    models.length
+    sample.length
   )
 } finally {
   await browser.close()

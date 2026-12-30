@@ -1,1 +1,0 @@
-import{$ as e,B as t,F as n,L as r,T as i,_t as a,b as o,et as s}from"./solid-BPYMb1Jc.js";function c(e,a,s){i(e,t,0,(a+s)/2,-1.432,.247,s-a,.239),i(e,r,0,s,-.667,.251,.187,1.69);let c=o(e,n,[0,s,0],[0,0,0],.065);return e=>c.join([0,s-.096,0],[0,e,0])}function l(t){let n=(1-s(t))*.5;return[a(e(n/.356,0,1)),a(e((n-.356)/.644,0,1))]}export{c as n,l as t};

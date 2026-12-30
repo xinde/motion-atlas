@@ -6,6 +6,10 @@ import { selected, settings } from './common.mjs'
 const args = process.argv.slice(2),
   steps = +(args.find(k => k.startsWith('--steps='))?.slice(8) || 16)
 const precise = args.includes('--precise')
+const interior = Number(args.find(s => s.startsWith('--interior='))?.slice(11) || 0)
+const turns = Number(args.find(s => s.startsWith('--turns='))?.slice(8) || 1)
+if (!Number.isInteger(steps) || steps <= 0 || !Number.isInteger(interior) || interior < 0 || !(turns > 0))
+  throw Error('Invalid sample range')
 const clearance = Number(args.find(s => s.startsWith('--gap='))?.slice(6) || 0.056)
 const center = new Vector3(),
   size = new Vector3(),
@@ -34,7 +38,7 @@ function test(m, p) {
     meshes.push({ o, box: new Box3(), index: meshes.length })
   })
   for (let j = 0; j < steps; j++) {
-    rig.move((j * Math.PI * 2) / steps)
+    rig.move((j * Math.PI * 2 * turns) / steps)
     g.updateMatrixWorld(true)
     for (const a of meshes) {
       a.box
@@ -66,13 +70,13 @@ function test(m, p) {
     for (const [a, b] of retry) if (root(a) !== root(b) && closeEnough(a, b, Infinity)) root(b).parent = root(a)
     const groups = {}
     for (const a of meshes) (groups[root(a).index] ??= []).push(a)
-    if (Object.keys(groups).length > 1 && !m.detachedAt?.((j * Math.PI * 2) / steps, p)) {
+    if (Object.keys(groups).length > 1 && !m.detachedAt?.((j * Math.PI * 2 * turns) / steps, p)) {
       const components = Object.values(groups).sort((a, b) => b.length - a.length)
       console.log(
         m.key,
         m.title,
         p,
-        (j * 360) / steps,
+        (j * 360 * turns) / steps,
         components.map(c => c.length)
       )
       for (const group of components.slice(1, 4)) {
@@ -101,7 +105,7 @@ function test(m, p) {
 }
 let warnings = 0
 for (const m of selected(args))
-  for (const p of settings(m, args.includes('--all') ? 2 : 0)) {
+  for (const p of settings(m, args.includes('--all') ? 2 : 0, interior)) {
     if (test(m, p)) {
       warnings++
       break

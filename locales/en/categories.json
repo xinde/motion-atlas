@@ -33,5 +33,15 @@
   "光学": "Optics",
   "电磁": "Electromagnetic",
   "容积机械": "Displacement machines",
-  "并联机构": "Parallel mechanisms"
+  "并联机构": "Parallel mechanisms",
+  "弹性结构": "Compliant mechanisms",
+  "滚动导向": "Rolling guides",
+  "阀门": "Valves",
+  "振动": "Vibration",
+  "折展结构": "Deployable structures",
+  "索传动": "Cable drives",
+  "电子器件": "Electronic components",
+  "流体传动": "Fluid drives",
+  "车轮悬架": "Suspension",
+  "输送": "Material handling"
 }
