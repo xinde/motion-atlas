@@ -51,6 +51,9 @@ export function application(browser, beforeUpdate) {
   })
   const hasWorker = import.meta.env.PROD && window.isSecureContext && !!sw
   const post = (type, payload = {}) => (controller || registration?.active)?.postMessage({ type, ...payload })
+  // Navigation can outrun the first install. Keep only models that actually
+  // rendered, and remember their visible previews until the worker is ready.
+  const pendingVisits = new Map()
   function visit(item) {
     current = item
     if (!hasWorker || !item || !navigator.onLine || status?.complete) return
@@ -63,7 +66,10 @@ export function application(browser, beforeUpdate) {
       const x = card.offsetLeft - rail.scrollLeft
       if (x + card.offsetWidth > 0 && x < rail.clientWidth) previews.push(img.dataset.src)
     }
-    post('VISIT', { key: item.key, previews: [...new Set(previews.map(previewPath).filter(Boolean))] })
+    pendingVisits.set(item.key, [...new Set(previews.map(previewPath).filter(Boolean))])
+    if (!controller && !registration?.active) return
+    for (const [key, images] of pendingVisits) post('VISIT', { key, previews: images })
+    pendingVisits.clear()
   }
   function render() {
     const online = navigator.onLine,

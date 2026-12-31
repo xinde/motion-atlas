@@ -291,6 +291,54 @@ async function loadRecovery() {
     await tab.close()
   }
 }
+// Slow initial installation on a fresh profile, then switch models before
+// the first service worker takes control. All three should survive a restart.
+async function earlyVisits() {
+  const fresh = await browser.newContext({ reducedMotion: 'reduce' })
+  try {
+    const tab = await fresh.newPage()
+    await tab.addInitScript(() => {
+      const worker = navigator.serviceWorker
+      const register = worker.register.bind(worker)
+      const wait = new Promise(resolve => {
+        window.allowRegistration = resolve
+      })
+      worker.register = async (...args) => {
+        await wait
+        return register(...args)
+      }
+    })
+    const show = code =>
+      tab.waitForFunction(
+        id => document.querySelector('.stage[aria-busy=false] #number')?.textContent === id,
+        code.toUpperCase()
+      )
+    const ids = ['c001', 'c006', 'c036']
+    await tab.goto(address + '#c001')
+    for (const id of ids) {
+      await tab.evaluate(id => (location.hash = id), id)
+      await show(id)
+    }
+    await tab.evaluate(() => window.allowRegistration())
+    await tab.waitForFunction(() => navigator.serviceWorker.controller)
+    await tab.waitForFunction(
+      async paths => {
+        const stored = await Promise.all(paths.map(p => caches.match(p)))
+        return stored.every(Boolean)
+      },
+      ids.flatMap(id => build.groups[id])
+    )
+    await fresh.setOffline(true)
+    await tab.reload({ waitUntil: 'domcontentloaded' })
+    for (const id of ids.toReversed()) {
+      await tab.evaluate(id => (location.hash = id), id)
+      await show(id)
+    }
+    console.log('All models visited during first install reopened offline')
+  } finally {
+    await fresh.close()
+  }
+}
 async function launch() {
   await page.goto(address + '#b507')
   await ready(507)
@@ -707,6 +755,7 @@ async function clear() {
 try {
   page = await newTab()
   if (!remote) {
+    await earlyVisits()
     await previewStyles()
     await loadRecovery()
   }
