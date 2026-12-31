@@ -1,6 +1,6 @@
 import { t, local, title as nameOf, motion, en } from '../lib/i18n.js'
 import { $, icon } from './dom.js'
-import { topics, topicOf } from '../lib/everyday.js'
+import { collections } from '../lib/collections.js'
 import { refId } from '../lib/model.js'
 import { book, declaration, original, platePage } from '../lib/book.js'
 import { axes, fits, selection } from '../lib/facets.js'
@@ -22,7 +22,7 @@ export function library(dialog, select) {
   let item,
     source,
     spec,
-    modernOnly = false,
+    collection = null,
     topic = null,
     filterState = { selected: selection(), axis: null },
     sortBy = 'default',
@@ -81,8 +81,8 @@ export function library(dialog, select) {
       const ref = matchingRef(m, term),
         n = ref || m.refs[0]
       const txt = nameOf(ref ? m.aliases[ref] || m.title : m.title)
-      const code = n ? refId(n) : m.project ? m.key.toUpperCase() : 'E' + m.legacy
-      b.title = txt + ' · ' + (n ? m.refs.map(refId).join(' / ') : t('拓展示例'))
+      const code = n ? refId(n) : m.project || m.curiosity ? m.key.toUpperCase() : 'E' + m.legacy
+      b.title = txt + ' · ' + (n ? m.refs.map(refId).join(' / ') : m.curiosity ? t('奇巧机构') : t('拓展示例'))
       b.innerHTML = '<small></small><img decoding="async" alt=""><span></span>'
       b.querySelector('span').textContent = txt
       b.firstChild.textContent = code
@@ -125,23 +125,35 @@ export function library(dialog, select) {
     const search = $('#search'),
       order = $('#order'),
       filters = filterControls(filterState, () => results())
-    const modern = $('#modern')
     const picker = $('#topic')
-    picker.setAttribute('aria-label', local('生活专题', 'Everyday topic'))
-    picker.append(new Option(local('全部专题', 'All topics'), ''))
-    const visibleTopics = new Set(catalog.filter(o => o.modern).map(topicOf))
-    topics.forEach(([zh, english], index) => {
-      if (visibleTopics.has(index)) picker.append(new Option(local(zh, english), String(index)))
-    })
+    picker.setAttribute('aria-label', local('专题', 'Topic'))
     picker.onchange = () => {
       topic = picker.value === '' ? null : Number(picker.value)
       results()
     }
-    modern.querySelector('b').textContent = catalog.filter(m => m.modern).length
-    modern.onclick = () => {
-      modernOnly = !modernOnly
-      topic = null
-      results()
+    const buttons = Object.keys(collections).map(id => {
+      const button = $('#' + id)
+      button.querySelector('b').textContent = catalog.filter(m => m.collection === id).length
+      button.onclick = () => {
+        collection = collection === id ? null : id
+        topic = null
+        results()
+      }
+      return button
+    })
+    function syncCollection() {
+      for (const button of buttons) button.setAttribute('aria-pressed', collection === button.id)
+      picker.hidden = !collection
+      if (!collection) return
+      if (picker.dataset.collection !== collection) {
+        picker.dataset.collection = collection
+        picker.replaceChildren(new Option(local('全部专题', 'All topics'), ''))
+        const members = new Set(catalog.filter(o => o.collection === collection).map(o => o.topic))
+        for (const [id, labels] of Object.entries(collections[collection].topics)) {
+          if (members.has(Number(id))) picker.append(new Option(local(...labels), id))
+        }
+      }
+      picker.value = topic === null ? '' : String(topic)
     }
     $('.query i').innerHTML = icon('search')
     updatePlaceholder()
@@ -155,12 +167,10 @@ export function library(dialog, select) {
     }
     const scroll = $('.gridScroll')
     function results(top = 0) {
-      modern.setAttribute('aria-pressed', modernOnly)
-      picker.hidden = !modernOnly
-      picker.value = topic === null ? '' : String(topic)
+      syncCollection()
       const candidates = catalog.filter(
         m =>
-          (!modernOnly || (m.modern && (topic === null || topicOf(m) === topic))) &&
+          (!collection || (m.collection === collection && (topic === null || m.topic === topic))) &&
           match(m, query) &&
           (sortBy !== 'saved' || saved.has(m.key)) &&
           (sortBy !== 'offline' || available.has(m.key))
@@ -192,10 +202,10 @@ export function library(dialog, select) {
       // Numbers inside a keyword should never clear the current filters.
       const direct =
         sources.get(queryId(query)) ||
-        (/^#?(m|e|p|ext\.?)0*\d+$/i.test(query.trim()) && catalog.find(m => match(m, query)))
+        (/^#?(m|e|p|q|ext\.?)0*\d+$/i.test(query.trim()) && catalog.find(m => match(m, query)))
       if (direct) {
-        if (!direct.modern) modernOnly = false
-        if (topic !== topicOf(direct)) topic = null
+        if (direct.collection !== collection) collection = null
+        if (!collection || topic !== direct.topic) topic = null
         if (!fits(direct, filterState.selected)) for (const axis of axes) filterState.selected[axis].clear()
         if (sortBy === 'saved' && !saved.has(direct.key)) order.value = sortBy = 'default'
       }
@@ -223,6 +233,7 @@ export function library(dialog, select) {
     }
   }
   all.onclick = openCatalog
+  $('#openCuriosities').onclick = () => open('curiosities')
   $('#openModern').onclick = () => open('modern')
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !dialog.open && !e.target.closest('input,select') && !e.metaKey && !e.ctrlKey) {
@@ -251,6 +262,8 @@ export function library(dialog, select) {
       <h3>Primary source</h3><p>${book.author}<br><cite>${book.title}</cite><br>20th edition, Brown &amp; Seward, New York, 1903.</p>
       <p><a href="${book.scan}#page=7" target="_blank" rel="noopener noreferrer">Scanned book (PDF, 12.8 MB) ↗</a><br><a href="${book.record}" target="_blank" rel="noopener noreferrer">Bibliographic record ↗</a></p>
       <p>Use the PDF page number under “How it works” to find the original plate. The text follows on the next page. If the link opens at the beginning, enter the page number in your reader.</p>
+      <h3>Mechanical curiosities</h3>
+      <p>Each model has a short experiment and links to papers, patents or working demonstrations under “How it works”. <a href="?open=curiosities" target="_blank" rel="noopener noreferrer">Browse the collection ↗</a></p>
       <h3>Additional reference</h3>
       <p>We also consulted public material on 507movements.com early in development. The two projects are independent.</p>
       <h3>About these models</h3>
@@ -262,6 +275,8 @@ export function library(dialog, select) {
       <p>${book.author} 著<br><cite>${book.title}</cite><br>${book.edition}。</p>
       <p><a href="${book.scan}#page=7" target="_blank" rel="noopener noreferrer">原著扫描本（PDF，12.8 MB） ↗</a><br><a href="${book.record}" target="_blank" rel="noopener noreferrer">查看扫描本书目信息 ↗</a></p>
       <p>在“工作原理”中点击 PDF 页码可查看原书图版，下一页为英文说明。若未自动跳页，请按标注的 PDF 页码查找。</p>
+      <h3>奇巧机构</h3>
+      <p>打开模型的“工作原理”，可以看到观察实验和论文、专利或原型资料。<a href="?open=curiosities" target="_blank" rel="noopener noreferrer">浏览奇巧机构 ↗</a></p>
       <h3>其他参考</h3>
       <p>项目早期也查阅过 507movements.com 的公开资料。两个项目彼此独立。</p>
       <h3>制作说明</h3>
@@ -307,6 +322,13 @@ export function library(dialog, select) {
       '</h3><p>' +
       local(spec.detail, spec.english.detail) +
       '</p>' +
+      (spec.tryIt
+        ? '<div class="experiment"><h3>' +
+          local('动手试试', 'Try this') +
+          '</h3><p>' +
+          local(...spec.tryIt) +
+          '</p></div>'
+        : '') +
       '<h3>' +
       t('功能用途') +
       '</h3><p>' +
@@ -322,15 +344,33 @@ export function library(dialog, select) {
       (refsOnly ? '<p class="note">' + t('点选图号，载入对应的装配、视角或相位。') + '</p>' : body) +
         (refs
           ? (refsOnly ? '' : '<h3>' + t('原书图号') + '</h3>') + refs + credit()
-          : item.modern
+          : item.curiosity
             ? '<h3>' +
-              t('现代生活实例') +
-              '</h3><p>' +
-              t('现代产品的机构原理演示，尺寸和间隙为观察运动而设。') +
+              local('原理资料', 'Further reading') +
+              '</h3><div id="readingLinks"></div><p class="source-credit">' +
+              local(
+                '独立制作的原理模型。查阅外部资料需要联网。',
+                'Independently modeled for this atlas. External sources require a connection.'
+              ) +
               '</p>'
-            : '<h3>' + t('拓展示例') + '</h3><p>' + t('图鉴补充的运动示例，未占用原书图号。') + '</p>'),
+            : item.modern
+              ? '<h3>' +
+                t('现代生活实例') +
+                '</h3><p>' +
+                t('现代产品的机构原理演示，尺寸和间隙为观察运动而设。') +
+                '</p>'
+              : '<h3>' + t('拓展示例') + '</h3><p>' + t('图鉴补充的运动示例，未占用原书图号。') + '</p>'),
       () => info(refsOnly)
     )
+    if (item.curiosity)
+      for (const { label, url } of spec.reading) {
+        const a = document.createElement('a')
+        a.textContent = label + ' ↗'
+        a.href = url
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        $('#readingLinks').append(a)
+      }
     document.querySelectorAll('[data-ref]').forEach(
       b =>
         (b.onclick = () => {
@@ -345,7 +385,7 @@ export function library(dialog, select) {
     show(
       '操作指南',
       en()
-        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. Choose Everyday to browse by topic or type a code such as P051 or E13. The + count next to a figure opens its other configurations.</p>
+        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. Choose Curiosities for unusual designs and hands-on experiments, or Everyday for familiar products. Try Q001, P051 or E13. The + count next to a figure opens its other configurations.</p>
       <h3>Combine filters</h3><p>Choose a mechanism type, motion conversion, function or application. Selecting multiple options within a group includes any of them. Different groups narrow the results together. Counts include your search and the other groups. Applications are examples of where the principle can be used.</p>
       <h3>Control the motion</h3><p>Drag the slider to pause and scrub. Press Space to play or pause, use ← or → to step 1°, or hold Shift for 10° steps. The double arrows reverse playback.</p>
       <h3>Look closer</h3><p>Drag to rotate, scroll to zoom and right-drag to pan. On touchscreens, use one finger to rotate and two fingers to zoom or pan. Double-click a part to focus on it. Use the cube to choose a view and the frame to reset it. The base hides when seen from below.</p>
@@ -353,7 +393,7 @@ export function library(dialog, select) {
       <h3>Language and offline use</h3><p>Use the globe to choose System, English or Simplified Chinese. System follows the browser language and defaults to English for other languages. Open the download menu to install the app or save the collection. Both languages are included. The scanned book requires an internet connection.</p>
       <p>Lengths use model units unless stated. Supports, seals, contact surfaces and fluid motion have been simplified.</p>
       <h3>About the atlas</h3><p>This independent educational project draws on ${book.author}’s <cite>${book.title}</cite> (20th edition, 1903).</p><p><a href="?open=sources" target="_blank" rel="noopener noreferrer">View sources ↗</a></p>`
-        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。点“现代生活”可按专题浏览产品，也能输入 P051 或 E13 等编号直达。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
+        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。点“奇巧机构”探索反直觉的设计和观察实验，点“现代生活”按专题浏览产品。也可输入 Q001、P051 或 E13 直达。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
             book.author +
             '《' +
             book.title +
@@ -407,12 +447,14 @@ export function library(dialog, select) {
 
   function open(mode, initialTopic = null) {
     query = ''
-    modernOnly = mode === 'modern'
-    const group = topics.findIndex((_, i) => String(i) === initialTopic)
-    topic = modernOnly && group >= 0 ? group : null
+    collection = Object.hasOwn(collections, mode) ? mode : null
+    topic =
+      collection && /^\d+$/.test(initialTopic) && Object.hasOwn(collections[collection].topics, initialTopic)
+        ? Number(initialTopic)
+        : null
     filterState = { selected: selection(), axis: null }
     autoOffline = false
-    sortBy = modernOnly ? 'default' : mode
+    sortBy = collection ? 'default' : mode
     lastTop = 0
     openCatalog()
   }

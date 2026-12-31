@@ -3,10 +3,13 @@ import assert from 'node:assert/strict'
 import { catalog, refName, resolve } from '../lib/routes.js'
 import { englishName } from '../lib/i18n.js'
 import { checkLayout, checkGalleryPreviews } from './layout.mjs'
-import { topics, topicOf } from '../lib/everyday.js'
+import { collections } from '../lib/collections.js'
 
 const url = process.env.URL || 'http://127.0.0.1:5173/'
-const models = catalog.filter(m => m.modern)
+const curious = process.argv.includes('--curiosities')
+const collection = curious ? 'curiosities' : 'modern'
+const models = catalog.filter(m => m.collection === collection)
+const target = curious ? 2 : 9
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   args: ['--enable-unsafe-swiftshader'],
@@ -34,25 +37,25 @@ try {
   page.on('request', r => {
     if (r.resourceType() === 'script') scripts.push(r.url())
   })
-  await page.goto(url + '?open=modern&topic=9')
+  await page.goto(url + '?open=' + collection + '&topic=' + target)
   await ready(catalog[0])
-  assert.equal(await page.inputValue('#topic'), '9')
+  assert.equal(await page.inputValue('#topic'), String(target))
   assert.deepEqual(
     await keys(),
-    models.filter(m => topicOf(m) === 9).map(m => m.key)
+    models.filter(m => m.topic === target).map(m => m.key)
   )
   assert.equal(new URL(page.url()).searchParams.has('topic'), false)
-  await page.goto(url + '?open=modern')
+  await page.goto(url + '?open=' + collection)
   await ready(catalog[0])
-  await page.waitForSelector('#modern[aria-pressed=true]')
+  await page.waitForSelector('#' + collection + '[aria-pressed=true]')
   assert.deepEqual(
     await keys(),
     models.map(m => m.key)
   )
   assert((await page.locator('.gallery img:not([src])').count()) > 0, 'Only nearby previews should load')
   await checkGalleryPreviews(page)
-  for (const [i] of topics.entries()) {
-    const members = models.filter(m => topicOf(m) === i)
+  for (const i of Object.keys(collections[collection].topics)) {
+    const members = models.filter(m => m.topic === Number(i))
     if (!members.length) continue
     await page.selectOption('#topic', String(i))
     assert.deepEqual(
@@ -60,14 +63,23 @@ try {
       members.map(m => m.key)
     )
   }
-  await page.fill('#search', 'P001')
-  assert.deepEqual(await keys(), ['p001'])
+  await page.fill('#search', curious ? 'Q001' : 'P001')
+  assert.deepEqual(await keys(), [curious ? 'q001' : 'p001'])
   assert.equal(await page.inputValue('#topic'), '')
   for (const m of models)
     assert(
       !scripts.some(s => s.includes('/' + m.file + '.js') || s.includes('/' + m.file + '-')),
       'Unexpected eager load ' + m.file
     )
+  if (curious) {
+    await page.fill('#search', 'M4 robot')
+    assert.deepEqual(await keys(), ['q026'])
+    await page.fill('#search', 'Q30')
+    assert.deepEqual(await keys(), ['q030'])
+    await page.fill('#search', '')
+    await click('modern')
+    assert.equal(await page.getAttribute('#curiosities', 'aria-pressed'), 'false')
+  }
   await page.fill('#search', 'robot')
   assert((await keys()).includes('m21'))
   await page.fill('#search', 'E13')
@@ -75,7 +87,7 @@ try {
   await page.fill('#search', '013')
   assert.deepEqual(await keys(), [resolve('#b13').item.key])
   await click('close')
-  await click('openModern')
+  await click(curious ? 'openCuriosities' : 'openModern')
   await page.locator('.gallery button').first().click()
   const shard = process.argv.find(arg => arg.startsWith('--shard='))
   const [part, parts] = shard ? shard.slice(8).split('/').map(Number) : [1, 1]
@@ -88,7 +100,14 @@ try {
     assert.equal(await page.locator('h1').textContent(), m.title)
     await click('principle')
     assert.equal(await page.locator('.citation').count(), 0)
-    assert.match(await page.locator('#content').innerText(), /现代生活实例/)
+    if (curious) {
+      assert.match(await page.locator('#content').innerText(), /动手试试/)
+      assert.match(await page.textContent('#metric'), /\d/)
+      const links = await page.locator('#readingLinks a').evaluateAll(items => items.map(a => [a.href, a.rel]))
+      assert(
+        links.length && links.every(([href, rel]) => href.startsWith('https://') && rel.includes('noopener'))
+      )
+    } else assert.match(await page.locator('#content').innerText(), /现代生活实例/)
     await click('close')
     await page.locator('#phase').fill('179')
     const fields = page.locator('#knobs input[type=range],#knobs select')
@@ -109,6 +128,7 @@ try {
     await page.selectOption('#language', 'en')
     assert.equal(await page.locator('h1').textContent(), englishName(m.title))
     await click('principle')
+    if (curious) assert.match(await page.textContent('.experiment'), /Try this/)
     const words = await page.locator('article,#labels,#content').allTextContents()
     assert.doesNotMatch(words.join(' '), /\p{Script=Han}|undefined/u, m.file)
     await click('close')
@@ -140,7 +160,8 @@ try {
   await click('close')
   assert.deepEqual(errors, [])
   console.log(
-    'Everyday collection, lazy loading, bilingual notes, controls, mobile layouts, saved items and shared links passed:',
+    collection,
+    'collection, lazy loading, bilingual notes, controls, mobile layouts, saved items and shared links passed:',
     sample.length
   )
 } finally {

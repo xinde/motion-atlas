@@ -1,1 +1,0 @@
-import{p as e}from"./three.core-7vCi-gYG.js";import{F as t,K as n,L as r,g as i,l as a}from"./solid-D5f6J1Dv.js";function o(o,s){let c=new e(.153,.437,32);c.rotateX(n),a(o,c,r,0,s,0),i(o,t,0,s+.39,0,.172,.418)}export{o as t};

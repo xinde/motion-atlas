@@ -31,7 +31,17 @@ function renderer() {
   // The library UI is usable while WebGL and the selected model download
   // in parallel. The renderer and its lighting are constructed just once.
   return (viewerTask ??= import('./viewer.js')
-    .then(({ viewer }) => viewer($('canvas'), $('#labels'), { part, readout, invalidate: drive?.invalidate }))
+    .then(({ viewer }) =>
+      viewer($('canvas'), $('#labels'), {
+        part,
+        readout,
+        invalidate: drive?.invalidate,
+        onGauge(text) {
+          const field = $('#metric')
+          if (field.textContent !== text) field.textContent = text
+        },
+      })
+    )
     .catch(err => {
       viewerTask = null
       throw err
@@ -256,8 +266,8 @@ if (thumb) {
   window.onhashchange()
   const shortcut = new URL(location.href)
   const open = shortcut.searchParams.get('open')
-  if (['library', 'modern', 'saved', 'offline', 'sources'].includes(open)) {
-    const topic = open === 'modern' ? shortcut.searchParams.get('topic') : null
+  if (['library', 'modern', 'curiosities', 'saved', 'offline', 'sources'].includes(open)) {
+    const topic = open === 'modern' || open === 'curiosities' ? shortcut.searchParams.get('topic') : null
     if (topic !== null) shortcut.searchParams.delete('topic')
     shortcut.searchParams.delete('open')
     history.replaceState(null, '', shortcut)

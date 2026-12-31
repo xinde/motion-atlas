@@ -28,6 +28,25 @@ function closeEnough(a, b, limit = clearance) {
   const nearest = a.tree.closestPointToGeometry(b.tree.geometry, relative, {}, null, clearance, limit)
   return nearest && nearest.distance <= clearance
 }
+// Closest-point tree traversal may miss a near-tangent edge facing a long
+// triangle (for example a polygon tire over a catenary). Only for unresolved
+// components, compare the actual triangles within the same clearance. The
+// geometry in these trees is already in world coordinates.
+function withinClearance(a, b) {
+  const region = b.box.clone().expandByScalar(clearance / 2)
+  const nearby = new Box3()
+  return a.tree.shapecast({
+    intersectsBounds: bounds => region.intersectsBox(bounds),
+    intersectsTriangle: first => {
+      nearby.setFromPoints([first.a, first.b, first.c]).expandByScalar(clearance)
+      if (!nearby.intersectsBox(b.box)) return false
+      return b.tree.shapecast({
+        intersectsBounds: bounds => nearby.intersectsBox(bounds),
+        intersectsTriangle: second => first.distanceToTriangle(second) <= clearance,
+      })
+    },
+  })
+}
 function test(m, p) {
   const g = new Group(),
     rig = m.build(g, p),
@@ -65,9 +84,9 @@ function test(m, p) {
         else retry.push([a, b])
       }
     }
-    // A finite BVH search radius can discard a nearly tangent pair. Re-test
-    // unresolved connections without distance pruning before warning.
-    for (const [a, b] of retry) if (root(a) !== root(b) && closeEnough(a, b, Infinity)) root(b).parent = root(a)
+    for (const [a, b] of retry)
+      if (root(a) !== root(b) && (closeEnough(a, b, Infinity) || withinClearance(a, b)))
+        root(b).parent = root(a)
     const groups = {}
     for (const a of meshes) (groups[root(a).index] ??= []).push(a)
     if (Object.keys(groups).length > 1 && !m.detachedAt?.((j * Math.PI * 2 * turns) / steps, p)) {

@@ -47,7 +47,7 @@ const views = {
   仰视: [0, -1, 0.0001],
 }
 // The renderer receives text formatters so it stays independent of the catalog.
-export function viewer(canvas, labels, { part, readout, invalidate = () => {} }) {
+export function viewer(canvas, labels, { part, readout, onGauge, invalidate = () => {} }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false })
   renderer.toneMapping = T.NeutralToneMapping
   renderer.toneMappingExposure = 0.89
@@ -188,7 +188,7 @@ export function viewer(canvas, labels, { part, readout, invalidate = () => {} })
     orbit.target.copy(center)
     camera.zoom = 1
     camera.position.copy(
-      vec(...views[name])
+      vec(...(name === '立体' && model.viewDirection ? model.viewDirection : views[name]))
         .normalize()
         .multiplyScalar(25)
         .add(center)
@@ -222,6 +222,14 @@ export function viewer(canvas, labels, { part, readout, invalidate = () => {} })
       }
     }
     invalidateView()
+  }
+  function metric() {
+    const gauge = parts?.gauge
+    if (!gauge) return readout(parts?.metric || '')
+    const { label, value, unit } = gauge
+    const n = value()
+    const digits = unit === '°' || unit === '%' ? 1 : 2
+    return part(label) + '  ' + Number(n.toFixed(digits)).toFixed(digits) + unit
   }
   function open(spec, params, isThumb = false, keepView = false, source) {
     const next = new T.Group()
@@ -268,7 +276,7 @@ export function viewer(canvas, labels, { part, readout, invalidate = () => {} })
       orbit.update()
     }
     resize()
-    return readout(parts.metric || '')
+    return metric()
   }
   orbit.addEventListener('change', invalidateView)
   function render(t, force = false) {
@@ -278,6 +286,7 @@ export function viewer(canvas, labels, { part, readout, invalidate = () => {} })
     if (root.children[0]?.userData.plinth) root.children[0].visible = !underside
     ground.visible = contact.visible = !underside
     parts.move(t)
+    if (!thumb && parts.gauge) onGauge?.(metric())
     renderer.render(scene, camera)
     if (!thumb && visible) {
       overlay.clear()
@@ -354,7 +363,7 @@ export function viewer(canvas, labels, { part, readout, invalidate = () => {} })
     translate() {
       for (const { tag, name } of items) tag.lastChild.textContent = part(name)
       resize()
-      return readout(parts?.metric || '')
+      return metric()
     },
     zoom(f) {
       camera.zoom = T.MathUtils.clamp(camera.zoom * f, orbit.minZoom, orbit.maxZoom)

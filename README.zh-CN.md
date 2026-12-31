@@ -4,13 +4,27 @@
 
 [打开三维图鉴](https://xinde.github.io/motion-atlas/) · [按原图编号查找](CATALOG.md) · [代码结构](ARCHITECTURE.md)
 
-用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另有 4 个早期拓展示例和 200 个现代生活实例，图鉴中共 **534 项**。
+用 Three.js 观察机械运动的中英双语互动网站。主要参考 Henry T. Brown 的原著 [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf)（1903 年第 20 版，纽约，Brown & Seward）。507 个图号归入 **330 项机构**。另有 4 个早期拓展示例、200 个现代生活实例和 30 个奇巧机构，图鉴中共 **564 项**。
 
 机械图鉴是一个教学项目。我们**独立制作**了三维模型、运动演示和中英文说明。[查看资料来源](https://xinde.github.io/motion-atlas/?open=sources)
 
 同一机构有多张图时，目录只放一张卡片。不同图号可以对应不同装配、参数、视角或驱动相位。卡片上的 `+3` 表示还有三幅关联原图。原书编号与模型的逐项对应关系见 [CATALOG.md](CATALOG.md)。
 
 [![曲柄滑块示例，可调整曲柄半径和连杆长度](media/overview.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## 奇巧机构
+
+[打开 30 个模型](https://xinde.github.io/motion-atlas/?open=curiosities) · [实验与资料索引](CURIOSITIES.md)
+
+每个模型的参数区都有实时读数。点“工作原理”查看“动手试试”和对应的论文、专利或原型资料。在手机上，点“全部机构”再选“奇巧机构”，也可以直接搜索 `Q010` 等编号。
+
+| 专题 | 可以试试 |
+| --- | --- |
+| [几何与运动](https://xinde.github.io/motion-atlas/?open=curiosities&topic=1) | 让[方轮](https://xinde.github.io/motion-atlas/#q001)滚过波谷，看看轮轴是否起伏。改变[轨迹编码滚动体](https://xinde.github.io/motion-atlas/#q010)的路线波幅，看它如何改变外形。 |
+| [特殊传动与驱动](https://xinde.github.io/motion-atlas/?open=curiosities&topic=2) | 放大[双链咬合刚性推杆](https://xinde.github.io/motion-atlas/#q017)的咬合入口，再量一量[绞绳驱动器](https://xinde.github.io/motion-atlas/#q019)在不同圈数下的缩短量。 |
+| [机器人与材料](https://xinde.github.io/motion-atlas/?open=curiosities&topic=3) | 改变[火星车摇臂转向架](https://xinde.github.io/motion-atlas/#q022)两侧的地形，或在[曲折痕壳铰链](https://xinde.github.io/motion-atlas/#q030)翻转到一半时观察弯曲集中的区域。 |
+
+各模型独立制作。说明中标明了给定的动作和简化的几何关系。下载后可离线操作，查阅外部资料需要联网。
 
 ## 现代生活里的机械结构
 
@@ -95,7 +109,7 @@
 
 ## 加载方式
 
-模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**534 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
+模型由代码根据尺寸和运动约束生成，无需下载 GLB、OBJ 或 STL。**564 个机构各有一个独立文件**，平铺在 [models/](models/) 目录下。首屏读取搜索索引、查看器、可见缩略图、当前机构及其依赖。打开目录或搜索时不会下载其他机构的建模代码。
 
 例如，[曲柄滑块](models/slider-crank.js)和[苏格兰轭](models/scotch-yoke.js)共用[飞轮组件](lib/assemblies/flywheel.js)，两套机构可分别加载。原著第 93、279 图属于苏格兰轭的两种装配，切换时只需更换预设。
 
@@ -116,6 +130,8 @@ npm run dev
 | --- | --- |
 | `npm run new:model -- my-mechanism` | 根据[可运行的模板](templates/mechanism.js)新建拓展示例，自动分配编号 |
 | `npm run test:modern` | 检查新增机构的运动学约束和链接 |
+| `npm run test:geometry` | 验证 Q 编号、测量读数和装配运动约束 |
+| `npm run test:curiosities` | 在浏览器里验证奇巧机构、观察实验、资料链接和手机布局 |
 | `npm run test:everyday` | 在浏览器中验证现代生活合集、双语说明、手动调节、收藏和手机布局 |
 | `npm run test:pilot` | 验证 10 个代表机构和模板的接口、控件、运动与分类 |
 | `npm run test:filters` | 用浏览器检查组合筛选、数量、键盘操作、语言切换和手机布局 |
@@ -129,7 +145,7 @@ npm run dev
 | `npm run test:language` | 检查语言识别与切换、双语检索、视角保持及不同屏幕下的布局 |
 | `npm run test:browser -- --all` | 在浏览器中检查交互与全部 507 个入口。加上 `--adjust` 可同时检查调参与重置 |
 | `npm run build` | 更新目录、构建 `docs/`、生成离线资源清单和 Service Worker，检查发布文件 |
-| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个原图入口和 200 个现代机构、续传、升级和清理 |
+| `npm run test:pwa -- --all` | 在隔离浏览器中测试安装条件、离线启动、507 个原图入口、200 个现代生活实例、30 个奇巧机构、续传、升级和清理 |
 | `npm run icons` | 从现有矢量标志生成各尺寸的应用图标 |
 | `npm run screens` | 截取中英文桌面和手机界面，生成应用安装预览与两份 README 的截图 |
 | `npm run preview` | 在本机预览构建结果 |

@@ -20,8 +20,17 @@ for (const file of files) {
   entries.push({ ...spec, file: file.slice(0, -3) })
 }
 // Keep the original 12 shortcuts first, then extensions and numbered plates.
-const rank = m => (m.legacy ? m.legacy : m.project ? 1000 + m.project : 2000 + m.refs[0])
+const rank = m =>
+  m.legacy ? m.legacy : m.curiosity ? 1000 + m.curiosity : m.project ? 2000 + m.project : 3000 + m.refs[0]
 entries.sort((a, b) => rank(a) - rank(b))
+function inSeries(item, selector) {
+  if (selector === 'projects') return !!item.project
+  if (selector === 'curiosities') return !!item.curiosity
+  const match = selector.match(/^([pq])(\d+)(?:-\1?(\d+))?$/i)
+  if (!match) return false
+  const n = match[1].toLowerCase() === 'q' ? item.curiosity : item.project
+  return n >= Number(match[2]) && n <= Number(match[3] || match[2])
+}
 export function selected(args) {
   const targets = args.filter(x => !x.startsWith('-'))
   const selected = targets.length
@@ -29,14 +38,7 @@ export function selected(args) {
         targets.some(
           a =>
             m.file === a ||
-            (m.project &&
-              (a === 'projects' ||
-                (a.match(/^p0*\d+$/i) && m.project === +a.slice(1)) ||
-                (/^p\d+-p?\d+$/i.test(a) &&
-                  a
-                    .replace(/p/gi, '')
-                    .split('-')
-                    .every((n, i) => (i ? m.project <= +n : m.project >= +n))))) ||
+            inSeries(m, a) ||
             (Object.hasOwn(legacyFamilies, a) && legacyFamilies[a].includes(m.key)) ||
             m.key === a ||
             m.refs.includes(+a) ||

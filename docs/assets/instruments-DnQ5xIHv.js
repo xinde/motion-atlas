@@ -1,0 +1,1 @@
+import{d as e}from"./exhibit-BpST9wwG.js";function t(t,n,r,i,...a){return{...e(t,...a),gauge:{label:n,value:r,unit:i}}}export{t};

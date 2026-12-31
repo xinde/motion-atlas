@@ -6,11 +6,25 @@
 
 Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. Four earlier extensions and 200 everyday mechanisms bring the total to **534 entries**. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. The collection also includes four earlier extensions, 200 everyday mechanisms and 30 mechanical curiosities, for **564 entries** in total. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
 Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
 [![Slider-crank with adjustable crank radius and connecting rod length](media/overview-en.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## Mechanical curiosities
+
+[Explore all 30](https://xinde.github.io/motion-atlas/?open=curiosities) · [Experiments and sources](CURIOSITIES.md)
+
+Each model has a live measurement below its parameters. Open **How it works** for a short experiment and a link to the underlying paper, patent or demonstration. You can also search for a code such as `Q010`. On a phone, open **All mechanisms** and select **Curiosities**.
+
+| Topic | Experiment |
+| --- | --- |
+| [Geometry in motion](https://xinde.github.io/motion-atlas/?open=curiosities&topic=1) | Watch the [square wheel](https://xinde.github.io/motion-atlas/#q001) cross a trough without raising its axle. Change the path amplitude of a [shaped roller](https://xinde.github.io/motion-atlas/#q010) and see its surface change. |
+| [Drives and actuators](https://xinde.github.io/motion-atlas/?open=curiosities&topic=2) | Follow the teeth where two [flexible chains form a rigid column](https://xinde.github.io/motion-atlas/#q017), then measure the shortening of a [twisted pair of strings](https://xinde.github.io/motion-atlas/#q019). |
+| [Robotics and materials](https://xinde.github.io/motion-atlas/?open=curiosities&topic=3) | Change the terrain under the [six-wheel rover](https://xinde.github.io/motion-atlas/#q022), or pause the [curved shell](https://xinde.github.io/motion-atlas/#q030) halfway through a flip to see where it bends. |
+
+These are independent teaching models. The notes identify prescribed motion and idealized geometry. A model can be used offline once downloaded. Reading external publications requires a connection.
 
 ## Everyday mechanisms
 
@@ -95,7 +109,7 @@ If a model takes longer than ten seconds to load, you can continue waiting, chec
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **534 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **564 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
 
 For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
@@ -118,6 +132,8 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | --- | --- |
 | `npm run new:model -- my-mechanism` | Create a supplementary module from the [working template](templates/mechanism.js) with an unused ID. |
 | `npm run test:modern` | Check the new mechanisms’ kinematics and links. |
+| `npm run test:geometry` | Verify Q links, readings, geometry and motion constraints. |
+| `npm run test:curiosities` | Exercise the 30 new assemblies, experiments, source links and controls in Chromium. |
 | `npm run test:everyday` | Open the collection in Chromium and verify bilingual notes, manual adjustment, saved items and mobile layouts. |
 | `npm run test:pilot` | Check the model interface, controls, motion and tags of ten sample mechanisms and the starter template. |
 | `npm run test:filters` | Test combination filters, counts, keyboard input, language changes and mobile layouts in Chromium. |
@@ -131,7 +147,7 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | `npm run test:language` | Check browser language detection, switching, bilingual search, saved views, and responsive layouts. |
 | `npm run test:browser -- --all` | Check interactions and open all 507 figures. Add `--adjust` to test parameter changes and resets. |
 | `npm run build` | Regenerate the index, build the site in `docs/`, create the service worker and offline batches, and check the release. |
-| `npm run test:pwa -- --all` | Test installability, offline startup, every book figure and everyday model, download recovery, updates, and cache cleanup. |
+| `npm run test:pwa -- --all` | Test installability, offline startup, all book figures and both supplemental collections, download recovery, updates, and cache cleanup. |
 | `npm run icons` | Generate launcher icons from the project’s vector mark. |
 | `npm run screens` | Capture both languages on desktop and mobile for the install previews and READMEs. |
 | `npm run preview` | Serve the production build locally. |

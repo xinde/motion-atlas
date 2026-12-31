@@ -25,6 +25,10 @@ Export one `model({...})` object. Reuse shared components from [lib/assemblies/]
 - Build the assembly in `build(root, values)`. Use the same centers and compatible bore sizes for connected parts. Keep assembly layers separated. Reuse the [shared finishes](lib/materials.js) without mutating them. Mark a private material with `userData.owned = true` if it requires disposal.
 - Return `move(t)`, part `labels` and optionally a `metric`. Derive poses from absolute radians, including negative values and repeated turns. See the [kinematics helpers](lib/motion.js) and [slider-crank](models/slider-crank.js). Attach each label to the object it describes.
 
+## Curiosities
+
+The [curiosities index](CURIOSITIES.md) groups independent teaching models with an experiment and primary references. Keep the Q number stable, use `curiosity` as the only extension identifier and add a bilingual `tryIt` pair and a `reading` array of HTTPS links. Each model supplies a live measurement from its pose through [measured](lib/assemblies/instruments.js). For an example, see [the path-programmed roller](models/programmed-roller.js). Add a geometric invariant in [the collection checks](scripts/curiosities.mjs) and verify both locales with `npm run test:curiosities`.
+
 ## Verify the change
 
 Run `npm run dev` in another terminal for previews. Regenerate the index before running browser tests if you changed catalog metadata.

@@ -414,6 +414,9 @@
     display: none;
   }
   #parameters {
+    /* The panel overlaps the WebGL layer. Keep it composited with the
+       canvas so its opaque rectangle cannot cull the opposite edge. */
+    background-color: rgb(255 255 255 / 98%);
     max-height: min(31dvh, 200px);
   }
   .stage .tools {

@@ -5,7 +5,7 @@
 
 本项目独立制作了三维模型、运动演示和中英文说明。缩略图由模型渲染生成。
 
-原书 507 个图号合并为 330 项机构，另有 204 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
+原书 507 个图号合并为 330 项机构，另有 234 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
 
 每个机构独立成一个按需加载的模块。同一机构的多个图号共用源码。以下给出默认演示状态，长度采用模型单位。
 
@@ -775,6 +775,41 @@
 - [P188 形状记忆驱动通风口](https://xinde.github.io/motion-atlas/#p188) · 直线 → 摆动 · [shape-memory-vent](models/shape-memory-vent.js)
 - [P189 承重折叠蜂窝凳](https://xinde.github.io/motion-atlas/#p189) · 柔性变形 · [expanding-honeycomb-seat](models/expanding-honeycomb-seat.js)
 - [P190 卷管式充气伸展臂](https://xinde.github.io/motion-atlas/#p190) · 柔性变形 · [everting-tube](models/everting-tube.js)
+
+## 奇巧机构
+
+[打开奇巧机构](https://xinde.github.io/motion-atlas/?open=curiosities) · [观察方法与资料出处](CURIOSITIES.md)
+
+- [Q001 方轮悬链线路面](https://xinde.github.io/motion-atlas/#q001) · 曲线轨迹 · [square-wheel-road](models/square-wheel-road.js)
+- [Q002 双锥体上坡](https://xinde.github.io/motion-atlas/#q002) · 直线 → 旋转 · [uphill-double-cone](models/uphill-double-cone.js)
+- [Q003 正交双环滚子](https://xinde.github.io/motion-atlas/#q003) · 曲线轨迹 · [two-circle-roller](models/two-circle-roller.js)
+- [Q004 等宽三角方孔钻](https://xinde.github.io/motion-atlas/#q004) · 旋转 → 旋转 · [square-hole-drill](models/square-hole-drill.js)
+- [Q005 波塞利耶反演连杆](https://xinde.github.io/motion-atlas/#q005) · 旋转 → 摆动 · [peaucellier-inversor](models/peaucellier-inversor.js)
+- [Q006 萨鲁斯直线升降架](https://xinde.github.io/motion-atlas/#q006) · 摆动 → 摆动 · [sarrus-lift](models/sarrus-lift.js)
+- [Q007 贝内特空间四杆](https://xinde.github.io/motion-atlas/#q007) · 摆动 → 摆动 · [bennett-linkage](models/bennett-linkage.js)
+- [Q008 折角剪叉伸缩环](https://xinde.github.io/motion-atlas/#q008) · 摆动 → 摆动 · [angulated-scissor-ring](models/angulated-scissor-ring.js)
+- [Q009 立方八面体收拢](https://xinde.github.io/motion-atlas/#q009) · 空间复合运动 · [jitterbug-transformation](models/jitterbug-transformation.js)
+- [Q010 轨迹编码滚动体](https://xinde.github.io/motion-atlas/#q010) · 曲线轨迹 · [programmed-roller](models/programmed-roller.js)
+- [Q011 施密特偏轴联轴器](https://xinde.github.io/motion-atlas/#q011) · 旋转 → 旋转 · [schmidt-coupling](models/schmidt-coupling.js)
+- [Q012 S 形带双滚子导向](https://xinde.github.io/motion-atlas/#q012) · 直线 → 直线 · [rolamite](models/rolamite.js)
+- [Q013 汪克尔三角转子](https://xinde.github.io/motion-atlas/#q013) · 旋转 → 旋转 · [wankel-rotor](models/wankel-rotor.js)
+- [Q014 特斯拉无叶涡轮](https://xinde.github.io/motion-atlas/#q014) · 流体 → 机械运动 · [bladeless-turbine](models/bladeless-turbine.js)
+- [Q015 摆线全回转推进器](https://xinde.github.io/motion-atlas/#q015) · 旋转 → 旋转 · [cycloidal-propeller](models/cycloidal-propeller.js)
+- [Q016 调磁式同轴磁齿轮](https://xinde.github.io/motion-atlas/#q016) · 旋转 → 旋转 · [flux-modulated-gear](models/flux-modulated-gear.js)
+- [Q017 双链咬合刚性推杆](https://xinde.github.io/motion-atlas/#q017) · 旋转 → 直线 · [interlocking-chain-lift](models/interlocking-chain-lift.js)
+- [Q018 双钢带螺旋升降柱](https://xinde.github.io/motion-atlas/#q018) · 旋转 → 直线 · [helical-band-jack](models/helical-band-jack.js)
+- [Q019 绞绳驱动器](https://xinde.github.io/motion-atlas/#q019) · 旋转 → 直线 · [twisted-string-drive](models/twisted-string-drive.js)
+- [Q020 编织气动人工肌肉](https://xinde.github.io/motion-atlas/#q020) · 柔性变形 · [braided-air-muscle](models/braided-air-muscle.js)
+- [Q021 扬森步行连杆腿](https://xinde.github.io/motion-atlas/#q021) · 曲线轨迹 · [jansen-leg](models/jansen-leg.js)
+- [Q022 火星车摇臂转向架](https://xinde.github.io/motion-atlas/#q022) · 摆动 → 摆动 · [rocker-bogie](models/rocker-bogie.js)
+- [Q023 反作用轮平衡立方体](https://xinde.github.io/motion-atlas/#q023) · 旋转 → 旋转 · [reaction-wheel-cube](models/reaction-wheel-cube.js)
+- [Q024 坎菲尔德并联腕](https://xinde.github.io/motion-atlas/#q024) · 空间复合运动 · [canfield-wrist](models/canfield-wrist.js)
+- [Q025 鱼鳍效应夹爪](https://xinde.github.io/motion-atlas/#q025) · 柔性变形 · [fin-ray-gripper](models/fin-ray-gripper.js)
+- [Q026 轮桨转换机器人](https://xinde.github.io/motion-atlas/#q026) · 空间复合运动 · [wheel-rotor-robot](models/wheel-rotor-robot.js)
+- [Q027 克雷斯林扭折筒](https://xinde.github.io/motion-atlas/#q027) · 直线 → 摆动 · [kresling-tower](models/kresling-tower.js)
+- [Q028 负泊松比旋转方格](https://xinde.github.io/motion-atlas/#q028) · 柔性变形 · [rotating-square-lattice](models/rotating-square-lattice.js)
+- [Q029 三杆张拉整体棱柱](https://xinde.github.io/motion-atlas/#q029) · 空间复合运动 · [tensegrity-prism](models/tensegrity-prism.js)
+- [Q030 曲折痕双稳态壳铰链](https://xinde.github.io/motion-atlas/#q030) · 柔性变形 · [snap-shell-hinge](models/snap-shell-hinge.js)
 
 ## 早期拓展示例
 

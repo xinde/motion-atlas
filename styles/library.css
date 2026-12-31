@@ -243,7 +243,7 @@ dialog:has(.gallery) #content {
 .source-info cite {
   color: var(--ink);
 }
-@media (max-width: 720px) {
+@media (max-width: 930px) {
   #sources span {
     display: none;
   }
@@ -260,8 +260,20 @@ dialog:has(.gallery) #content {
   }
 }
 
-#openModern {
+#openCuriosities {
   margin-left: auto;
+  padding-inline: 10px;
+  font-weight: 600;
+  color: #046d76;
+  background: #e7f5f4;
+  font-size: 13px;
+}
+#openCuriosities :is(i, svg) {
+  width: 17px;
+  height: 17px;
+}
+#openModern {
+  margin-left: 0;
   padding-inline: 10px;
   font-size: 13px;
   color: #ab3e08;
@@ -281,7 +293,7 @@ dialog:has(.gallery) #content {
 #search {
   min-width: 0;
 }
-#modern {
+:is(#modern, #curiosities) {
   min-height: 42px;
   flex: none;
   font-size: 14px;
@@ -291,28 +303,42 @@ dialog:has(.gallery) #content {
   border-radius: 9px;
   padding: 0 13px;
 }
-#modern b {
+:is(#modern, #curiosities) b {
   font: 600 12px var(--mono);
   padding: 3px 6px;
   border-radius: 5px;
   color: #ab3e08;
   background: #fff0e6;
 }
-#modern[aria-pressed='true'] {
+:is(#modern, #curiosities)[aria-pressed='true'] {
   border-color: var(--orange);
   background: #fff2e9;
   color: #ad3d06;
 }
-#modern[aria-pressed='true'] b {
+:is(#modern, #curiosities)[aria-pressed='true'] b {
   color: white;
   background: #bb4209;
 }
 @media (hover: hover) {
-  #modern:hover {
+  :is(#modern, #curiosities):hover {
     border-color: var(--orange);
   }
 }
-@media (max-width: 720px) {
+@media (min-width: 650px) and (max-width: 930px) {
+  .lib-head {
+    gap: 6px;
+  }
+  #openCuriosities,
+  #openModern {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  #openModern + #all {
+    margin-left: 0;
+  }
+}
+@media (max-width: 649px) {
+  #openCuriosities,
   #openModern {
     display: none;
   }
@@ -322,12 +348,12 @@ dialog:has(.gallery) #content {
   .query {
     gap: 6px;
   }
-  #modern {
+  :is(#modern, #curiosities) {
     padding-inline: 8px;
     font-size: 13px;
     gap: 5px;
   }
-  #modern b {
+  :is(#modern, #curiosities) b {
     font-size: 11px;
     padding: 2px 4px;
   }
@@ -347,15 +373,64 @@ dialog:has(.gallery) #content {
   }
 }
 @media (min-width: 540px) and (max-height: 540px) {
-  #modern {
+  :is(#modern, #curiosities) {
     min-height: 32px;
     font-size: 12px;
   }
+  #openCuriosities,
   #openModern {
     display: none;
   }
   #openModern + #all {
     margin-left: auto;
+  }
+}
+#curiosities b {
+  color: #086973;
+  background: #e7f5f4;
+}
+#curiosities[aria-pressed='true'],
+#curiosities:hover {
+  border-color: #128793;
+  color: #046d76;
+  background: #f1fbfa;
+}
+#curiosities[aria-pressed='true'] b {
+  background: #046d76;
+}
+#content .experiment {
+  border-left: 3px solid #128793;
+  background: #f1f9f9;
+  padding: 10px 14px;
+  margin: 16px 0;
+}
+#content .experiment h3 {
+  margin: 0;
+  color: #046d76;
+}
+#content .experiment p {
+  margin: 4px 0 0;
+}
+#readingLinks a {
+  display: block;
+  line-height: 1.55;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 539px) {
+  .query {
+    flex-wrap: wrap;
+  }
+  .query #search {
+    flex: 1 0 100%;
+    width: 100%;
+  }
+  .query i {
+    top: 12px;
+  }
+  .query :is(#modern, #curiosities) {
+    flex: 1;
+    min-height: 34px;
   }
 }
 /* Once the collection extends beyond a single screen, it shares the full

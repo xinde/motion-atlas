@@ -8,6 +8,8 @@
     "test:pilot": "node scripts/pilot.mjs",
     "test:modern": "node scripts/modern.mjs && node scripts/projects.mjs",
     "test:everyday": "node scripts/test-everyday.mjs",
+    "test:curiosities": "node scripts/test-everyday.mjs --curiosities",
+    "test:geometry": "node scripts/curiosities.mjs",
     "test:filters": "node scripts/test-filters.mjs",
     "catalog": "node scripts/catalog.mjs",
     "build": "node scripts/catalog.mjs && vite build --manifest --base=./ --outDir docs && node scripts/pwa.mjs && node scripts/release.mjs",
@@ -25,7 +27,7 @@
     "test:pwa": "node scripts/test-pwa.mjs",
     "test:browser": "node test.mjs",
     "test:language": "node scripts/test-language.mjs",
-    "test": "npm run lint && npm run test:pilot && npm run test:modern && npm run test:catalog && npm run test:models && npm run test:controls && npm run test:motion && npm run test:joins -- --all",
+    "test": "npm run lint && npm run test:pilot && npm run test:modern && npm run test:geometry && npm run test:catalog && npm run test:models && npm run test:controls && npm run test:motion && npm run test:joins -- --all",
     "thumbnails": "node scripts/browser.mjs --thumbs"
   },
   "dependencies": {

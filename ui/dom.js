@@ -1,5 +1,7 @@
 export const $ = s => document.querySelector(s)
 const icons = {
+  orbit:
+    '<ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(-40 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(40 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
   mechanism:
     '<circle cx="12" cy="12" r="3"/><path d="m9 3 .5-1h5l.6 2.5 2 1.2 2.5-.6 2.5 4.2-1.9 1.8v2l1.9 1.7-2.5 4.3-2.5-.7-2 1.2-.6 2.4h-5l-.6-2.4-2-1.2-2.5.7-2.5-4.3 1.9-1.7v-2L1.9 9.3 4.4 5l2.5.7 2-1.2Z"/>',
   motion: '<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/>',

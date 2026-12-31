@@ -108,13 +108,21 @@ index.html + main.js
 
 新增条目时，先核对[图号索引](CATALOG.md)中的同类结构，再按新机构模板创建。模型若仅改变原理相同的构件尺寸或工况，应合并到现有参数中。
 
+## 奇巧机构
+
+[奇巧机构](https://xinde.github.io/motion-atlas/?open=curiosities)使用独立的 `Q001` 至 `Q030` 编号。[专题定义](lib/collections.js)给出三个分组，编号为 1 到 3。浏览器只读取索引中的合集和编号。观察方法与资料 URL 留在所选机构的模块里，搜索或打开合集时无需请求原文。
+
+新模型使用 `refs: []` 与正整数 `curiosity`。不同时设置 `modern`、`legacy` 或 `project`。双语 `tryIt` 数组先中文后英文，描述一个可在当前模型上检验的操作。`reading` 数组由 `{ label, url }` 组成，优先列出原始论文、学校演示、发明专利或原型团队资料。`npm run catalog` 生成 [CURIOSITIES.md](CURIOSITIES.md)。
+
+[动态读数](lib/assemblies/instruments.js)通过 `measured(animate, label, value, unit, ...labels)` 绑定到运动组件。`value()` 从当前位姿读取数值。查看器负责翻译和显示，倒放、调参和分享视角都沿用同一时刻的位姿。可选 `viewDirection` 为初始观察方向向量，模型视图和缩略图共用。原有固定读数继续使用 `metric`。
+
 ## 模型接口
 
 [models/](models/) 平铺所有机构，文件名使用小写英文和连字符。每个文件默认导出一个 `model({...})` 对象。可参考[曲柄滑块](models/slider-crank.js)、[水轮机](models/radial-flow-turbine.js)和[微差行星减速器](models/planetary-reduction-drive.js)。机构分类由 `cat` 字段决定。
 
 | 参数 | 约定 |
 | --- | --- |
-| `refs` | 图号数组。首个图号决定稳定的条目键。拓展示例用空数组，并选择唯一的 `legacy` 或 `project` 编号 |
+| `refs` | 图号数组。首个图号决定稳定的条目键。拓展示例用空数组，并选择唯一的 `legacy`、`project` 或 `curiosity` 编号 |
 | `cat`、`title`、`type` | 分类、中文名、运动转换 |
 | `desc`、`detail`、`keywords` | 中文简述、原理和可选检索词 |
 | `english` | 英文 `title`、`summary`、`detail`，以及需要时的 `aliases` 和 `keywords` |
@@ -124,6 +132,7 @@ index.html + main.js
 | `move(t)` | 参数为累计输入相位，单位是弧度，支持负数、倒放和直接跳转 |
 | `labels` | 使用 `tag` 将名称、局部坐标和首选引线方向绑定到真实对象 |
 | `aliases`、`presets`、`views`、`angles` | 分别按图号设置名称、参数、视角和初始角度。中英文别名使用相同图号 |
+| `curiosity`、`tryIt`、`reading` | 奇巧机构的编号、双语观察方法和原理资料，参见 [Q010](models/programmed-roller.js) |
 | `project`、`modern` | P 系列使用正整数 `project` 及 `modern: true`，参见 [P051](models/rear-derailleur.js) |
 | `angle`、`legacy`、`use` | 可选的默认角度、旧链接编号和应用说明 |
 
@@ -158,6 +167,9 @@ X 向右，Y 向上，Z 指向观察者。角度控件使用有单位的读数�
 npm run catalog
 npm run test:models -- 92 93
 npm run test:fit -- slider-crank --all --steps=120
+npm run test:geometry
+npm run test:fit -- curiosities --all --glass --steps=211 --turns=3 --interior=8
+npm run test:joins -- q001-030 --all --precise --steps=19 --turns=2 --interior=3
 npm run test:fit -- projects --all --steps=161 --turns=2 --interior=4
 npm run test:fit -- p001-010 --all --glass
 npm run test:joins -- projects --all --precise --steps=13
@@ -169,6 +181,7 @@ npm run thumbnails -- slider-crank scotch-yoke
 
 ### 测试检查什么
 
+- [curiosities.mjs](scripts/curiosities.mjs) 检查独立编号、双语读数和运动几何。测试覆盖直线反演、铰轴扭角、双周期滚动、足尖轨迹、接地与母线长度等关系。
 - [modern.mjs](scripts/modern.mjs) 验证带长、闭链、气腔方向、传动比等约束。[projects.mjs](scripts/projects.mjs) 核对所有 P 编号、专题和独立实现，并直接测量关节与曲面几何，例如平台支腿长度、三浦折痕、鸭嘴阀唇口及外翻管材料位置。[test-everyday.mjs](scripts/test-everyday.mjs) 检查合集、编号、控件、语言、手机布局和分享链接。
 - [pilot.mjs](scripts/pilot.mjs) 快速验收 10 个代表机构和新机构模板，包括接口、参数边界、标签、四维组合、倒放和复位。
 - [facets.mjs](scripts/facets.mjs) 逐项校验双语标签、索引和计数。[test-filters.mjs](scripts/test-filters.mjs) 在浏览器中检查多选、清空、键盘、图号直达、收藏、懒加载和手机横竖屏。
@@ -178,7 +191,7 @@ npm run thumbnails -- slider-crank scotch-yoke
 - `controls.mjs` 逐项改变控件，对比多个相位下的几何和运动。不同模式下应生效的参数都会被单独检查。
 - `continuity.mjs` 从常见相位边界的两侧逼近，检查位置或转角突跳。
 - `fit.mjs` 使用开发依赖 `three-mesh-bvh` 采样不同运动体之间的三角面相交。默认排除同一刚体内部、透明材料、可视化标记和共面接触。加 `--glass` 可检查透明零件，加 `--fixed` 可用于人工排查同体搭接，也会报告装配中故意相接的紧固件。
-- `joins.mjs` 按装配间隙查找孤立的零件组。默认检查包围盒，`--precise` 增加网格表面距离计算。默认距离阈值为 0.056 个模型单位。可加 `--turns` 和 `--interior` 检查多圈及控件区间内的位置。
+- `joins.mjs` 按装配间隙查找孤立的零件组。默认检查包围盒，`--precise` 增加网格表面距离计算。对可能因相切而漏选的三角面，用同样的间隙阈值复核。默认距离阈值为 0.056 个模型单位。可加 `--turns` 和 `--interior` 检查多圈及控件区间内的位置。
 - `test.mjs` 用 Playwright 验证真实浏览器加载、相机操作、分享链接、参数切换、收藏、搜索、手机横竖屏与异步切换顺序。
 
 `--all` 遍历默认值、原图预设、各控件边界和端点组合。`--interior=8` 可在几何相交测试中补充可重复的区间内取值。`--turns=7 --steps=137` 表示在七个输入周期中总共取 137 个相位。加 `--shard=1/4` 可单独运行四份中的第一份。
