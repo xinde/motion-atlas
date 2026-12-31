@@ -272,10 +272,12 @@ if (thumb) {
         ? shortcut.searchParams.get('topic')
         : null
     if (topic !== null) shortcut.searchParams.delete('topic')
+    const seriesQuery = open === 'classics' ? shortcut.searchParams.get('q') : null
+    if (seriesQuery !== null) shortcut.searchParams.delete('q')
     shortcut.searchParams.delete('open')
     history.replaceState(null, '', shortcut)
     if (open === 'offline') offline.open()
     else if (open === 'sources') browser.sources()
-    else browser.open(open === 'library' ? 'default' : open, topic)
+    else browser.open(open === 'library' ? 'default' : open, topic, seriesQuery)
   }
 }

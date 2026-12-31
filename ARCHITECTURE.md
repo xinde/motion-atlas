@@ -114,7 +114,11 @@ index.html + main.js
 
 [平面机构组件](lib/assemblies/diagram.js)接收相位求解器与分层连杆表。每行依次指定孔位字母、层号、材质、槽内销和固定在槽杆上的孔。相同字母共用一根销轴。`fixed` 和 `front` 分别指定背板和前桥支承。轨迹只用于观察，实体槽孔和销轴都参加几何检查。行星轮滚动约束见 [planet-guide.js](lib/assemblies/planet-guide.js)。
 
-运行 `node scripts/classics.mjs` 核对杆长、共轴、滑销行程、轨迹及读数。批量筛选使用 `sequel` 或 `c1-36`，保留原来的 `classics` 脚本别名。示例命令为 `npm run test:fit -- sequel --all --glass --steps=211 --turns=3 --interior=8` 和 `npm run test:joins -- sequel --all --precise --steps=13 --interior=3`。这些是离散位姿检查，不能证明连续行程的制造安全性。
+运行 `node scripts/classics.mjs` 核对杆长、共轴、滑销行程、轨迹及读数。批量筛选使用 `sequel` 或 `c1-108`，保留原来的 `classics` 脚本别名。示例命令为 `npm run test:fit -- sequel --all --glass --steps=211 --turns=3 --interior=8` 和 `npm run test:joins -- sequel --all --precise --steps=13 --interior=3`。这些是离散位姿检查，不能证明连续行程的制造安全性。
+
+第二批模型 C037 至 C108 按有独立运动约束的装配收录。相同原理的文献变体共用模型。原编号与模型的对应关系由目录生成器检查并写入 [CLASSICS.md](CLASSICS.md)，同一资料编号不能分配给两张卡片。合集可用 `?open=classics&q=C037-C108` 或 `?open=classics&q=A2201-A2299` 定位。查询范围包含两端，不占用 Brown 的图号。
+
+[齿轮组件](lib/assemblies/gear-board.js)、[从动件](lib/assemblies/follower-board.js)、[螺旋传动](lib/assemblies/thread-drive.js)和[剖切缸](lib/assemblies/cutaway.js)由用到的模型静态导入，随对应模型按需加载。新增环轨在 `diagram` 的 `races` 中指定圆心、滑销和可选半弧角。分类索引构建时对反复使用的标签编号，运行时还原原有字段，不改变模型源文件的可读标签。
 
 ## 奇巧机构
 

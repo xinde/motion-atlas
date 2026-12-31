@@ -6,7 +6,7 @@
 
 Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. The collection also includes four earlier extensions, 200 everyday mechanisms, 30 mechanical curiosities and 36 new classical mechanisms, for **600 entries** in total. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. The collection also includes four earlier extensions, 200 everyday mechanisms, 30 mechanical curiosities and 108 classical mechanisms, for **672 entries** in total. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
 Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
@@ -14,7 +14,9 @@ Mechanism Atlas is an **independent educational project**. We created the 3D mod
 
 ## Classical mechanisms
 
-[Explore the 36 models](https://xinde.github.io/motion-atlas/?open=classics) · [Experiments and sources](CLASSICS.md) · [Kinematic inversions and variants](https://xinde.github.io/motion-atlas/?open=classics&topic=1)
+[Explore the 108 models](https://xinde.github.io/motion-atlas/?open=classics) · [Experiments and sources](CLASSICS.md) · [Kinematic inversions and variants](https://xinde.github.io/motion-atlas/?open=classics&topic=1)
+
+[Open the second set, C037–C108](https://xinde.github.io/motion-atlas/?open=classics&q=C037-C108). These 72 studies cover 81 more source numbers. Try [epicyclic reversal](https://xinde.github.io/motion-atlas/#c075), the [floating-spindle press](https://xinde.github.io/motion-atlas/#c091), or the [pilot-operated check valve](https://xinde.github.io/motion-atlas/#c106). Search a range such as `A2201–A2299` to find related mechanisms by source number. The [source index](CLASSICS.md#原资料编号索引--source-number-index) includes 118 numbers across the two sets.
 
 Start with [C001](https://xinde.github.io/motion-atlas/#c001). Pause, change the fixed link and check which arms complete a turn. In [C002](https://xinde.github.io/motion-atlas/#c002), switch between three different four-bars at the same phase. The stylus stays on the same curve. Orbit [C035](https://xinde.github.io/motion-atlas/#c035) to see how bent rods slide through perpendicular rotors.
 
@@ -117,7 +119,7 @@ If a model takes longer than ten seconds to load, you can continue waiting, chec
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **600 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **672 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
 
 For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
@@ -141,7 +143,7 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | `npm run new:model -- my-mechanism` | Create a supplementary module from the [working template](templates/mechanism.js) with an unused ID. |
 | `npm run test:modern` | Check the new mechanisms’ kinematics and links. |
 | `npm run test:geometry` | Verify Q and C links, readings, geometry and motion constraints. |
-| `npm run test:classics` | Check the 36 classical mechanisms in Chromium, including lookup by source number and parameter changes at a fixed phase. |
+| `npm run test:classics` | Check the 108 classical mechanisms in Chromium, including lookup by source number and parameter changes at a fixed phase. |
 | `npm run test:curiosities` | Exercise the 30 new assemblies, experiments, source links and controls in Chromium. |
 | `npm run test:everyday` | Open the collection in Chromium and verify bilingual notes, manual adjustment, saved items and mobile layouts. |
 | `npm run test:pilot` | Check the model interface, controls, motion and tags of ten sample mechanisms and the starter template. |

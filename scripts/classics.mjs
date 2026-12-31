@@ -8,7 +8,11 @@ import { part, setLanguage } from '../lib/i18n.js'
 import { dist, TAU, deg } from '../lib/motion.js'
 
 const models = selected(['sequel'])
-assert.equal(models.length, 36)
+assert(models.length >= 108)
+assert.deepEqual(
+  models.map(m => m.classic),
+  Array.from({ length: models.length }, (_, i) => i + 1)
+)
 assert.equal(new Set(models.map(m => m.build.toString())).size, models.length)
 setLanguage('en')
 let checks = 0,
@@ -42,9 +46,16 @@ function verifyRig(rig, initial) {
 }
 const refs = new Set()
 for (const m of models) {
+  if (m.classic > 36) assert(m.keywords.match(/A\d+/), m.key + ' needs a source number')
   const id = m.classic
   const { item } = resolve('#C' + id)
   assert.equal(item.key, m.key)
+  assert.equal(match(item, 'C037-C108'), id >= 37 && id <= 108)
+  assert.equal(match(item, 'C108–037'), id >= 37 && id <= 108)
+  assert.equal(
+    match(item, 'A2201-A2299'),
+    item.artNumbers.some(n => n >= 2201 && n <= 2299)
+  )
   assert.equal(item.collection, 'classics')
   assert.equal(item.topic, m.classicTopic)
   assert(!item.legacy && !item.project && !item.curiosity && !item.refs.length)
@@ -222,6 +233,217 @@ for (const m of models) {
             near(probe.y, -1.73)
           }
           if (!a) near(value)
+          break
+        case 37:
+          near(dist(p.B, p.P), dist(p.C, p.P))
+          break
+        case 39:
+          near(dist(p.C, p.E), b)
+          near(dist(p.F, p.E), b)
+          break
+        case 40:
+          near(dist(p.F, p.P), b)
+          break
+        case 42:
+          near(p.E[1], -p.F[1])
+          break
+        case 45:
+          near(p.E[1] - p.D[1], p.C[1] - p.B[1])
+          break
+        case 46:
+          near(dist(p.F, p.H), dist(p.C, p.E))
+          break
+        case 49:
+          near(p.D[0], -p.F[0])
+          near(p.D[1], -p.F[1])
+          break
+        case 51:
+          near(dist(p.P, p.D), b)
+          break
+        case 52:
+          near(dist(p.O, p.B), 3.63)
+          break
+        case 53:
+          near(dist(p.O, p.P), 1.27)
+          break
+        case 55:
+          near(p.E[0], p.P[0])
+          break
+        case 57:
+          near(p.D[0])
+          near(p.C[0], 2 * p.B[0])
+          break
+        case 58:
+          near(p.B[1], -p.P[1])
+          near(p.P[0], p.B[0])
+          break
+        case 59:
+          near(p.L[0], p.L[1])
+          near(p.Q[0])
+          near(p.Q[1], p.P[0])
+          break
+        case 60:
+          near(p.P[1] ** 2 - p.P[0] ** 2, a * a - b * b)
+          break
+        case 61:
+          near(dist(p.B, p.P), b)
+          break
+        case 62:
+          near(value, b)
+          break
+        case 63:
+          near(p.D[0] * (b * b + p.D[1] ** 2), 2 * b * b * a)
+          break
+        case 64:
+          near(value, a * a)
+          break
+        case 65:
+          near(value, 1 / Math.cos(a * deg))
+          break
+        case 66:
+          near(value, Math.sin((52 + 24 * Math.sin(t)) * deg) / Math.sin(a * deg))
+          break
+        case 67:
+          near((p.C[0] - p.D[0]) * (p.E[0] - p.F[0]) + (p.C[1] - p.D[1]) * (p.E[1] - p.F[1]))
+          break
+        case 68:
+          near(p.K[1], b * Math.exp(p.K[0] / a))
+          break
+        case 69:
+          near(value * (b * deg + 1.75 * (1 - Math.cos(t))), a)
+          break
+        case 71:
+          near(p.E[1], p.F[1])
+          near(p.B[0], -p.C[0])
+          break
+        case 72:
+          near(dist(p.M, p.P), 1.95)
+          break
+        case 73:
+          assert(Math.abs(value) < 0.005, context)
+          break
+        case 74:
+          near(dist(p.C, p.H), 1.24)
+          break
+        case 75:
+          near(value ** 2, 2.25 + a * a + 3 * a * Math.cos(2 * t + b * deg))
+          break
+        case 76:
+          near(value, b - a * Math.cos(t))
+          break
+        case 77:
+          near(value, -a * Math.sin(t))
+          break
+        case 78:
+          near(dist(p.F, p.C), 1.194)
+          break
+        case 79:
+          near(value, (b / (2 * b + 32)) * (1 + a / (a + 32)))
+          break
+        case 80:
+          near(value, b + a * Math.max(...[0, 1, 2].map(i => Math.sin(t + (i * TAU) / 3))))
+          break
+        case 81:
+          near(
+            (2.21 * Math.sin(value * deg) +
+              0.67 -
+              Math.tan(a * deg) * (2.21 * Math.cos(value * deg) - 2.21 - 1.17 * Math.sin(t))) *
+              Math.cos(a * deg),
+            b + 0.008
+          )
+          break
+        case 82:
+          near(value, -a * Math.sin(1.536 * Math.sin(t)))
+          break
+        case 83:
+          near(value, b * Math.cos(2 * t))
+          break
+        case 84:
+          near(value, 0.98 + a * Math.sin(t) ** 2 - 1.75 - b)
+          break
+        case 85:
+          assert(value <= 1.370001 && value >= 1.37 - a - 0.000001, context)
+          break
+        case 86:
+          near(value, 0.941 + b * Math.max(...[-1, 0, 1].map(i => Math.sin(t + i * a * deg))))
+          break
+        case 87:
+          near(value, a * b * Math.sin(t))
+          break
+        case 88:
+          near(value, a * Math.cos(t))
+          break
+        case 89:
+          near(Math.hypot(value + 0.237 - a * Math.sin(t), a * Math.cos(t)), b + 0.231)
+          break
+        case 90: {
+          const d = 1.39 - a * Math.sin(t)
+          near(Math.hypot(d - b * Math.cos(value * deg), b * Math.sin(value * deg)), 1.34)
+          break
+        }
+        case 91:
+          near(2.2 - value, 2 * Math.sqrt(b * b - (1.39 - a * Math.sin(t)) ** 2))
+          break
+        case 92: {
+          // Recover the driving link angle from its two closure distances.
+          const dx = 2.68 + 1.47 * a * Math.sin(t)
+          const length = Math.hypot(dx, 1.15)
+          const swing = Math.atan2(1.15, dx) + Math.acos((2.8 ** 2 + length ** 2 - b * b) / (5.6 * length))
+          near(value, 1.62 * Math.sin(swing) - 0.93)
+          break
+        }
+        case 93:
+          near(value, a / b)
+          break
+        case 94:
+        case 95:
+          near(value, a * b * Math.sin(t))
+          break
+        case 96:
+          near(value, -Math.tan(a * deg) * b * Math.sin(t))
+          break
+        case 97:
+          near(1.231 * Math.sin(value * deg), a * 0.47 * (1 - Math.cos(t)))
+          break
+        case 98:
+          assert(value <= a + 0.000001, context)
+          break
+        case 99:
+          near(value, ((0.743 / 0.519) * 0.48) / b + a * deg * Math.cos(t) * (1 - 0.48 / b))
+          break
+        case 100:
+          near(value, a * Math.sin(t))
+          break
+        case 101:
+          near(value, -2 * (0.36 * Math.sin(t) + b * Math.sin(t + a * deg)))
+          break
+        case 102:
+          near(r.labels[0][1].rotation.z, -r.labels[1][1].rotation.z)
+          break
+        case 103:
+          if (a === 0) near(value, 1)
+          assert(value > 0)
+          break
+        case 104:
+          near(value, (b * (1 + Math.cos(t))) / 2)
+          break
+        case 105:
+          near(r.labels[0][1].parent.position.z, 0.5 * a * Math.sin(t))
+          break
+        case 106:
+          near(value, (b * (1 - Math.cos(t))) / 2)
+          break
+        case 107:
+          near(
+            Math.hypot(
+              2.16 - a * Math.sin(t) + b * Math.cos(value * deg + 0.66),
+              0.524 + b * Math.sin(value * deg + 0.66)
+            ),
+            2.38
+          )
+          break
+        case 108:
+          assert(value >= 0 && value <= 1.204 * (a / b) ** 2 + 0.000001, context)
           break
       }
     }

@@ -38,6 +38,19 @@ try {
   page.on('request', r => {
     if (r.resourceType() === 'script') scripts.push(r.url())
   })
+  if (classic) {
+    await page.goto(url + '?open=classics&q=C037-C108')
+    await ready(catalog[0])
+    assert.deepEqual(
+      await keys(),
+      models.filter(m => m.classic >= 37 && m.classic <= 108).map(m => m.key)
+    )
+    await page.fill('#search', 'A2201–A2299')
+    assert.deepEqual(
+      await keys(),
+      models.filter(m => m.artNumbers.some(n => n >= 2201 && n <= 2299)).map(m => m.key)
+    )
+  }
   await page.goto(url + '?open=' + collection + '&topic=' + target)
   await ready(catalog[0])
   assert.equal(await page.inputValue('#topic'), String(target))
