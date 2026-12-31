@@ -6,11 +6,19 @@
 
 Explore working mechanisms in 3D. Rotate a model, step through its motion one degree at a time, and change its dimensions to see how the parts interact.
 
-The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. The collection also includes four earlier extensions, 200 everyday mechanisms and 30 mechanical curiosities, for **564 entries** in total. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
+The atlas groups the **507 figures** in Henry T. Brown’s [*Five Hundred and Seven Mechanical Movements*](https://commons.wikimedia.org/wiki/File:Five_hundred_and_seven_mechanical_movements_%28IA_fivehundredseven01brow%29.pdf) into **330 mechanisms**. The collection also includes four earlier extensions, 200 everyday mechanisms, 30 mechanical curiosities and 36 new classical mechanisms, for **600 entries** in total. A single card can cover several figures with different assemblies, dimensions, views, or starting angles. A `+3` next to a figure number means three more figures share that card. The [figure index](CATALOG.md) maps each number to a model and its presets.
 
 Mechanism Atlas is an **independent educational project**. We created the 3D models, motion simulations and bilingual explanations for this atlas. [View sources](https://xinde.github.io/motion-atlas/?open=sources)
 
 [![Slider-crank with adjustable crank radius and connecting rod length](media/overview-en.png)](https://xinde.github.io/motion-atlas/#b92)
+
+## Classical mechanisms
+
+[Explore the 36 models](https://xinde.github.io/motion-atlas/?open=classics) · [Experiments and sources](CLASSICS.md) · [Kinematic inversions and variants](https://xinde.github.io/motion-atlas/?open=classics&topic=1)
+
+Start with [C001](https://xinde.github.io/motion-atlas/#c001). Pause, change the fixed link and check which arms complete a turn. In [C002](https://xinde.github.io/motion-atlas/#c002), switch between three different four-bars at the same phase. The stylus stays on the same curve. Orbit [C035](https://xinde.github.io/motion-atlas/#c035) to see how bent rods slide through perpendicular rotors.
+
+The main reference for this collection is I. I. Artobolevsky’s *Mechanisms in Modern Engineering Design*. Search `A708` for the source entry or `C006` for the atlas model. Related assemblies share a card. Each independent reconstruction includes adjustable parameters, a live reading and a short experiment under **How it works**. Selected working arcs, prescribed motion and approximate dwells are identified in the notes.
 
 ## Mechanical curiosities
 
@@ -109,7 +117,7 @@ If a model takes longer than ten seconds to load, you can continue waiting, chec
 
 ## How it loads
 
-Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **564 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
+Three.js builds each model from dimensions and motion constraints in the browser. The site needs no GLB, OBJ, or STL downloads. Each of the **600 mechanisms** has one file in [models/](models/). The browser loads the searchable index, viewer, visible thumbnails and the selected mechanism with its dependencies. Opening the library or searching doesn’t fetch other mechanisms.
 
 For example, the [slider-crank](models/slider-crank.js) and [Scotch yoke](models/scotch-yoke.js) both use the [same flywheel](lib/assemblies/flywheel.js). Each loads on its own. Figures 93 and 279 share the Scotch yoke module and switch presets without another model download.
 
@@ -132,7 +140,8 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | --- | --- |
 | `npm run new:model -- my-mechanism` | Create a supplementary module from the [working template](templates/mechanism.js) with an unused ID. |
 | `npm run test:modern` | Check the new mechanisms’ kinematics and links. |
-| `npm run test:geometry` | Verify Q links, readings, geometry and motion constraints. |
+| `npm run test:geometry` | Verify Q and C links, readings, geometry and motion constraints. |
+| `npm run test:classics` | Check the 36 classical mechanisms in Chromium, including lookup by source number and parameter changes at a fixed phase. |
 | `npm run test:curiosities` | Exercise the 30 new assemblies, experiments, source links and controls in Chromium. |
 | `npm run test:everyday` | Open the collection in Chromium and verify bilingual notes, manual adjustment, saved items and mobile layouts. |
 | `npm run test:pilot` | Check the model interface, controls, motion and tags of ten sample mechanisms and the starter template. |
@@ -147,7 +156,7 @@ Open the address printed by Vite. Keep the development server running for thumbn
 | `npm run test:language` | Check browser language detection, switching, bilingual search, saved views, and responsive layouts. |
 | `npm run test:browser -- --all` | Check interactions and open all 507 figures. Add `--adjust` to test parameter changes and resets. |
 | `npm run build` | Regenerate the index, build the site in `docs/`, create the service worker and offline batches, and check the release. |
-| `npm run test:pwa -- --all` | Test installability, offline startup, all book figures and both supplemental collections, download recovery, updates, and cache cleanup. |
+| `npm run test:pwa -- --all` | Test installability, offline startup, all book figures and all three supplemental collections, download recovery, updates, and cache cleanup. |
 | `npm run icons` | Generate launcher icons from the project’s vector mark. |
 | `npm run screens` | Capture both languages on desktop and mobile for the install previews and READMEs. |
 | `npm run preview` | Serve the production build locally. |

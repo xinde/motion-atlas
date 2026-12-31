@@ -544,7 +544,7 @@ async function checkOfflineCollection() {
     )
     if (n % 100 === 0) console.log('Offline render', n)
   }
-  for (const collection of ['modern', 'curiosities']) {
+  for (const collection of ['modern', 'curiosities', 'classics']) {
     const added = catalog.filter(m => m.collection === collection)
     for (const m of added) {
       await page.evaluate(key => (location.hash = key), m.key)

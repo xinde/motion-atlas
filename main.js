@@ -266,8 +266,11 @@ if (thumb) {
   window.onhashchange()
   const shortcut = new URL(location.href)
   const open = shortcut.searchParams.get('open')
-  if (['library', 'modern', 'curiosities', 'saved', 'offline', 'sources'].includes(open)) {
-    const topic = open === 'modern' || open === 'curiosities' ? shortcut.searchParams.get('topic') : null
+  if (['library', 'classics', 'modern', 'curiosities', 'saved', 'offline', 'sources'].includes(open)) {
+    const topic =
+      open === 'classics' || open === 'modern' || open === 'curiosities'
+        ? shortcut.searchParams.get('topic')
+        : null
     if (topic !== null) shortcut.searchParams.delete('topic')
     shortcut.searchParams.delete('open')
     history.replaceState(null, '', shortcut)

@@ -21,14 +21,23 @@ for (const file of files) {
 }
 // Keep the original 12 shortcuts first, then extensions and numbered plates.
 const rank = m =>
-  m.legacy ? m.legacy : m.curiosity ? 1000 + m.curiosity : m.project ? 2000 + m.project : 3000 + m.refs[0]
+  m.legacy
+    ? m.legacy
+    : m.classic
+      ? 500 + m.classic
+      : m.curiosity
+        ? 1000 + m.curiosity
+        : m.project
+          ? 2000 + m.project
+          : 3000 + m.refs[0]
 entries.sort((a, b) => rank(a) - rank(b))
 function inSeries(item, selector) {
+  if (selector === 'sequel') return !!item.classic
   if (selector === 'projects') return !!item.project
   if (selector === 'curiosities') return !!item.curiosity
-  const match = selector.match(/^([pq])(\d+)(?:-\1?(\d+))?$/i)
+  const match = selector.match(/^([pqc])(\d+)(?:-\1?(\d+))?$/i)
   if (!match) return false
-  const n = match[1].toLowerCase() === 'q' ? item.curiosity : item.project
+  const n = { p: item.project, q: item.curiosity, c: item.classic }[match[1].toLowerCase()]
   return n >= Number(match[2]) && n <= Number(match[3] || match[2])
 }
 export function selected(args) {

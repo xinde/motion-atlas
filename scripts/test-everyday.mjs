@@ -7,9 +7,10 @@ import { collections } from '../lib/collections.js'
 
 const url = process.env.URL || 'http://127.0.0.1:5173/'
 const curious = process.argv.includes('--curiosities')
-const collection = curious ? 'curiosities' : 'modern'
+const classic = process.argv.includes('--classics')
+const collection = classic ? 'classics' : curious ? 'curiosities' : 'modern'
 const models = catalog.filter(m => m.collection === collection)
-const target = curious ? 2 : 9
+const target = classic ? 1 : curious ? 2 : 9
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   args: ['--enable-unsafe-swiftshader'],
@@ -63,15 +64,23 @@ try {
       members.map(m => m.key)
     )
   }
-  await page.fill('#search', curious ? 'Q001' : 'P001')
-  assert.deepEqual(await keys(), [curious ? 'q001' : 'p001'])
+  await page.fill('#search', classic ? 'C001' : curious ? 'Q001' : 'P001')
+  assert.deepEqual(await keys(), [classic ? 'c001' : curious ? 'q001' : 'p001'])
   assert.equal(await page.inputValue('#topic'), '')
   for (const m of models)
     assert(
       !scripts.some(s => s.includes('/' + m.file + '.js') || s.includes('/' + m.file + '-')),
       'Unexpected eager load ' + m.file
     )
-  if (curious) {
+  if (classic) {
+    await page.fill('#search', 'A708')
+    assert.deepEqual(await keys(), ['c006'])
+    await page.fill('#search', 'C1')
+    assert.deepEqual(await keys(), ['c001'])
+    await page.fill('#search', '')
+    await click('modern')
+    assert.equal(await page.getAttribute('#classics', 'aria-pressed'), 'false')
+  } else if (curious) {
     await page.fill('#search', 'M4 robot')
     assert.deepEqual(await keys(), ['q026'])
     await page.fill('#search', 'Q30')
@@ -87,7 +96,7 @@ try {
   await page.fill('#search', '013')
   assert.deepEqual(await keys(), [resolve('#b13').item.key])
   await click('close')
-  await click(curious ? 'openCuriosities' : 'openModern')
+  await click(classic ? 'openClassics' : curious ? 'openCuriosities' : 'openModern')
   await page.locator('.gallery button').first().click()
   const shard = process.argv.find(arg => arg.startsWith('--shard='))
   const [part, parts] = shard ? shard.slice(8).split('/').map(Number) : [1, 1]
@@ -100,7 +109,7 @@ try {
     assert.equal(await page.locator('h1').textContent(), m.title)
     await click('principle')
     assert.equal(await page.locator('.citation').count(), 0)
-    if (curious) {
+    if (curious || classic) {
       assert.match(await page.locator('#content').innerText(), /动手试试/)
       assert.match(await page.textContent('#metric'), /\d/)
       const links = await page.locator('#readingLinks a').evaluateAll(items => items.map(a => [a.href, a.rel]))
@@ -128,7 +137,7 @@ try {
     await page.selectOption('#language', 'en')
     assert.equal(await page.locator('h1').textContent(), englishName(m.title))
     await click('principle')
-    if (curious) assert.match(await page.textContent('.experiment'), /Try this/)
+    if (curious || classic) assert.match(await page.textContent('.experiment'), /Try this/)
     const words = await page.locator('article,#labels,#content').allTextContents()
     assert.doesNotMatch(words.join(' '), /\p{Script=Han}|undefined/u, m.file)
     await click('close')

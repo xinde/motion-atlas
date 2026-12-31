@@ -5,7 +5,7 @@
 
 本项目独立制作了三维模型、运动演示和中英文说明。缩略图由模型渲染生成。
 
-原书 507 个图号合并为 330 项机构，另有 234 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
+原书 507 个图号合并为 330 项机构，另有 270 个拓展示例。共用同一建模函数的图号可以分别打开，各自保留参数、视角或驱动相位。点击名称进入三维模型，点击图号查看原书插图。
 
 每个机构独立成一个按需加载的模块。同一机构的多个图号共用源码。以下给出默认演示状态，长度采用模型单位。
 
@@ -775,6 +775,47 @@
 - [P188 形状记忆驱动通风口](https://xinde.github.io/motion-atlas/#p188) · 直线 → 摆动 · [shape-memory-vent](models/shape-memory-vent.js)
 - [P189 承重折叠蜂窝凳](https://xinde.github.io/motion-atlas/#p189) · 柔性变形 · [expanding-honeycomb-seat](models/expanding-honeycomb-seat.js)
 - [P190 卷管式充气伸展臂](https://xinde.github.io/motion-atlas/#p190) · 柔性变形 · [everting-tube](models/everting-tube.js)
+
+## 经典机构续篇
+
+[打开经典续篇](https://xinde.github.io/motion-atlas/?open=classics) · [实验与资料出处](CLASSICS.md)
+
+- [C001 四杆换架实验](https://xinde.github.io/motion-atlas/#c001) · 旋转 → 旋转 · [grashof-inversions](models/grashof-inversions.js)
+- [C002 罗伯茨同轨三机构](https://xinde.github.io/motion-atlas/#c002) · 曲线轨迹 · [roberts-cognates](models/roberts-cognates.js)
+- [C003 切比雪夫平移导杆](https://xinde.github.io/motion-atlas/#c003) · 摆动 → 摆动 · [chebyshev-translator](models/chebyshev-translator.js)
+- [C004 齿轮五杆对称导向](https://xinde.github.io/motion-atlas/#c004) · 曲线轨迹 · [geared-symmetry](models/geared-symmetry.js)
+- [C005 多轮带销连杆](https://xinde.github.io/motion-atlas/#c005) · 旋转 → 直线 · [belt-pin-linkage](models/belt-pin-linkage.js)
+- [C006 哈特 A 型直线机构](https://xinde.github.io/motion-atlas/#c006) · 摆动 → 直线 · [hart-a-frame](models/hart-a-frame.js)
+- [C007 布里卡尔直线机构](https://xinde.github.io/motion-atlas/#c007) · 摆动 → 直线 · [bricard-line](models/bricard-line.js)
+- [C008 切比雪夫 λ 导向](https://xinde.github.io/motion-atlas/#c008) · 曲线轨迹 · [lambda-locus](models/lambda-locus.js)
+- [C009 直线段槽杆停歇](https://xinde.github.io/motion-atlas/#c009) · 旋转 → 摆动 · [slotted-dwell](models/slotted-dwell.js)
+- [C010 圆弧段六杆停歇](https://xinde.github.io/motion-atlas/#c010) · 旋转 → 摆动 · [circular-dwell](models/circular-dwell.js)
+- [C011 德洛内菱形投影仪](https://xinde.github.io/motion-atlas/#c011) · 曲线轨迹 · [delone-projector](models/delone-projector.js)
+- [C012 索莫夫平行四边形椭圆仪](https://xinde.github.io/motion-atlas/#c012) · 曲线轨迹 · [somov-ellipsograph](models/somov-ellipsograph.js)
+- [C013 等臂双滑块反演器](https://xinde.github.io/motion-atlas/#c013) · 曲线轨迹 · [twin-slider-inversor](models/twin-slider-inversor.js)
+- [C014 克劳福德直角反演器](https://xinde.github.io/motion-atlas/#c014) · 摆动 → 直线 · [crawford-inversor](models/crawford-inversor.js)
+- [C015 旋转相似描图仪](https://xinde.github.io/motion-atlas/#c015) · 曲线轨迹 · [rotating-pantograph](models/rotating-pantograph.js)
+- [C016 双风筝形比例仪](https://xinde.github.io/motion-atlas/#c016) · 曲线轨迹 · [double-kite-scale](models/double-kite-scale.js)
+- [C017 勒博 κ 曲线仪](https://xinde.github.io/motion-atlas/#c017) · 曲线轨迹 · [lebeau-kappa](models/lebeau-kappa.js)
+- [C018 正切余切联算器](https://xinde.github.io/motion-atlas/#c018) · 摆动 → 直线 · [tangent-pair](models/tangent-pair.js)
+- [C019 转臂包络椭圆仪](https://xinde.github.io/motion-atlas/#c019) · 曲线轨迹 · [ellipse-envelope](models/ellipse-envelope.js)
+- [C020 移尺包络抛物线仪](https://xinde.github.io/motion-atlas/#c020) · 曲线轨迹 · [parabola-envelope](models/parabola-envelope.js)
+- [C021 等角滚轮螺线仪](https://xinde.github.io/motion-atlas/#c021) · 曲线轨迹 · [spiral-knife](models/spiral-knife.js)
+- [C022 狄奥克莱斯蔓叶线仪](https://xinde.github.io/motion-atlas/#c022) · 曲线轨迹 · [diocles-cissoid](models/diocles-cissoid.js)
+- [C023 交叉曲柄双曲线仪](https://xinde.github.io/motion-atlas/#c023) · 曲线轨迹 · [crossed-hyperbola](models/crossed-hyperbola.js)
+- [C024 椭圆法线渐屈仪](https://xinde.github.io/motion-atlas/#c024) · 曲线轨迹 · [ellipse-normal](models/ellipse-normal.js)
+- [C025 海因带销双摇杆](https://xinde.github.io/motion-atlas/#c025) · 旋转 → 摆动 · [hain-belt-rocker](models/hain-belt-rocker.js)
+- [C026 内行星停歇滑块](https://xinde.github.io/motion-atlas/#c026) · 旋转 → 直线 · [planet-dwell](models/planet-dwell.js)
+- [C027 双斜面三角移凸轮](https://xinde.github.io/motion-atlas/#c027) · 直线 → 直线 · [wedge-cam](models/wedge-cam.js)
+- [C028 双廓线空程移凸轮](https://xinde.github.io/motion-atlas/#c028) · 直线 → 直线 · [lost-motion-cam](models/lost-motion-cam.js)
+- [C029 凸轮变臂乘法器](https://xinde.github.io/motion-atlas/#c029) · 直线 → 直线 · [cam-variable-lever](models/cam-variable-lever.js)
+- [C030 折臂齿轮随动滑座](https://xinde.github.io/motion-atlas/#c030) · 旋转 → 旋转 · [articulated-gear-relay](models/articulated-gear-relay.js)
+- [C031 转径行星调程轭](https://xinde.github.io/motion-atlas/#c031) · 旋转 → 直线 · [planet-yoke](models/planet-yoke.js)
+- [C032 螺线盘槽摇杆](https://xinde.github.io/motion-atlas/#c032) · 摆动 → 摆动 · [spiral-rocker](models/spiral-rocker.js)
+- [C033 同心弧槽停歇杆](https://xinde.github.io/motion-atlas/#c033) · 旋转 → 间歇 · [arc-guide-dwell](models/arc-guide-dwell.js)
+- [C034 偏轴转槽非匀速传动](https://xinde.github.io/motion-atlas/#c034) · 旋转 → 旋转 · [offset-rotary-slot](models/offset-rotary-slot.js)
+- [C035 直角弯杆无齿传动](https://xinde.github.io/motion-atlas/#c035) · 空间复合运动 · [elbow-shaft-drive](models/elbow-shaft-drive.js)
+- [C036 双万向节相位补偿](https://xinde.github.io/motion-atlas/#c036) · 旋转 → 旋转 · [double-cardan-shaft](models/double-cardan-shaft.js)
 
 ## 奇巧机构
 

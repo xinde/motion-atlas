@@ -1,1 +1,0 @@
-import{B as e,F as t,L as n,T as r,b as i,nt as a,tt as o,yt as s}from"./solid-CZF6l2ew.js";function c(a,o,s){r(a,e,0,(o+s)/2,-1.432,.247,s-o,.239),r(a,n,0,s,-.667,.251,.187,1.69);let c=i(a,t,[0,s,0],[0,0,0],.065);return e=>c.join([0,s-.096,0],[0,e,0])}function l(e){let t=(1-a(e))*.5;return[s(o(t/.356,0,1)),s(o((t-.356)/.644,0,1))]}export{c as n,l as t};

@@ -108,6 +108,14 @@ index.html + main.js
 
 新增条目时，先核对[图号索引](CATALOG.md)中的同类结构，再按新机构模板创建。模型若仅改变原理相同的构件尺寸或工况，应合并到现有参数中。
 
+## 经典机构续篇
+
+[经典续篇](CLASSICS.md)采用 `classic` 正整数编号、`classicTopic` 专题号和空的 `refs`。用 `C001` 或 `#c001` 访问本站条目。资料号写入关键词，如 `A708`，并在 `reading` 中给出核对链接。编号和图号相互独立。演变专题将构型切换放在首个 `pick`，共用调参、相位、收藏和分享逻辑。
+
+[平面机构组件](lib/assemblies/diagram.js)接收相位求解器与分层连杆表。每行依次指定孔位字母、层号、材质、槽内销和固定在槽杆上的孔。相同字母共用一根销轴。`fixed` 和 `front` 分别指定背板和前桥支承。轨迹只用于观察，实体槽孔和销轴都参加几何检查。行星轮滚动约束见 [planet-guide.js](lib/assemblies/planet-guide.js)。
+
+运行 `node scripts/classics.mjs` 核对杆长、共轴、滑销行程、轨迹及读数。批量筛选使用 `sequel` 或 `c1-36`，保留原来的 `classics` 脚本别名。示例命令为 `npm run test:fit -- sequel --all --glass --steps=211 --turns=3 --interior=8` 和 `npm run test:joins -- sequel --all --precise --steps=13 --interior=3`。这些是离散位姿检查，不能证明连续行程的制造安全性。
+
 ## 奇巧机构
 
 [奇巧机构](https://xinde.github.io/motion-atlas/?open=curiosities)使用独立的 `Q001` 至 `Q030` 编号。[专题定义](lib/collections.js)给出三个分组，编号为 1 到 3。浏览器只读取索引中的合集和编号。观察方法与资料 URL 留在所选机构的模块里，搜索或打开合集时无需请求原文。
@@ -132,6 +140,7 @@ index.html + main.js
 | `move(t)` | 参数为累计输入相位，单位是弧度，支持负数、倒放和直接跳转 |
 | `labels` | 使用 `tag` 将名称、局部坐标和首选引线方向绑定到真实对象 |
 | `aliases`、`presets`、`views`、`angles` | 分别按图号设置名称、参数、视角和初始角度。中英文别名使用相同图号 |
+| `classic`、`classicTopic` | 经典续篇编号与专题，配合 `tryIt`、`reading` 使用，参见 [C001](models/grashof-inversions.js) |
 | `curiosity`、`tryIt`、`reading` | 奇巧机构的编号、双语观察方法和原理资料，参见 [Q010](models/programmed-roller.js) |
 | `project`、`modern` | P 系列使用正整数 `project` 及 `modern: true`，参见 [P051](models/rear-derailleur.js) |
 | `angle`、`legacy`、`use` | 可选的默认角度、旧链接编号和应用说明 |

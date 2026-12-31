@@ -81,8 +81,17 @@ export function library(dialog, select) {
       const ref = matchingRef(m, term),
         n = ref || m.refs[0]
       const txt = nameOf(ref ? m.aliases[ref] || m.title : m.title)
-      const code = n ? refId(n) : m.project || m.curiosity ? m.key.toUpperCase() : 'E' + m.legacy
-      b.title = txt + ' · ' + (n ? m.refs.map(refId).join(' / ') : m.curiosity ? t('奇巧机构') : t('拓展示例'))
+      const code = n ? refId(n) : m.project || m.curiosity || m.classic ? m.key.toUpperCase() : 'E' + m.legacy
+      b.title =
+        txt +
+        ' · ' +
+        (n
+          ? m.refs.map(refId).join(' / ')
+          : m.classic
+            ? t('经典续篇')
+            : m.curiosity
+              ? t('奇巧机构')
+              : t('拓展示例'))
       b.innerHTML = '<small></small><img decoding="async" alt=""><span></span>'
       b.querySelector('span').textContent = txt
       b.firstChild.textContent = code
@@ -202,7 +211,7 @@ export function library(dialog, select) {
       // Numbers inside a keyword should never clear the current filters.
       const direct =
         sources.get(queryId(query)) ||
-        (/^#?(m|e|p|q|ext\.?)0*\d+$/i.test(query.trim()) && catalog.find(m => match(m, query)))
+        (/^#?(m|e|p|q|c|a|ext\.?)0*\d+$/i.test(query.trim()) && catalog.find(m => match(m, query)))
       if (direct) {
         if (direct.collection !== collection) collection = null
         if (!collection || topic !== direct.topic) topic = null
@@ -233,6 +242,7 @@ export function library(dialog, select) {
     }
   }
   all.onclick = openCatalog
+  $('#openClassics').onclick = () => open('classics')
   $('#openCuriosities').onclick = () => open('curiosities')
   $('#openModern').onclick = () => open('modern')
   document.addEventListener('keydown', e => {
@@ -262,6 +272,8 @@ export function library(dialog, select) {
       <h3>Primary source</h3><p>${book.author}<br><cite>${book.title}</cite><br>20th edition, Brown &amp; Seward, New York, 1903.</p>
       <p><a href="${book.scan}#page=7" target="_blank" rel="noopener noreferrer">Scanned book (PDF, 12.8 MB) ↗</a><br><a href="${book.record}" target="_blank" rel="noopener noreferrer">Bibliographic record ↗</a></p>
       <p>Use the PDF page number under “How it works” to find the original plate. The text follows on the next page. If the link opens at the beginning, enter the page number in your reader.</p>
+      <h3>Classical mechanisms</h3>
+      <p>Explore I. I. Artobolevsky’s <em>Mechanisms in Modern Engineering Design</em> and other classic studies. C numbers belong to this atlas. See each experiment for the original references. <a href="?open=classics" target="_blank" rel="noopener noreferrer">Browse Classics ↗</a></p>
       <h3>Mechanical curiosities</h3>
       <p>Each model has a short experiment and links to papers, patents or working demonstrations under “How it works”. <a href="?open=curiosities" target="_blank" rel="noopener noreferrer">Browse the collection ↗</a></p>
       <h3>Additional reference</h3>
@@ -275,6 +287,8 @@ export function library(dialog, select) {
       <p>${book.author} 著<br><cite>${book.title}</cite><br>${book.edition}。</p>
       <p><a href="${book.scan}#page=7" target="_blank" rel="noopener noreferrer">原著扫描本（PDF，12.8 MB） ↗</a><br><a href="${book.record}" target="_blank" rel="noopener noreferrer">查看扫描本书目信息 ↗</a></p>
       <p>在“工作原理”中点击 PDF 页码可查看原书图版，下一页为英文说明。若未自动跳页，请按标注的 PDF 页码查找。</p>
+      <h3>经典机构续篇</h3>
+      <p>主要参考阿尔托博列夫斯基《现代机械装置中的机构》等文献。C 是本站编号，原资料编号和链接见各模型的工作原理。<a href="?open=classics" target="_blank" rel="noopener noreferrer">浏览经典续篇 ↗</a></p>
       <h3>奇巧机构</h3>
       <p>打开模型的“工作原理”，可以看到观察实验和论文、专利或原型资料。<a href="?open=curiosities" target="_blank" rel="noopener noreferrer">浏览奇巧机构 ↗</a></p>
       <h3>其他参考</h3>
@@ -344,7 +358,7 @@ export function library(dialog, select) {
       (refsOnly ? '<p class="note">' + t('点选图号，载入对应的装配、视角或相位。') + '</p>' : body) +
         (refs
           ? (refsOnly ? '' : '<h3>' + t('原书图号') + '</h3>') + refs + credit()
-          : item.curiosity
+          : item.curiosity || item.classic
             ? '<h3>' +
               local('原理资料', 'Further reading') +
               '</h3><div id="readingLinks"></div><p class="source-credit">' +
@@ -362,7 +376,7 @@ export function library(dialog, select) {
               : '<h3>' + t('拓展示例') + '</h3><p>' + t('图鉴补充的运动示例，未占用原书图号。') + '</p>'),
       () => info(refsOnly)
     )
-    if (item.curiosity)
+    if (item.curiosity || item.classic)
       for (const { label, url } of spec.reading) {
         const a = document.createElement('a')
         a.textContent = label + ' ↗'
@@ -385,7 +399,7 @@ export function library(dialog, select) {
     show(
       '操作指南',
       en()
-        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. Choose Curiosities for unusual designs and hands-on experiments, or Everyday for familiar products. Try Q001, P051 or E13. The + count next to a figure opens its other configurations.</p>
+        ? `<h3>Find a mechanism</h3><p>Open All mechanisms or press / to search by name, motion or figure number. Try “slider-crank” or “092”. Open Classics to switch fixed links in C001 or search A708 for Hart’s linkage. Choose Curiosities for unusual designs and hands-on experiments, or Everyday for familiar products. Try Q001, P051 or E13. The + count next to a figure opens its other configurations.</p>
       <h3>Combine filters</h3><p>Choose a mechanism type, motion conversion, function or application. Selecting multiple options within a group includes any of them. Different groups narrow the results together. Counts include your search and the other groups. Applications are examples of where the principle can be used.</p>
       <h3>Control the motion</h3><p>Drag the slider to pause and scrub. Press Space to play or pause, use ← or → to step 1°, or hold Shift for 10° steps. The double arrows reverse playback.</p>
       <h3>Look closer</h3><p>Drag to rotate, scroll to zoom and right-drag to pan. On touchscreens, use one finger to rotate and two fingers to zoom or pan. Double-click a part to focus on it. Use the cube to choose a view and the frame to reset it. The base hides when seen from below.</p>
@@ -393,7 +407,7 @@ export function library(dialog, select) {
       <h3>Language and offline use</h3><p>Use the globe to choose System, English or Simplified Chinese. System follows the browser language and defaults to English for other languages. Open the download menu to install the app or save the collection. Both languages are included. The scanned book requires an internet connection.</p>
       <p>Lengths use model units unless stated. Supports, seals, contact surfaces and fluid motion have been simplified.</p>
       <h3>About the atlas</h3><p>This independent educational project draws on ${book.author}’s <cite>${book.title}</cite> (20th edition, 1903).</p><p><a href="?open=sources" target="_blank" rel="noopener noreferrer">View sources ↗</a></p>`
-        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。点“奇巧机构”探索反直觉的设计和观察实验，点“现代生活”按专题浏览产品。也可输入 Q001、P051 或 E13 直达。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
+        : '<h3>选择机构</h3><p>点“全部机构”或按 /，输入名称、原图号或运动转换，如“旋转变直线”。点“经典续篇”体验 C001 换架实验，或搜索 A708 查找哈特机构。点“奇巧机构”探索反直觉的设计和观察实验，点“现代生活”按专题浏览产品。也可输入 Q001、P051 或 E13 直达。同一机构的视图与变体合为一项。图号旁的 + 数字表示还有其他原图可切换。</p><h3>组合筛选</h3><p>按机构类型、运动转换、功能用途或应用场景筛选。同组多选时满足任一项即可，不同组的条件需同时满足。选项旁的数字已计入搜索词和其他组的条件。应用场景举例说明机构原理的典型用途。</p><h3>手动驱动</h3><p>拖动进度条即可暂停并改变驱动相位。空格播放或暂停，按 ← 或 → 调整 1°，按住 Shift 每次调整 10°。双箭头可反转播放方向。</p><h3>从不同角度观察</h3><p>拖动旋转，滚轮缩放，按住右键拖动平移。双击零件可放大观察，点击取景框复位。触屏上单指旋转，双指捏合缩放或平移。立方体菜单可切换视角。转到下方观察时底座会自动隐藏。</p><h3>调节与分享</h3><p>拖动滑杆或直接输入参数数值，回车确认。重置可恢复预设。点击“复制视角”可分享当前机构、参数、相位和观察方向。</p><h3>语言与离线</h3><p>点击顶部地球图标切换语言。默认跟随系统，中文环境使用简体中文，其他语言环境使用英语。离线时也能切换语言。</p><p>点击顶部的下载图标，将应用安装到设备，或下载全部模型和缩略图。“全部机构”的排序菜单中可以只看已缓存的模型。原著扫描本需要联网。</p><p>模型为运动原理示意，长度默认使用模型单位。部分支承、密封、接触与流体运动已简化。</p><h3>关于图鉴</h3><p>机械图鉴是独立制作的教学项目，主要参考 ' +
             book.author +
             '《' +
             book.title +

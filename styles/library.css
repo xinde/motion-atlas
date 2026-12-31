@@ -260,8 +260,16 @@ dialog:has(.gallery) #content {
   }
 }
 
-#openCuriosities {
+#openClassics {
   margin-left: auto;
+  background: #edf1fc;
+  color: #344f96;
+  font-size: 13px;
+  padding-inline: 10px;
+  font-weight: 600;
+}
+#openCuriosities {
+  margin-left: 0;
   padding-inline: 10px;
   font-weight: 600;
   color: #046d76;
@@ -293,7 +301,7 @@ dialog:has(.gallery) #content {
 #search {
   min-width: 0;
 }
-:is(#modern, #curiosities) {
+:is(#modern, #curiosities, #classics) {
   min-height: 42px;
   flex: none;
   font-size: 14px;
@@ -303,24 +311,24 @@ dialog:has(.gallery) #content {
   border-radius: 9px;
   padding: 0 13px;
 }
-:is(#modern, #curiosities) b {
+:is(#modern, #curiosities, #classics) b {
   font: 600 12px var(--mono);
   padding: 3px 6px;
   border-radius: 5px;
   color: #ab3e08;
   background: #fff0e6;
 }
-:is(#modern, #curiosities)[aria-pressed='true'] {
+:is(#modern, #curiosities, #classics)[aria-pressed='true'] {
   border-color: var(--orange);
   background: #fff2e9;
   color: #ad3d06;
 }
-:is(#modern, #curiosities)[aria-pressed='true'] b {
+:is(#modern, #curiosities, #classics)[aria-pressed='true'] b {
   color: white;
   background: #bb4209;
 }
 @media (hover: hover) {
-  :is(#modern, #curiosities):hover {
+  :is(#modern, #curiosities, #classics):hover {
     border-color: var(--orange);
   }
 }
@@ -328,6 +336,7 @@ dialog:has(.gallery) #content {
   .lib-head {
     gap: 6px;
   }
+  #openClassics,
   #openCuriosities,
   #openModern {
     padding-inline: 8px;
@@ -338,6 +347,7 @@ dialog:has(.gallery) #content {
   }
 }
 @media (max-width: 649px) {
+  #openClassics,
   #openCuriosities,
   #openModern {
     display: none;
@@ -348,12 +358,12 @@ dialog:has(.gallery) #content {
   .query {
     gap: 6px;
   }
-  :is(#modern, #curiosities) {
+  :is(#modern, #curiosities, #classics) {
     padding-inline: 8px;
     font-size: 13px;
     gap: 5px;
   }
-  :is(#modern, #curiosities) b {
+  :is(#modern, #curiosities, #classics) b {
     font-size: 11px;
     padding: 2px 4px;
   }
@@ -373,16 +383,56 @@ dialog:has(.gallery) #content {
   }
 }
 @media (min-width: 540px) and (max-height: 540px) {
-  :is(#modern, #curiosities) {
+  :is(#modern, #curiosities, #classics) {
     min-height: 32px;
     font-size: 12px;
   }
+  #openClassics,
   #openCuriosities,
   #openModern {
     display: none;
   }
   #openModern + #all {
     margin-left: auto;
+  }
+}
+#classics b {
+  color: #344f96;
+  background: #edf1fc;
+}
+#classics[aria-pressed='true'],
+#classics:hover {
+  color: #344f96;
+  border-color: #4963a5;
+  background: #f2f5ff;
+}
+#classics[aria-pressed='true'] b {
+  background: #344f96;
+}
+@media (max-width: 900px) {
+  .lib-head #sources span,
+  .lib-head #openModern svg,
+  .lib-head #openCuriosities svg {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .query #classics,
+  .query #modern,
+  .query #curiosities {
+    font-size: 12px;
+    padding-inline: 2px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .query :is(#classics, #modern, #curiosities) b {
+    font-size: 10px;
+    padding: 2px;
+  }
+}
+@media (max-width: 355px) {
+  .query :is(#classics, #modern, #curiosities) b {
+    display: none;
   }
 }
 #curiosities b {
@@ -428,7 +478,7 @@ dialog:has(.gallery) #content {
   .query i {
     top: 12px;
   }
-  .query :is(#modern, #curiosities) {
+  .query :is(#modern, #curiosities, #classics) {
     flex: 1;
     min-height: 34px;
   }

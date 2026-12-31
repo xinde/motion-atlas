@@ -1,0 +1,1 @@
+import{d as e}from"./exhibit-DU-ql3PT.js";function t(t,n,r,i,...a){return{...e(t,...a),gauge:{label:n,value:r,unit:i}}}export{t};
